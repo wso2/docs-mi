@@ -88,8 +88,8 @@ jobs:
               --arg body "$ISSUE_BODY" \
               '{
                 model: "claude-haiku-5-5",
-                max_tokens: 1024,
-                output_config: { effort: "low" },
+                max_tokens: 100,
+                thinking: { type: "disabled" },
                 system: $system,
                 messages: [{
                   role: "user",
