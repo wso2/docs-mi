@@ -756,6 +756,11 @@ nav:
               - FHIR Reference: reference/connectors/fhir-connector/fhir-connector-config.md
           - File Connector:
               - File Connector Overview: reference/connectors/file-connector/file-connector-overview.md
+              # file connector 7.x nav start
+              - 7.x:
+                - File Connector Example: reference/connectors/file-connector/7.x/file-connector-example.md
+                - File Connector Reference: reference/connectors/file-connector/7.x/file-connector-config.md
+              # file connector 7.x nav end
               - 6.x:
                   - File Connector Example: reference/connectors/file-connector/6.x/file-connector-example.md
                   - File Connector Reference: reference/connectors/file-connector/6.x/file-connector-config.md
@@ -1007,6 +1012,52 @@ nav:
           - File Inbound Endpoint:
               - File Inbound Endpoint Overview: reference/connectors/file-inbound/file-inbound-overview.md
               - File Inbound Endpoint Reference: reference/connectors/file-inbound/file-inbound-reference.md
+              # file revamp 1.x nav start
+              - 1.x:
+                - What is New in 1.x: reference/connectors/file-inbound/1.x/file-1.x-what-is-new.md
+                - Quick Start: reference/connectors/file-inbound/1.x/file-1.x-quick-start.md
+                - Parallel Processing with Workers: reference/connectors/file-inbound/1.x/file-1.x-parallel-processing.md
+                - Use Cases:
+                  - Use Cases Overview: reference/connectors/file-inbound/1.x/file-1.x-use-cases.md
+                  - 1. An SFTP Server That Stops Answering: reference/connectors/file-inbound/1.x/file-1.x-use-case-sftp-stops-answering.md
+                  - 2. A Target Server That Is Down for Some Minutes: reference/connectors/file-inbound/1.x/file-1.x-use-case-target-server-down.md
+                  - 3. Throughput with Workers: reference/connectors/file-inbound/1.x/file-1.x-use-case-workers-throughput.md
+                  - 4. Several Nodes on One Folder: reference/connectors/file-inbound/1.x/file-1.x-use-case-several-nodes.md
+                  - 5. A Move after Processing on a Strict SFTP Server: reference/connectors/file-inbound/1.x/file-1.x-use-case-strict-sftp-move.md
+                  - 6. One File to Several Targets: reference/connectors/file-inbound/1.x/file-1.x-use-case-several-targets.md
+                  - 7. A Poller That Hangs with No Error: reference/connectors/file-inbound/1.x/file-1.x-use-case-hanging-poller.md
+                  - 8. An SMB2 Share Over a Long Run: reference/connectors/file-inbound/1.x/file-1.x-use-case-smb2-long-run.md
+                  - 9. A Share Mounted as a Local Folder: reference/connectors/file-inbound/1.x/file-1.x-use-case-mounted-share.md
+                  - 10. An SFTP Server with Its Own Settings: reference/connectors/file-inbound/1.x/file-1.x-use-case-own-sftp-settings.md
+                  - 11. A Connection Change with No Restart: reference/connectors/file-inbound/1.x/file-1.x-use-case-connection-change.md
+                  - 12. Large Files with Flat Memory: reference/connectors/file-inbound/1.x/file-1.x-use-case-large-files.md
+                  - 13. Observability: reference/connectors/file-inbound/1.x/file-1.x-use-case-observability.md
+                - How to Guides:
+                  - How to Guides Overview: reference/connectors/file-inbound/1.x/file-1.x-how-to-guides.md
+                  - 1. Install and Deploy the File Inbound and the File Connector: reference/connectors/file-inbound/1.x/file-1.x-how-to-install-and-deploy.md
+                  - 2. Poll an SFTP, an FTP and an SMB2 Folder: reference/connectors/file-inbound/1.x/file-1.x-how-to-poll-remote-folders.md
+                  - 3. Poll Sub Folders and Keep the Folder Structure: reference/connectors/file-inbound/1.x/file-1.x-how-to-poll-sub-folders.md
+                  - 4. Move Processed and Failed Files: reference/connectors/file-inbound/1.x/file-1.x-how-to-move-processed-and-failed.md
+                  - 5. Process Files in Parallel with Workers: reference/connectors/file-inbound/1.x/file-1.x-how-to-process-in-parallel.md
+                  - 6. Write a File with the Connector: reference/connectors/file-inbound/1.x/file-1.x-how-to-write-with-connector.md
+                  - 7. Process a Large File with Streaming: reference/connectors/file-inbound/1.x/file-1.x-how-to-stream-large-file.md
+                  - 8. Send One File to Several Targets: reference/connectors/file-inbound/1.x/file-1.x-how-to-send-to-several-targets.md
+                  - 9. Run on Two Nodes: reference/connectors/file-inbound/1.x/file-1.x-how-to-run-on-two-nodes.md
+                  - 10. Set the Lock Timing for Long Flows: reference/connectors/file-inbound/1.x/file-1.x-how-to-set-lock-timing.md
+                  - 11. Set the Timeouts of an Endpoint and a Connection: reference/connectors/file-inbound/1.x/file-1.x-how-to-set-timeouts.md
+                  - 12. Handle a Target Outage: reference/connectors/file-inbound/1.x/file-1.x-how-to-handle-target-outage.md
+                  - 13. Read the Health and Set Alerts: reference/connectors/file-inbound/1.x/file-1.x-how-to-read-health-and-alerts.md
+                  - 14. Recover a File after a Node Death: reference/connectors/file-inbound/1.x/file-1.x-how-to-recover-after-node-death.md
+                  - 15. Send Files to a Message Broker and Back: reference/connectors/file-inbound/1.x/file-1.x-how-to-send-to-message-broker.md
+                  - 16. Migrate a VFS Proxy Service Step by Step: reference/connectors/file-inbound/1.x/file-1.x-how-to-migrate-vfs-proxy.md
+                  - 17. Upgrade from the Earlier File Inbound and File Connector: reference/connectors/file-inbound/1.x/file-1.x-how-to-upgrade.md
+                - Delivery Guarantee: reference/connectors/file-inbound/1.x/file-1.x-delivery-guarantee.md
+                - Operations: reference/connectors/file-inbound/1.x/file-1.x-operations.md
+                - Migration from the VFS Transport: reference/connectors/file-inbound/1.x/file-1.x-migration-from-vfs-transport.md
+                - Troubleshooting and Known Limits: reference/connectors/file-inbound/1.x/file-1.x-troubleshooting.md
+                - File Flows with a Message Broker: reference/connectors/file-inbound/1.x/file-1.x-flows-with-message-broker.md
+                - File Inbound Reference: reference/connectors/file-inbound/1.x/file-1.x-reference.md
+              # file revamp 1.x nav end
           - ISO8583 Inbound Endpoint:
               - ISO8583 Inbound Endpoint Example: reference/connectors/iso8583-connector/iso8583-inbound-endpoint-example.md
               - ISO8583 Inbound Endpoint Reference: reference/connectors/iso8583-connector/iso8583-inbound-endpoint-config.md

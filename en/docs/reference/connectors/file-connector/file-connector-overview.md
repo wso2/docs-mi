@@ -26,6 +26,14 @@ Go to the <a target="_blank" href="https://store.wso2.com/connector/esb-connecto
 	</tr>
 	<tr>
 		<td>
+			7.x
+		</td>
+		<td>
+			MI 4.6.0, at the update level that carries this connector version
+		</td>
+	</tr>
+	<tr>
+		<td>
 			6.x
 		</td>
 		<td>
