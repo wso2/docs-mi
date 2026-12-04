@@ -175,7 +175,15 @@ To use the Microsoft Azure Storage connector, add the element in your configurat
             <td>The metadata of the blob.</td>
             <td>No</td>
         </tr>
+        <tr>
+            <td>overwriteBlob</td>
+            <td>Set to <code>true</code> to replace the blob if it already exists. The default value is <code>false</code>, and the operation fails if the blob already exists. When the blob is replaced, its content type and metadata are also replaced unless you specify <code>blobContentType</code> or <code>metadata</code> again.</td>
+            <td>No</td>
+        </tr>
     </table>
+
+    !!! note
+        The `overwriteBlob` parameter is supported from Microsoft Azure Storage Connector version 2.0.3 onwards.
 
     **Sample configuration**
 
@@ -186,6 +194,7 @@ To use the Microsoft Azure Storage connector, add the element in your configurat
         <filePath>{$ctx:filePath}</filePath>
         <blobContentType>{$ctx:fileContentType}</blobContentType>
         <metadata>{$ctx:metadata}</metadata>
+        <overwriteBlob>{$ctx:overwriteBlob}</overwriteBlob>
     </msazurestorage.uploadBlob>
     ```
     
@@ -199,7 +208,8 @@ To use the Microsoft Azure Storage connector, add the element in your configurat
         "blobContentType": "application/json",
         "metadata": {
             "key1":"value1"
-        }
+        },
+        "overwriteBlob": "true"
     }
     ```
 
