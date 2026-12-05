@@ -1015,6 +1015,28 @@ nav:
               - WSO2 MB Message Store: reference/synapse-properties/message-stores/wso2mb-msg-store-properties.md
               - In Memory Message Store: reference/synapse-properties/message-stores/in-memory-msg-store-properties.md
               - Custom Message Store: reference/synapse-properties/message-stores/custom-msg-store-properties.md
+              - Suspending Message Store:
+                  - Overview: reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-overview.md
+                  - Quick Start: reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-quick-start.md
+                  - Use Cases:
+                      - Use Cases Overview: reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-use-cases.md
+                      - 1. Answer a Client on a Later Callback: reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-use-case-answer-on-callback.md
+                      - 2. A Callback That Reaches Another Node: reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-use-case-callback-on-another-node.md
+                      - 3. A Callback That Never Comes: reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-use-case-callback-never-comes.md
+                      - 4. A Callback with No Flow, or a Second Callback: reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-use-case-callback-with-no-flow.md
+                      - 5. A Callback That Comes Before the Flow Has Parked: reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-use-case-callback-before-park.md
+                      - 6. A Rolling Restart with Parked Flows: reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-use-case-rolling-restart.md
+                      - 7. A Database Outage: reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-use-case-database-outage.md
+                  - How to Guides:
+                      - How to Guides Overview: reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-how-to-guides.md
+                      - 1. Set Up the Table and the Datasource: reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-how-to-set-up-database.md
+                      - 2. Configure a Cluster: reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-how-to-configure-cluster.md
+                      - 3. Size the Store: reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-how-to-size.md
+                      - 4. Stop a Node Safely: reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-how-to-stop-node.md
+                  - Performance: reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-performance.md
+                  - Configuration Reference: reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-configuration-reference.md
+                  - Operations Guide: reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-operations-guide.md
+                  - Troubleshooting: reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-troubleshooting.md
           - Message Processors:
               - Message Sampling Processor: reference/synapse-properties/message-processors/msg-sampling-processor-properties.md
               - Scheduled Message Forwarding Processor: reference/synapse-properties/message-processors/msg-sched-forwarding-processor-properties.md

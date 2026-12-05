@@ -79,3 +79,39 @@ An [API]({{base_path}}/reference/synapse-properties/rest-api-properties) can be 
     </resource>
 </api>
 ```
+
+## The action attribute
+
+The Store mediator has one more attribute, `action`, for a message store of the type [Suspending Message Store]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-overview/).
+
+!!! info
+    The suspending message store and the `action` attribute come with the latest U2 update level of WSO2 Micro Integrator 4.4.0.
+
+```xml
+<store messageStore="string|expression"/>
+<store messageStore="string|expression" action="resume"/>
+```
+
+The attribute `action` is absent or `resume`.
+
+On a suspending message store the Store mediator with no `action` parks the flow. The store keeps the message and the place in the flow in the memory of the node. No thread is held, and the client connection stays open.
+
+The Store mediator with `action="resume"` continues the parked flow that waits under the same correlation key, from the mediator after its Store mediator, with the payload of the current message as its message. The current flow goes on with its next mediator.
+
+`action="resume"` against a store that is not a suspending message store is a deployment error.
+
+The `sequence` attribute of the Store mediator is not supported with a suspending message store, see [what the store does not support]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-configuration-reference/#what-the-store-does-not-support).
+
+A flow that waits for a callback of a backend and the flow that receives the callback use the two forms as follows.
+
+```xml
+<!-- the flow that waits, after the call to the backend -->
+<store messageStore="PENDING_REQUESTS"/>
+<respond/>
+
+<!-- the callback flow -->
+<store messageStore="PENDING_REQUESTS" action="resume"/>
+<respond/>
+```
+
+Both flows set the correlation key, a value that names one wait, in a property before the Store mediator. The store definition names that property. See the [quick start]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-quick-start/) for a full example and the [configuration reference]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-configuration-reference/) for the parameters of the store.
