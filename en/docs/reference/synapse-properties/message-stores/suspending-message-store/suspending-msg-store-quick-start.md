@@ -295,7 +295,7 @@ Terminal 2 gets `{"ack":true}`. Terminal 1 returns at that moment with status 20
 The node took the flow in its own memory and continued it with the payload of the callback. No database was used.
 
 !!! note
-    The two answers above are from our run of this request and this callback on one node with the resources `/sample/orders` and `/sample/callback`, which use the store with registry database. The two local resources have the same mediators and differ only in the store. We ran them with this sample on a node that has a datasource, and our tests of a store with registry none ran on a node without one.
+    The resources `/sample/orders` and `/sample/callback` use the store with registry database. On this node, which has no datasource, they answer with status 500 and the message that no datasource is configured for suspending stores. That is expected. They work on a node with the datasource, see the [second use case]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-use-case-callback-on-another-node/).
 
 ## Step 5, let a request time out
 
