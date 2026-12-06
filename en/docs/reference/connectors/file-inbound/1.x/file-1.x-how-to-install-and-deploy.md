@@ -132,7 +132,7 @@ When another CAR on the node already carries the same libraries, the two library
 
 Save a file `a.csv` in `/data/orders/in`. The sequence logs `orders = file received, file = a.csv`. The connection logs `Creating connection pool for ordersOut` when the first write uses it, not at deploy. The file is then in `/data/orders/out`, and the source is in `/data/orders/done`.
 
-The call `GET /management/inbound-endpoints?inboundEndpointName=ordersIn` of the management API shows the endpoint with its status word. On the update level of WSO2 Integrator: MI 4.6.0 that carries this work the answer has the health block, and the status word is `paused` until the endpoint starts its first poll on this node and `active` after a good poll. Below that update level the answer has no health block and the status word is `active` from the deploy, so it says nothing about a poll. The call needs the token of the login resource of the management API.
+The call `GET /management/inbound-endpoints?inboundEndpointName=ordersIn` of the management API shows the endpoint with its status word. From update level 27 of WSO2 Integrator: MI 4.6.0 on, the answer has the health block, and the status word is `paused` until the endpoint starts its first poll on this node and `active` after a good poll. Below that update level the answer has no health block and the status word is `active` from the deploy, so it says nothing about a poll. The call needs the token of the login resource of the management API.
 
 ## Undo
 

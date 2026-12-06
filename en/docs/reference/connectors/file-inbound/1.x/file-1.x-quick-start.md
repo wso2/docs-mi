@@ -6,7 +6,7 @@ In about fifteen minutes you build a file flow on local folders. You drop a file
 
 ## Before you start
 
-1. WSO2 Integrator: MI 4.6.0 and the MI for VS Code extension. The health block of step 7 comes with the update level of WSO2 Integrator: MI 4.6.0 that carries this work.
+1. WSO2 Integrator: MI 4.6.0 and the MI for VS Code extension. The health block of step 7 comes with update level 27 of WSO2 Integrator: MI 4.6.0.
 2. Three local folders, and a server user that can read and write them.
 
 ```bash

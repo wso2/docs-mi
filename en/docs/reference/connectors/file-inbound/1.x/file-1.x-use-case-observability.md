@@ -162,7 +162,7 @@ The [operations page]({{base_path}}/reference/connectors/file-inbound/1.x/file-1
 
 On every update level, each endpoint and each connection has the gauge `wso2_integration_service_up`. Its labels are `service_name`, the name of the endpoint or the connection, and `service_type`, `file-inbound` or `file-connection`. The gauge is 0 while the state is DOWN or BREAKER_OPEN. In every other state, PAUSED included, it is above 0. It then holds the time in seconds at which it last turned up, as the server sets it for every service. So an alert checks for 0. For this page that is the series with `service_name` `orders` and `service_type` `file-inbound`, and the series with `service_name` `ordersTarget` and `service_type` `file-connection`.
 
-The update level that carries this work adds these metrics, with the labels `kind`, `INBOUND` or `CONNECTION`, and `name`.
+Update level 27 of WSO2 Integrator: MI 4.6.0 adds these metrics, with the labels `kind`, `INBOUND` or `CONNECTION`, and `name`.
 
 | Metric | Type | Meaning |
 | --- | --- | --- |
@@ -178,7 +178,7 @@ The update level that carries this work adds these metrics, with the labels `kin
 
 ## Read the management API
 
-The health block comes with the update level of WSO2 Integrator: MI 4.6.0 that carries this work. The status word is then the word of the health state. Below that update level the answer has no health block, and the status word is active from the deploy. Get a token with the login of [working with the management API]({{base_path}}/observe-and-manage/working-with-management-api/). On a default server the port is 9164.
+The health block comes with update level 27 of WSO2 Integrator: MI 4.6.0. The status word is then the word of the health state. Below that update level the answer has no health block, and the status word is active from the deploy. Get a token with the login of [working with the management API]({{base_path}}/observe-and-manage/working-with-management-api/). On a default server the port is 9164.
 
 ```bash
 curl -k -H "Authorization: Bearer $TOKEN" "https://localhost:9164/management/inbound-endpoints?inboundEndpointName=orders"
@@ -261,7 +261,7 @@ This PromQL expression selects each file endpoint and each connection that is do
 wso2_integration_service_up{service_type=~"file-inbound|file-connection"} == 0
 ```
 
-On the update level that carries this work, `wso2_integration_file_state` with the label `state` DEGRADED is 1 for a DEGRADED endpoint, so an alert can use it in place of the warning.
+From update level 27 on, `wso2_integration_file_state` with the label `state` DEGRADED is 1 for a DEGRADED endpoint, so an alert can use it in place of the warning.
 
 ## Good to know
 

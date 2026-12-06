@@ -29,7 +29,7 @@ Go to the <a target="_blank" href="https://store.wso2.com/connector/esb-connecto
 			7.x
 		</td>
 		<td>
-			MI 4.6.0, at the update level that carries this connector version
+			MI 4.6.0, update level 27 or later
 		</td>
 	</tr>
 	<tr>

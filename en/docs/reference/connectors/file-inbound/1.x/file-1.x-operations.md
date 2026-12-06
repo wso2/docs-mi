@@ -126,7 +126,7 @@ A change back to OK, a change to PAUSED or to BREAKER_OPEN, and the summary of e
 
 ### The management API
 
-The health block comes with the update level of WSO2 Integrator: MI 4.6.0 that carries this work. See [working with the management API]({{base_path}}/observe-and-manage/working-with-management-api/) for the login.
+The health block comes with update level 27 of WSO2 Integrator: MI 4.6.0. See [working with the management API]({{base_path}}/observe-and-manage/working-with-management-api/) for the login.
 
 | Call | What it gives |
 | --- | --- |
@@ -154,7 +154,7 @@ The main keys of the health block:
 
 On every update level, each endpoint and each connection has the gauge `wso2_integration_service_up`. Its labels are `service_name`, the name of the endpoint or the connection, and `service_type`, `file-inbound` or `file-connection`. The gauge is 0 while the state is DOWN or BREAKER_OPEN. In every other state, PAUSED included, it is above 0. It then holds the time in seconds at which it last turned up, as the server sets it for every service. So an alert checks for 0.
 
-The update level that carries this work adds these metrics, with the labels `kind`, `INBOUND` or `CONNECTION`, and `name`.
+Update level 27 of WSO2 Integrator: MI 4.6.0 adds these metrics, with the labels `kind`, `INBOUND` or `CONNECTION`, and `name`.
 
 | Metric | Type | Meaning |
 | --- | --- | --- |

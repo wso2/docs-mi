@@ -119,7 +119,7 @@ Read more: [observability]({{base_path}}/reference/connectors/file-inbound/1.x/f
 
 ## Versions and the server level
 
-Both artifacts run on WSO2 Integrator: MI 4.6.0. They are released together. The health block in the management API and the full set of Prometheus metrics come with the update level of WSO2 Integrator: MI 4.6.0 that carries this work. On an older update level the same CApp deploys and runs, a change to DOWN or to DEGRADED is in the log, and Prometheus shows one gauge per endpoint and per connection.
+Both artifacts run on WSO2 Integrator: MI 4.6.0. They are released together. The health block in the management API and the full set of Prometheus metrics come with update level 27 of WSO2 Integrator: MI 4.6.0. On an older update level the same CApp deploys and runs, a change to DOWN or to DEGRADED is in the log, and Prometheus shows one gauge per endpoint and per connection.
 
 Do not mix versions on one node. One node runs one version of the file inbound and one version of the file connector, and all applications of a node move to the new versions together. Mixed versions on one node are not supported.
 

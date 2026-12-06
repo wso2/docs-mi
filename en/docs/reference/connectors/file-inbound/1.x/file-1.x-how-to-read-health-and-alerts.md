@@ -6,7 +6,7 @@ At the end of this guide you read the health of a file inbound endpoint and of a
 
 1. Read the log. Each health line of an endpoint starts with `[inbound:<name>]`, and each health line of a connection with `[connection:<name>]`. The breaker lines of a connection come from the logger `org.wso2.integration.connector.core.pool.CircuitBreaker` and do not name the connection. A change to DOWN is logged as an ERROR, and a change to DEGRADED as a WARN. The line carries the whole health block. A change back to OK, to PAUSED or to BREAKER_OPEN is logged at DEBUG.
 
-2. Call the management API with an admin user. [Working with the management API]({{base_path}}/observe-and-manage/working-with-management-api/) explains the login. The port is 9164 on a default server. The health block of a file endpoint and the list `connections` come with the update level that carries this work.
+2. Call the management API with an admin user. [Working with the management API]({{base_path}}/observe-and-manage/working-with-management-api/) explains the login. The port is 9164 on a default server. The health block of a file endpoint and the list `connections` come with update level 27 of WSO2 Integrator: MI 4.6.0.
 
     ```bash
     TOKEN=$(curl -sk -u admin:admin https://localhost:9164/management/login \
@@ -45,7 +45,7 @@ At the end of this guide you read the health of a file inbound endpoint and of a
 
     The status word is active for OK, degraded for DEGRADED, failed for DOWN, breaker_open for BREAKER_OPEN and paused for PAUSED. The [operations page]({{base_path}}/reference/connectors/file-inbound/1.x/file-1.x-operations/) explains each state and the main keys.
 
-3. Scrape the metrics of the server as [setting up Grafana based observability on a VM]({{base_path}}/observe-and-manage/setting-up-cloud-native-observability-on-a-vm/) shows. On every update level each endpoint and each connection has the gauge `wso2_integration_service_up`. Its labels are `service_name`, the name of the endpoint or the connection, and `service_type`, `file-inbound` or `file-connection`. The gauge is 0 while the state is DOWN or BREAKER_OPEN. In every other state, PAUSED included, it is above 0. It then holds the time in seconds at which the service last turned up, not 1. So an alert tests for 0. The update level that carries this work adds `wso2_integration_file_state` and the other metrics of the operations page.
+3. Scrape the metrics of the server as [setting up Grafana based observability on a VM]({{base_path}}/observe-and-manage/setting-up-cloud-native-observability-on-a-vm/) shows. On every update level each endpoint and each connection has the gauge `wso2_integration_service_up`. Its labels are `service_name`, the name of the endpoint or the connection, and `service_type`, `file-inbound` or `file-connection`. The gauge is 0 while the state is DOWN or BREAKER_OPEN. In every other state, PAUSED included, it is above 0. It then holds the time in seconds at which the service last turned up, not 1. So an alert tests for 0. Update level 27 adds `wso2_integration_file_state` and the other metrics of the operations page.
 
 4. Set the alerts. Alert on the gauge when it is 0.
 

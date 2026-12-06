@@ -93,7 +93,7 @@ When the held flow ends, the sequence logs `hold = ended`. The change back to OK
 
 ## The health words
 
-While the poll hangs, the endpoint shows DOWN, status word `failed`. The gauge `wso2_integration_service_up` of the endpoint is 0. With the update level of WSO2 Integrator: MI 4.6.0 that carries this work, the call `GET /management/inbound-endpoints?inboundEndpointName=OrdersIn` of the management API returns the status word and the health block with the state DOWN, the gauge `wso2_integration_file_state` with the label `state` DOWN is 1, and `wso2_integration_file_last_success_seconds` keeps the time of the last success. In our run the endpoint went back to OK when the held flow ended. The health is published every 10 s, so the log line and the gauge can show a change up to 10 s late.
+While the poll hangs, the endpoint shows DOWN, status word `failed`. The gauge `wso2_integration_service_up` of the endpoint is 0. From update level 27 of WSO2 Integrator: MI 4.6.0 on, the call `GET /management/inbound-endpoints?inboundEndpointName=OrdersIn` of the management API returns the status word and the health block with the state DOWN, the gauge `wso2_integration_file_state` with the label `state` DOWN is 1, and `wso2_integration_file_last_success_seconds` keeps the time of the last success. In our run the endpoint went back to OK when the held flow ended. The health is published every 10 s, so the log line and the gauge can show a change up to 10 s late.
 
 ## A slow flow looks the same
 

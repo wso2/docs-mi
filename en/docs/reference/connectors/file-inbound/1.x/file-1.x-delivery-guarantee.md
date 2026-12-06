@@ -65,7 +65,7 @@ Outside the conditions a file can be lost in these cases.
 4. Two pollers on a server where the lock is not exclusive, with reused names. A late poller can delete a new delivery unread. See condition 7.
 5. A server that removes a file after a read. See condition 11.
 6. A connector step that comes later than `streamIdleTimeout` after the read, while a producer replaces the file in that gap. The move or the delete then works on a delivery that was never read, and the operation logs `The stream lease of <path> reached streamIdleTimeout`. See condition 10.
-7. An update level of WSO2 Integrator: MI 4.6.0 before the one that carries this work. There a text file can be lost when a connector operation that does not read the body runs before the write. The [troubleshooting page]({{base_path}}/reference/connectors/file-inbound/1.x/file-1.x-troubleshooting/) gives two ways around it.
+7. An update level of WSO2 Integrator: MI 4.6.0 below 27. There a text file can be lost when a connector operation that does not read the body runs before the write. The [troubleshooting page]({{base_path}}/reference/connectors/file-inbound/1.x/file-1.x-troubleshooting/) gives two ways around it.
 
 ## FTP and FTPS
 
