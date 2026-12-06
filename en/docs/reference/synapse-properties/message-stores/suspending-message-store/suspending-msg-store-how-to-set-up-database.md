@@ -12,95 +12,26 @@ At the end of this guide a node of WSO2 Integrator: MI has found the shared tabl
     GRANT SELECT, INSERT, DELETE ON <DB_NAME>.* TO '<DB_USER>'@'%';
     ```
 
-    The store runs only select, insert and delete on this table. It runs no update. On PostgreSQL the user also needs the right to use the sequence of the `ID` column.
+    The store runs only select, insert and delete on this table. It runs no update. On PostgreSQL the user also needs the right to use the sequence that the script creates with the table.
 
-2. Run the script for your database type once, as a user that can create tables.
+2. Run the script of your database once, as a user that can create tables. Each database type has its own script under `<MI_HOME>/dbscripts`.
 
-    === "MySQL"
-        ```sql
-        CREATE TABLE IF NOT EXISTS SUSPEND_CALLBACK_TABLE (
-          ID              BIGINT NOT NULL AUTO_INCREMENT,
-          GROUP_ID        VARCHAR(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
-          STORE_NAME      VARCHAR(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
-          CORRELATION_KEY VARCHAR(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL,
-          CONTENT_TYPE    VARCHAR(255) CHARACTER SET utf8mb4 NOT NULL,
-          HEADERS         MEDIUMTEXT CHARACTER SET utf8mb4,
-          PAYLOAD         MEDIUMTEXT CHARACTER SET utf8mb4,
-          CREATED_AT      BIGINT NOT NULL,
-          PRIMARY KEY (ID)
-        ) ENGINE=InnoDB;
-        ```
-    === "PostgreSQL"
-        ```sql
-        CREATE TABLE IF NOT EXISTS SUSPEND_CALLBACK_TABLE (
-          ID              BIGSERIAL NOT NULL,
-          GROUP_ID        VARCHAR(255) COLLATE "C" NOT NULL,
-          STORE_NAME      VARCHAR(255) COLLATE "C" NOT NULL,
-          CORRELATION_KEY VARCHAR(255) COLLATE "C" NOT NULL,
-          CONTENT_TYPE    VARCHAR(255) NOT NULL,
-          HEADERS         TEXT,
-          PAYLOAD         TEXT,
-          CREATED_AT      BIGINT NOT NULL,
-          PRIMARY KEY (ID)
-        );
-        ```
-    === "SQL Server"
-        ```sql
-        IF NOT EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[SUSPEND_CALLBACK_TABLE]') AND type in (N'U'))
-        CREATE TABLE SUSPEND_CALLBACK_TABLE (
-          ID              BIGINT IDENTITY (1,1) NOT NULL,
-          GROUP_ID        VARCHAR(255) COLLATE Latin1_General_CS_AS NOT NULL,
-          STORE_NAME      VARCHAR(255) COLLATE Latin1_General_CS_AS NOT NULL,
-          CORRELATION_KEY VARCHAR(255) COLLATE Latin1_General_CS_AS NOT NULL,
-          CONTENT_TYPE    VARCHAR(255) NOT NULL,
-          HEADERS         NVARCHAR(MAX),
-          PAYLOAD         NVARCHAR(MAX),
-          CREATED_AT      BIGINT NOT NULL,
-          PRIMARY KEY (ID)
-        );
-        ```
-    === "Oracle"
-        ```sql
-        CREATE TABLE SUSPEND_CALLBACK_TABLE (
-          ID              NUMBER(19) GENERATED ALWAYS AS IDENTITY (START WITH 1 INCREMENT BY 1) NOT NULL,
-          GROUP_ID        VARCHAR2(255) NOT NULL,
-          STORE_NAME      VARCHAR2(255) NOT NULL,
-          CORRELATION_KEY VARCHAR2(255) NOT NULL,
-          CONTENT_TYPE    VARCHAR2(255) NOT NULL,
-          HEADERS         CLOB,
-          PAYLOAD         CLOB,
-          CREATED_AT      NUMBER(19) NOT NULL,
-          PRIMARY KEY (ID)
-        );
-        ```
-    === "Oracle RAC"
-        ```sql
-        CREATE TABLE SUSPEND_CALLBACK_TABLE (
-          ID              NUMBER(19) GENERATED ALWAYS AS IDENTITY (START WITH 1 INCREMENT BY 1) NOT NULL,
-          GROUP_ID        VARCHAR2(255) NOT NULL,
-          STORE_NAME      VARCHAR2(255) NOT NULL,
-          CORRELATION_KEY VARCHAR2(255) NOT NULL,
-          CONTENT_TYPE    VARCHAR2(255) NOT NULL,
-          HEADERS         CLOB,
-          PAYLOAD         CLOB,
-          CREATED_AT      NUMBER(19) NOT NULL,
-          PRIMARY KEY (ID)
-        );
-        ```
-    === "DB2"
-        ```sql
-        CREATE TABLE SUSPEND_CALLBACK_TABLE (
-          ID              BIGINT NOT NULL GENERATED ALWAYS AS IDENTITY (START WITH 1, INCREMENT BY 1),
-          GROUP_ID        VARCHAR(255) NOT NULL,
-          STORE_NAME      VARCHAR(255) NOT NULL,
-          CORRELATION_KEY VARCHAR(255) NOT NULL,
-          CONTENT_TYPE    VARCHAR(255) NOT NULL,
-          HEADERS         CLOB(16M),
-          PAYLOAD         CLOB(16M),
-          CREATED_AT      BIGINT NOT NULL,
-          PRIMARY KEY (ID)
-        );
-        ```
+    | Database | Script |
+    | --- | --- |
+    | MySQL | `<MI_HOME>/dbscripts/mysql/mysql_suspend_store.sql` |
+    | PostgreSQL | `<MI_HOME>/dbscripts/postgres/postgresql_suspend_store.sql` |
+    | SQL Server | `<MI_HOME>/dbscripts/mssql/mssql_suspend_store.sql` |
+    | Oracle | `<MI_HOME>/dbscripts/oracle/oracle_suspend_store.sql` |
+    | Oracle RAC | `<MI_HOME>/dbscripts/oracle-rac/oracle_rac_suspend_store.sql` |
+    | DB2 | `<MI_HOME>/dbscripts/db2/db2_suspend_store.sql` |
+
+    On MySQL, give the file to the mysql client:
+
+    ```bash
+    mysql -h <DB_HOST> -u <ADMIN_USER> -p <DB_NAME> < <MI_HOME>/dbscripts/mysql/mysql_suspend_store.sql
+    ```
+
+    Our tests ran the MySQL script with the mysql client in the same way, with the password from a variable and not at the prompt.
 
 3. Check the table. On MySQL:
 
@@ -148,7 +79,7 @@ When the line is missing, look for a line that starts with `Suspend store table 
 
 More than one node needs one relational database that every node can reach. The nodes do not have to be clustered for it. They share only this database.
 
-The table is one table, `SUSPEND_CALLBACK_TABLE`. It has the columns `ID`, `GROUP_ID`, `STORE_NAME`, `CORRELATION_KEY`, `CONTENT_TYPE`, `HEADERS`, `PAYLOAD` and `CREATED_AT`. The primary key is `ID`. There is no other index, and none must be added. Every read and every delete of the store goes by the `ID`. On Oracle the database itself adds one index for each of the two large text columns. That is expected.
+The script creates one table, `SUSPEND_CALLBACK_TABLE`. Do not add an index to it. Every read and every delete of the store goes by the primary key. On Oracle the database itself adds an index for each large text column. That is expected.
 
 The table holds one row for each callback that reached a node which does not hold its flow, from the moment it is written to the moment the node of the flow takes it. A parked flow has no row. The parked message is never in the database, it stays in the memory of its node. With no callback on its way the table is empty.
 
@@ -164,11 +95,11 @@ The database must store Unicode, because a callback payload can hold any charact
 
 | Database | What to do | What our test database had |
 | --- | --- | --- |
-| MySQL | nothing. The script sets `utf8mb4` on every text column itself, so the default character set of the schema does not matter | a schema with the default character set latin1 |
+| MySQL | nothing. The script sets `utf8mb4` itself, so the default character set of the schema does not matter | a schema with the default character set latin1 |
 | PostgreSQL | create the database of the table so that it stores Unicode | the encoding `UTF8` |
 | Oracle | create the database of the table so that it stores Unicode | the character set `AL32UTF8` |
 | DB2 | create the database of the table so that it stores Unicode | the code set UTF 8 |
-| SQL Server | nothing. The script uses `NVARCHAR(MAX)` for the headers and the payload | no setting of its own |
+| SQL Server | nothing. The script stores the headers and the payload as Unicode text | no setting of its own |
 
 On each of the five databases a payload with characters of 4 bytes in UTF 8 came back equal.
 
