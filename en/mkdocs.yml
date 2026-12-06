@@ -1131,7 +1131,7 @@ nav:
                   - How to Guides:
                       - How to Guides Overview: reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-how-to-guides.md
                       - 1. Set Up the Table and the Datasource: reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-how-to-set-up-database.md
-                      - 2. Configure a Cluster: reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-how-to-configure-cluster.md
+                      - 2. Run the Store on More than One Node: reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-how-to-run-more-than-one-node.md
                       - 3. Size the Store: reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-how-to-size.md
                       - 4. Stop a Node Safely: reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-how-to-stop-node.md
                   - Performance: reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-performance.md

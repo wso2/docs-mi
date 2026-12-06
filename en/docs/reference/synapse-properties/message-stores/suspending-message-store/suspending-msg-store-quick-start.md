@@ -1,4 +1,4 @@
-# Quick Start
+# Quick start
 
 In a few minutes one node of WSO2 Integrator: MI takes a request, calls a backend, parks the flow and answers the client when you send the callback. Then you let one request time out. The node needs no database for this page.
 

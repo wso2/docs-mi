@@ -1,4 +1,4 @@
-# Size the Store
+# Size the store
 
 This guide gives the rules to size a suspending message store of WSO2 Integrator: MI: the parked flows, the heap, the database, the timeouts and the worker pool. Each rule says what it is based on.
 
@@ -33,6 +33,14 @@ This guide gives the rules to size a suspending message store of WSO2 Integrator
 
 11. Check the worker pool. The resumed flow runs on the worker pool of the server, the one that clone and iterate use. A blocking call after the store holds a worker thread for its time.
 
+## Verify
+
+Watch three things under your own load.
+
+1. The count of the table and the age of its oldest entry. That age is the current time minus the lowest `CREATED_AT` of the table, a time in milliseconds on the clock of the node that wrote the entry. It has to stay clearly below the grace period.
+2. The line with no free dispatch permit, see [the worker pool and its permits](#the-worker-pool-and-its-permits). A node that writes it again and again is at the bound of its worker pool.
+3. The not found sequence. A callback of a flow that still waits must not end in it.
+
 ## The grace period
 
 The grace period is how long a callback that no flow has taken is kept. It has a lower bound. A callback that its node takes later than the grace period can be lost, because another node may have removed the entry by then.
@@ -62,17 +70,9 @@ At 1200 requests a second on three nodes, which is 400 resumes a second for each
 
 A node that is meant to take more than about 400 resumes a second can need a larger worker pool. We ran every test with the default pool and did not test a larger one.
 
-## Verify
-
-Watch three things under your own load.
-
-1. The count of the table and the age of its oldest entry. That age is the current time minus the lowest `CREATED_AT` of the table, a time in milliseconds on the clock of the node that wrote the entry. It has to stay clearly below the grace period.
-2. The line with no free dispatch permit above. A node that writes it again and again is at the bound of its worker pool.
-3. The not found sequence. A callback of a flow that still waits must not end in it.
-
 ## What our tests do not show
 
-The rate on a cluster with a real network between the nodes and the database. Our nodes, the database and the load client ran on one machine. Measure the target rate and the whole transaction through the real path in your own environment, and size the grace period from the time a callback needs there.
+The rate on several nodes with a real network between the nodes and the database. Our nodes, the database and the load client ran on one machine. Measure the target rate and the whole transaction through the real path in your own environment, and size the grace period from the time a callback needs there.
 
 ## Undo
 

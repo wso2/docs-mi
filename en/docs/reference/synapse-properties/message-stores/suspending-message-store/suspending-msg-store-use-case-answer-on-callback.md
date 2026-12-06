@@ -1,4 +1,4 @@
-# Answer a Client on a Later Callback
+# Answer a client on a later callback
 
 A client sends a request and keeps its connection open. The flow calls a backend that only accepts the request. The flow parks, and when the backend sends the callback the flow continues and answers the client with the payload of the callback. No thread is held while the flow waits. In our test one node of WSO2 Integrator: MI answered 2000 such requests a second for 180 s, and the store added 10 ms at the median.
 
@@ -16,26 +16,6 @@ A client sends a request and keeps its connection open. The flow calls a backend
 
 This page is the case where the callback reaches the node that holds the flow. On one node that is every callback. The [second use case]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-use-case-callback-on-another-node/) is the callback on another node.
 
-## The artifacts
-
-The store. Every parameter is required except `onDestroy.sequence`, and none has a default.
-
-```xml
-<messageStore name="PENDING_REQUESTS" class="org.apache.synapse.message.store.impl.suspend.SuspendMessageStore">
-    <parameter name="correlation.property">CORRELATION_ID</parameter>
-    <parameter name="timeout">30000</parameter>
-    <parameter name="onTimeout.sequence">PendingTimeoutSeq</parameter>
-    <parameter name="onNotFound.sequence">CallbackNotFoundSeq</parameter>
-    <parameter name="onDestroy.sequence">PendingDestroySeq</parameter>
-    <parameter name="max.entries">1000</parameter>
-    <parameter name="grace">5000</parameter>
-    <parameter name="headers">keep</parameter>
-    <parameter name="registry">database</parameter>
-</messageStore>
-```
-
-The values above are the ones of the sample. They are for a person with two terminals and are not a recommendation. `registry` is `none` for one node and `database` for more than one node.
-
 The two lines in the flows.
 
 ```xml
@@ -48,7 +28,269 @@ The two lines in the flows.
 <respond/>
 ```
 
-The store and the flows that use it go in one CAR. The [quick start]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-quick-start/) has the whole sample.
+## The artifacts
+
+The sample of the [quick start]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-quick-start/), as we ran it. Here it runs on a node with the shared table, so that you can see that a callback on the node of its flow uses no database. On one node with no database the resources `/sample/local/orders` and `/sample/local/callback` do the same, as the quick start shows.
+
+=== "API"
+    ```xml
+    <api xmlns="http://ws.apache.org/ns/synapse" name="SuspendResumeSampleApi" context="/sample">
+        <resource methods="POST" uri-template="/orders" faultSequence="SampleFaultSeq">
+            <inSequence>
+                <property name="CORRELATION_ID" expression="$trp:X-Correlation-Id"/>
+                <filter source="boolean($ctx:CORRELATION_ID)" regex="false">
+                    <then>
+                        <property name="CORRELATION_ID" expression="get-property('MessageID')"/>
+                    </then>
+                    <else/>
+                </filter>
+                <header name="X-Correlation-Id" scope="transport" expression="$ctx:CORRELATION_ID"/>
+                <call>
+                    <endpoint key="CoreSystemEndpoint"/>
+                </call>
+                <store messageStore="PENDING_REQUESTS"/>
+                <payloadFactory media-type="json">
+                    <format>{"key":"$1","result":$2}</format>
+                    <args>
+                        <arg evaluator="xml" expression="$ctx:CORRELATION_ID"/>
+                        <arg evaluator="json" expression="$"/>
+                    </args>
+                </payloadFactory>
+                <respond/>
+            </inSequence>
+        </resource>
+        <resource methods="POST" uri-template="/callback" faultSequence="SampleFaultSeq">
+            <inSequence>
+                <property name="CORRELATION_ID" expression="$trp:X-Correlation-Id"/>
+                <store messageStore="PENDING_REQUESTS" action="resume"/>
+                <payloadFactory media-type="json">
+                    <format>{"ack":true}</format>
+                    <args/>
+                </payloadFactory>
+                <respond/>
+            </inSequence>
+        </resource>
+        <resource methods="POST" uri-template="/local/orders" faultSequence="SampleFaultSeq">
+            <inSequence>
+                <property name="CORRELATION_ID" expression="$trp:X-Correlation-Id"/>
+                <filter source="boolean($ctx:CORRELATION_ID)" regex="false">
+                    <then>
+                        <property name="CORRELATION_ID" expression="get-property('MessageID')"/>
+                    </then>
+                    <else/>
+                </filter>
+                <header name="X-Correlation-Id" scope="transport" expression="$ctx:CORRELATION_ID"/>
+                <call>
+                    <endpoint key="CoreSystemEndpoint"/>
+                </call>
+                <store messageStore="PENDING_REQUESTS_LOCAL"/>
+                <payloadFactory media-type="json">
+                    <format>{"key":"$1","result":$2}</format>
+                    <args>
+                        <arg evaluator="xml" expression="$ctx:CORRELATION_ID"/>
+                        <arg evaluator="json" expression="$"/>
+                    </args>
+                </payloadFactory>
+                <respond/>
+            </inSequence>
+        </resource>
+        <resource methods="POST" uri-template="/local/callback" faultSequence="SampleFaultSeq">
+            <inSequence>
+                <property name="CORRELATION_ID" expression="$trp:X-Correlation-Id"/>
+                <store messageStore="PENDING_REQUESTS_LOCAL" action="resume"/>
+                <payloadFactory media-type="json">
+                    <format>{"ack":true}</format>
+                    <args/>
+                </payloadFactory>
+                <respond/>
+            </inSequence>
+        </resource>
+        <resource methods="POST" uri-template="/core" faultSequence="SampleFaultSeq">
+            <inSequence>
+                <payloadFactory media-type="json">
+                    <format>{"accepted":true}</format>
+                    <args/>
+                </payloadFactory>
+                <property name="HTTP_SC" value="202" scope="axis2"/>
+                <respond/>
+            </inSequence>
+        </resource>
+    </api>
+    ```
+=== "Message stores"
+    ```xml
+    <messageStore xmlns="http://ws.apache.org/ns/synapse" name="PENDING_REQUESTS" class="org.apache.synapse.message.store.impl.suspend.SuspendMessageStore">
+        <parameter name="correlation.property">CORRELATION_ID</parameter>
+        <parameter name="timeout">30000</parameter>
+        <parameter name="onTimeout.sequence">PendingTimeoutSeq</parameter>
+        <parameter name="onNotFound.sequence">CallbackNotFoundSeq</parameter>
+        <parameter name="onDestroy.sequence">PendingDestroySeq</parameter>
+        <parameter name="max.entries">1000</parameter>
+        <parameter name="grace">5000</parameter>
+        <parameter name="headers">keep</parameter>
+        <parameter name="registry">database</parameter>
+    </messageStore>
+    ```
+    ```xml
+    <messageStore xmlns="http://ws.apache.org/ns/synapse" name="PENDING_REQUESTS_LOCAL" class="org.apache.synapse.message.store.impl.suspend.SuspendMessageStore">
+        <parameter name="correlation.property">CORRELATION_ID</parameter>
+        <parameter name="timeout">30000</parameter>
+        <parameter name="onTimeout.sequence">PendingTimeoutSeq</parameter>
+        <parameter name="onNotFound.sequence">CallbackNotFoundSeq</parameter>
+        <parameter name="onDestroy.sequence">PendingDestroySeq</parameter>
+        <parameter name="max.entries">1000</parameter>
+        <parameter name="grace">5000</parameter>
+        <parameter name="headers">keep</parameter>
+        <parameter name="registry">none</parameter>
+    </messageStore>
+    ```
+=== "Timeout sequence"
+    ```xml
+    <sequence xmlns="http://ws.apache.org/ns/synapse" name="PendingTimeoutSeq">
+        <payloadFactory media-type="json">
+            <format>{"error":"TIMEOUT","key":"$1"}</format>
+            <args>
+                <arg evaluator="xml" expression="$ctx:CORRELATION_ID"/>
+            </args>
+        </payloadFactory>
+        <property name="HTTP_SC" value="504" scope="axis2"/>
+        <respond/>
+    </sequence>
+    ```
+=== "Destroy sequence"
+    ```xml
+    <sequence xmlns="http://ws.apache.org/ns/synapse" name="PendingDestroySeq">
+        <payloadFactory media-type="json">
+            <format>{"error":"DESTROYED","key":"$1"}</format>
+            <args>
+                <arg evaluator="xml" expression="$ctx:CORRELATION_ID"/>
+            </args>
+        </payloadFactory>
+        <property name="HTTP_SC" value="503" scope="axis2"/>
+        <respond/>
+    </sequence>
+    ```
+=== "Not found sequence"
+    ```xml
+    <sequence xmlns="http://ws.apache.org/ns/synapse" name="CallbackNotFoundSeq">
+        <log level="custom">
+            <property name="CALLBACK_WITH_NO_FLOW" expression="$ctx:CORRELATION_ID"/>
+            <property name="REASON" expression="$ctx:SUSPEND_REASON"/>
+            <property name="STORE" expression="$ctx:SUSPEND_STORE"/>
+        </log>
+    </sequence>
+    ```
+=== "Fault sequence"
+    ```xml
+    <sequence xmlns="http://ws.apache.org/ns/synapse" name="SampleFaultSeq">
+        <filter source="boolean($axis2:HTTP_SC)" regex="false">
+            <then>
+                <property name="HTTP_SC" value="500" scope="axis2"/>
+            </then>
+            <else/>
+        </filter>
+        <payloadFactory media-type="json">
+            <format>{"error":"FAULT","key":"$1","message":"$2"}</format>
+            <args>
+                <arg evaluator="xml" expression="$ctx:CORRELATION_ID"/>
+                <arg evaluator="xml" expression="$ctx:ERROR_MESSAGE"/>
+            </args>
+        </payloadFactory>
+        <respond/>
+    </sequence>
+    ```
+=== "Endpoint"
+    ```xml
+    <endpoint xmlns="http://ws.apache.org/ns/synapse" name="CoreSystemEndpoint">
+        <address uri="http://localhost:8290/sample/core">
+            <timeout>
+                <duration>10000</duration>
+                <responseAction>fault</responseAction>
+            </timeout>
+            <suspendOnFailure>
+                <errorCodes>-1</errorCodes>
+                <initialDuration>0</initialDuration>
+                <progressionFactor>1.0</progressionFactor>
+                <maximumDuration>0</maximumDuration>
+            </suspendOnFailure>
+            <markForSuspension>
+                <errorCodes>-1</errorCodes>
+            </markForSuspension>
+        </address>
+    </endpoint>
+    ```
+
+The store `PENDING_REQUESTS` is the one of this page. Every parameter is required except `onDestroy.sequence`, and none has a default. The values are the ones of the sample. They are for a person with two terminals and are not a recommendation. `registry` is `none` for one node and `database` for more than one node. The store and the flows that use it go in one CAR.
+
+The node has the datasource of the table and the section `[suspend_store]` in `<MI_HOME>/conf/deployment.toml`. [Set up the table and the datasource]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-how-to-set-up-database/) has the steps and the script for each database.
+
+```toml
+[[datasource]]
+id = "SUSPEND_STORE_DB"
+url = "jdbc:mysql://<DB_HOST>:3306/<DB_NAME>?rewriteBatchedStatements=true"
+username = "<DB_USER>"
+password = "<DB_PASSWORD>"
+driver = "com.mysql.cj.jdbc.Driver"
+pool_options.maxActive = 50
+pool_options.maxWait = 60000
+pool_options.testOnBorrow = true
+
+[suspend_store]
+datasource = "SUSPEND_STORE_DB"
+```
+
+Build the CAR of the project, copy it to the node and start the node. An untouched installation listens for HTTP on port 8290. The endpoint of the sample calls `http://localhost:8290/sample/core`, which is this same node.
+
+```bash
+cp <YOUR_CAR_FILE> <MI_HOME>/repository/deployment/server/carbonapps/
+```
+
+Terminal 1, the request. The command does not return, the flow is parked.
+
+```bash
+curl -i -X POST http://localhost:8290/sample/orders \
+  -H 'Content-Type: application/json' -H 'X-Correlation-Id: demo-1' \
+  -d '{"order":"A-100"}'
+```
+
+Terminal 2, the callback to the same node, within 30 s.
+
+```bash
+curl -i -X POST http://localhost:8290/sample/callback \
+  -H 'Content-Type: application/json' -H 'X-Correlation-Id: demo-1' \
+  -d '{"status":"COMPLETED","reference":"R-1"}'
+```
+
+## What the client gets
+
+Terminal 2 gets `{"ack":true}`. Terminal 1 returns at that moment with status 200 and this body:
+
+```text
+{"key":"demo-1","result":{"status":"COMPLETED","reference":"R-1"}}
+```
+
+The node took the flow in its own memory and continued it with the payload of the callback. The table was not used: the count is still 0, and no row was written in between.
+
+```sql
+SELECT COUNT(*) FROM SUSPEND_CALLBACK_TABLE;
+-- 0
+```
+
+The mediators after the first store mediator ran when the flow continued. At that moment the message was the payload of the callback. So the payloadFactory mediator after the store built the answer of the client from the callback.
+
+## The key
+
+The key must be new for every wait and never used again. Use the message id of the request, or a value made for that wait, which the backend sends back in its callback. A business key that can come again is not a key. A late callback for a key continues whatever flow waits under that key at that moment. So with a key that comes again the answer of an old request can reach a new client.
+
+The key is ASCII letters, digits and the characters dot, underscore, colon, at sign, slash and hyphen, 1 to 255 characters.
+
+## What to keep in mind
+
+1. After the resume the store no longer protects the client. The rest of the flow owns the connection, as after any non blocking call.
+2. The resumed flow runs on the worker pool of the server, the one that clone and iterate use. A blocking call after the store holds a worker thread for its time.
+3. The payload of a callback must be JSON or XML. Another content type fails the callback flow and nothing is kept.
+4. The callback flow learns only that its callback was accepted. It does not learn the outcome of the resume.
+5. A suspend can be refused, for example when the store is full. A refusal is a fault of the flow, and the fault sequence of the flow decides the answer. After a call to a backend the client gets 500 unless the fault sequence sets a status, see [the limit on a refused suspend]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-operations-guide/#a-refused-suspend-after-a-backend-call-answers-500).
 
 ## The parameters that matter
 
@@ -61,12 +303,6 @@ The store and the flows that use it go in one CAR. The [quick start]({{base_path
 
 The [configuration reference]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-configuration-reference/) has every parameter.
 
-## The key
-
-The key must be new for every wait and never used again. Use the message id of the request, or a value made for that wait, which the backend sends back in its callback. A business key that can come again is not a key. A late callback for a key continues whatever flow waits under that key at that moment. So with a key that comes again the answer of an old request can reach a new client.
-
-The key is ASCII letters, digits and the characters dot, underscore, colon, at sign, slash and hyphen, 1 to 255 characters.
-
 ## The log lines
 
 A park and a resume write no line at the normal log level. To see every step of one flow, turn on two DEBUG loggers in `<MI_HOME>/conf/log4j2.properties`: `org.apache.synapse.message.store.impl.suspend` and `org.wso2.micro.integrator.initializer.suspend`. Take them out after the test, they write several lines for every flow.
@@ -77,7 +313,7 @@ A suspend that the store refuses writes one WARN line with the store, the key an
 Suspending store [<store>] refused key [<key>], <reason>
 ```
 
-## The measured outcome
+## The result on the test bench
 
 One node. Every callback reaches the node of its flow. The backend of the test sends each callback after 2 s.
 
@@ -94,11 +330,3 @@ In a second test fifty flows with the callback on the node of the flow ran no in
 A parked flow of this shape took about 76 KB of heap at a payload of 1 KB and about 82 KB at 10 KB. We measured that with 5000 flows parked on one node with a heap of 2 GB.
 
 Our function tests also ran the store inside a nested sequence, inside a foreach and inside a scatter gather, and with a store name read from the message. All passed.
-
-## What to keep in mind
-
-1. After the resume the store no longer protects the client. The rest of the flow owns the connection, as after any non blocking call.
-2. The resumed flow runs on the worker pool of the server, the one that clone and iterate use. A blocking call after the store holds a worker thread for its time.
-3. The payload of a callback must be JSON or XML. Another content type fails the callback flow and nothing is kept.
-4. The callback flow learns only that its callback was accepted. It does not learn the outcome of the resume.
-5. A suspend can be refused, for example when the store is full. A refusal is a fault of the flow, and the fault sequence of the flow decides the answer. After a call to a backend the client gets 500 unless the fault sequence sets a status, see [the limit on a refused suspend]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-operations-guide/#a-refused-suspend-after-a-backend-call-answers-500).
