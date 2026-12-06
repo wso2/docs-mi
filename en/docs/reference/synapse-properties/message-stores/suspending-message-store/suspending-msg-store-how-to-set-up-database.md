@@ -1,14 +1,6 @@
-# Set Up the Table and the Datasource
+# Set up the table and the datasource
 
 At the end of this guide a node of WSO2 Micro Integrator has found the shared table of the suspending message store and logs that its database side is on. More than one node needs this. One node with a store that has `registry` set to `none` does not.
-
-## What the table is
-
-More than one node needs one relational database that every node can reach. The nodes do not have to be clustered for it. They share only this database.
-
-The table is one table, `SUSPEND_CALLBACK_TABLE`. It has the columns `ID`, `GROUP_ID`, `STORE_NAME`, `CORRELATION_KEY`, `CONTENT_TYPE`, `HEADERS`, `PAYLOAD` and `CREATED_AT`. The primary key is `ID`. There is no other index, and none must be added. Every read and every delete of the store goes by the `ID`. On Oracle the database itself adds one index for each of the two large text columns. That is expected.
-
-The table holds one row for each callback that reached a node which does not hold its flow, from the moment it is written to the moment the node of the flow takes it. A parked flow has no row. The parked message is never in the database, it stays in the memory of its node. With no callback on its way the table is empty.
 
 ## Steps
 
@@ -151,6 +143,14 @@ Suspend store services registered in group [default], poll interval 200 ms, writ
 ```
 
 When the line is missing, look for a line that starts with `Suspend store table is missing or unreachable`. It names the cause. Check the URL, the user and that the script was run. The node tries again every 5 s by itself, and no restart is needed.
+
+## What the table is
+
+More than one node needs one relational database that every node can reach. The nodes do not have to be clustered for it. They share only this database.
+
+The table is one table, `SUSPEND_CALLBACK_TABLE`. It has the columns `ID`, `GROUP_ID`, `STORE_NAME`, `CORRELATION_KEY`, `CONTENT_TYPE`, `HEADERS`, `PAYLOAD` and `CREATED_AT`. The primary key is `ID`. There is no other index, and none must be added. Every read and every delete of the store goes by the `ID`. On Oracle the database itself adds one index for each of the two large text columns. That is expected.
+
+The table holds one row for each callback that reached a node which does not hold its flow, from the moment it is written to the moment the node of the flow takes it. A parked flow has no row. The parked message is never in the database, it stays in the memory of its node. With no callback on its way the table is empty.
 
 ## What each script does at a second run
 

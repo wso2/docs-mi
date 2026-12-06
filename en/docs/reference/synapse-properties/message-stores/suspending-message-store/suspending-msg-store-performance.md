@@ -74,7 +74,7 @@ A run is clean when no request failed, every answer carried the payload of its c
 
 ## What our tests do not show
 
-The rate on a cluster with a real network between the nodes and the database. Our nodes, the database and the load client ran on one machine. Measure the target rate and the whole transaction through the real path in your own environment, and size the grace period from the time a callback needs there.
+The rate on several nodes with a real network between the nodes and the database. Our nodes, the database and the load client ran on one machine. Measure the target rate and the whole transaction through the real path in your own environment, and size the grace period from the time a callback needs there.
 
 ## The other tests
 

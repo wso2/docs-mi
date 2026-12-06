@@ -1,4 +1,4 @@
-# Configuration Reference
+# Configuration reference
 
 Every parameter of a suspending message store of WSO2 Micro Integrator, the two lines in the flows, and every key of `deployment.toml`, with its default and its range.
 

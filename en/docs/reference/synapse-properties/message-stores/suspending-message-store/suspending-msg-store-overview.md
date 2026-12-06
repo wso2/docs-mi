@@ -1,4 +1,4 @@
-# Suspending Message Store
+# Suspending message store
 
 A client sends a request and waits for the result. The backend accepts the request and sends the result later, as a separate callback. With a suspending message store in WSO2 Micro Integrator the flow of the client waits for that callback with no thread held and with the client connection open. When the callback comes, on any node, the flow continues with the payload of the callback and answers its own client.
 
@@ -87,8 +87,8 @@ Do not use it in these cases.
 | Page | What it has |
 | --- | --- |
 | [Quick start]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-quick-start/) | one node, one request and one callback, in a few minutes |
-| [Use cases]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-use-cases/) | seven shapes, each with its flow, its configuration and the measured outcome |
-| [How to guides]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-how-to-guides/) | set up the table and the datasource, configure a cluster, size the store, stop a node safely |
+| [Use cases]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-use-cases/) | seven shapes, each with its flow, a sample to run and the measured outcome |
+| [How to guides]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-how-to-guides/) | set up the table and the datasource, run the store on more than one node, size the store, stop a node safely |
 | [Performance]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-performance/) | what we measured under load, and on what machine |
 | [Configuration reference]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-configuration-reference/) | every store parameter and every key of `deployment.toml` |
 | [Operations guide]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-operations-guide/) | the log lines, what to watch, the limits |

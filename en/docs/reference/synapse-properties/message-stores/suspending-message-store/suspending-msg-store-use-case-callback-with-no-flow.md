@@ -1,4 +1,4 @@
-# A Callback with No Flow, or a Second Callback
+# A callback with no flow, or a second callback
 
 A callback can come for a key that no flow waits for. The flow has already timed out, or it was lost with its node, or the backend sent the callback twice, or the key is wrong. On WSO2 Micro Integrator such a callback is not dropped in silence. It is kept for the grace period, and then the not found sequence of the store runs once, with the key and the reason. In our test the sequence ran 2.2 s after the callback with a grace period of 2 s.
 
@@ -20,24 +20,254 @@ The not found sequence runs on the callback message. It has no client to answer.
 
 ## The artifacts
 
-The store names the sequence and the grace period.
+The sample of the [quick start]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-quick-start/) on two nodes, node1 on port 8290 and node2 on port 8291, as we ran it.
+
+=== "API"
+    ```xml
+    <api xmlns="http://ws.apache.org/ns/synapse" name="SuspendResumeSampleApi" context="/sample">
+        <resource methods="POST" uri-template="/orders" faultSequence="SampleFaultSeq">
+            <inSequence>
+                <property name="CORRELATION_ID" expression="$trp:X-Correlation-Id"/>
+                <filter source="boolean($ctx:CORRELATION_ID)" regex="false">
+                    <then>
+                        <property name="CORRELATION_ID" expression="get-property('MessageID')"/>
+                    </then>
+                    <else/>
+                </filter>
+                <header name="X-Correlation-Id" scope="transport" expression="$ctx:CORRELATION_ID"/>
+                <call>
+                    <endpoint key="CoreSystemEndpoint"/>
+                </call>
+                <store messageStore="PENDING_REQUESTS"/>
+                <payloadFactory media-type="json">
+                    <format>{"key":"$1","result":$2}</format>
+                    <args>
+                        <arg evaluator="xml" expression="$ctx:CORRELATION_ID"/>
+                        <arg evaluator="json" expression="$"/>
+                    </args>
+                </payloadFactory>
+                <respond/>
+            </inSequence>
+        </resource>
+        <resource methods="POST" uri-template="/callback" faultSequence="SampleFaultSeq">
+            <inSequence>
+                <property name="CORRELATION_ID" expression="$trp:X-Correlation-Id"/>
+                <store messageStore="PENDING_REQUESTS" action="resume"/>
+                <payloadFactory media-type="json">
+                    <format>{"ack":true}</format>
+                    <args/>
+                </payloadFactory>
+                <respond/>
+            </inSequence>
+        </resource>
+        <resource methods="POST" uri-template="/local/orders" faultSequence="SampleFaultSeq">
+            <inSequence>
+                <property name="CORRELATION_ID" expression="$trp:X-Correlation-Id"/>
+                <filter source="boolean($ctx:CORRELATION_ID)" regex="false">
+                    <then>
+                        <property name="CORRELATION_ID" expression="get-property('MessageID')"/>
+                    </then>
+                    <else/>
+                </filter>
+                <header name="X-Correlation-Id" scope="transport" expression="$ctx:CORRELATION_ID"/>
+                <call>
+                    <endpoint key="CoreSystemEndpoint"/>
+                </call>
+                <store messageStore="PENDING_REQUESTS_LOCAL"/>
+                <payloadFactory media-type="json">
+                    <format>{"key":"$1","result":$2}</format>
+                    <args>
+                        <arg evaluator="xml" expression="$ctx:CORRELATION_ID"/>
+                        <arg evaluator="json" expression="$"/>
+                    </args>
+                </payloadFactory>
+                <respond/>
+            </inSequence>
+        </resource>
+        <resource methods="POST" uri-template="/local/callback" faultSequence="SampleFaultSeq">
+            <inSequence>
+                <property name="CORRELATION_ID" expression="$trp:X-Correlation-Id"/>
+                <store messageStore="PENDING_REQUESTS_LOCAL" action="resume"/>
+                <payloadFactory media-type="json">
+                    <format>{"ack":true}</format>
+                    <args/>
+                </payloadFactory>
+                <respond/>
+            </inSequence>
+        </resource>
+        <resource methods="POST" uri-template="/core" faultSequence="SampleFaultSeq">
+            <inSequence>
+                <payloadFactory media-type="json">
+                    <format>{"accepted":true}</format>
+                    <args/>
+                </payloadFactory>
+                <property name="HTTP_SC" value="202" scope="axis2"/>
+                <respond/>
+            </inSequence>
+        </resource>
+    </api>
+    ```
+=== "Message stores"
+    ```xml
+    <messageStore xmlns="http://ws.apache.org/ns/synapse" name="PENDING_REQUESTS" class="org.apache.synapse.message.store.impl.suspend.SuspendMessageStore">
+        <parameter name="correlation.property">CORRELATION_ID</parameter>
+        <parameter name="timeout">30000</parameter>
+        <parameter name="onTimeout.sequence">PendingTimeoutSeq</parameter>
+        <parameter name="onNotFound.sequence">CallbackNotFoundSeq</parameter>
+        <parameter name="onDestroy.sequence">PendingDestroySeq</parameter>
+        <parameter name="max.entries">1000</parameter>
+        <parameter name="grace">5000</parameter>
+        <parameter name="headers">keep</parameter>
+        <parameter name="registry">database</parameter>
+    </messageStore>
+    ```
+    ```xml
+    <messageStore xmlns="http://ws.apache.org/ns/synapse" name="PENDING_REQUESTS_LOCAL" class="org.apache.synapse.message.store.impl.suspend.SuspendMessageStore">
+        <parameter name="correlation.property">CORRELATION_ID</parameter>
+        <parameter name="timeout">30000</parameter>
+        <parameter name="onTimeout.sequence">PendingTimeoutSeq</parameter>
+        <parameter name="onNotFound.sequence">CallbackNotFoundSeq</parameter>
+        <parameter name="onDestroy.sequence">PendingDestroySeq</parameter>
+        <parameter name="max.entries">1000</parameter>
+        <parameter name="grace">5000</parameter>
+        <parameter name="headers">keep</parameter>
+        <parameter name="registry">none</parameter>
+    </messageStore>
+    ```
+=== "Timeout sequence"
+    ```xml
+    <sequence xmlns="http://ws.apache.org/ns/synapse" name="PendingTimeoutSeq">
+        <payloadFactory media-type="json">
+            <format>{"error":"TIMEOUT","key":"$1"}</format>
+            <args>
+                <arg evaluator="xml" expression="$ctx:CORRELATION_ID"/>
+            </args>
+        </payloadFactory>
+        <property name="HTTP_SC" value="504" scope="axis2"/>
+        <respond/>
+    </sequence>
+    ```
+=== "Destroy sequence"
+    ```xml
+    <sequence xmlns="http://ws.apache.org/ns/synapse" name="PendingDestroySeq">
+        <payloadFactory media-type="json">
+            <format>{"error":"DESTROYED","key":"$1"}</format>
+            <args>
+                <arg evaluator="xml" expression="$ctx:CORRELATION_ID"/>
+            </args>
+        </payloadFactory>
+        <property name="HTTP_SC" value="503" scope="axis2"/>
+        <respond/>
+    </sequence>
+    ```
+=== "Not found sequence"
+    ```xml
+    <sequence xmlns="http://ws.apache.org/ns/synapse" name="CallbackNotFoundSeq">
+        <log level="custom">
+            <property name="CALLBACK_WITH_NO_FLOW" expression="$ctx:CORRELATION_ID"/>
+            <property name="REASON" expression="$ctx:SUSPEND_REASON"/>
+            <property name="STORE" expression="$ctx:SUSPEND_STORE"/>
+        </log>
+    </sequence>
+    ```
+=== "Fault sequence"
+    ```xml
+    <sequence xmlns="http://ws.apache.org/ns/synapse" name="SampleFaultSeq">
+        <filter source="boolean($axis2:HTTP_SC)" regex="false">
+            <then>
+                <property name="HTTP_SC" value="500" scope="axis2"/>
+            </then>
+            <else/>
+        </filter>
+        <payloadFactory media-type="json">
+            <format>{"error":"FAULT","key":"$1","message":"$2"}</format>
+            <args>
+                <arg evaluator="xml" expression="$ctx:CORRELATION_ID"/>
+                <arg evaluator="xml" expression="$ctx:ERROR_MESSAGE"/>
+            </args>
+        </payloadFactory>
+        <respond/>
+    </sequence>
+    ```
+=== "Endpoint"
+    ```xml
+    <endpoint xmlns="http://ws.apache.org/ns/synapse" name="CoreSystemEndpoint">
+        <address uri="http://localhost:8290/sample/core">
+            <timeout>
+                <duration>10000</duration>
+                <responseAction>fault</responseAction>
+            </timeout>
+            <suspendOnFailure>
+                <errorCodes>-1</errorCodes>
+                <initialDuration>0</initialDuration>
+                <progressionFactor>1.0</progressionFactor>
+                <maximumDuration>0</maximumDuration>
+            </suspendOnFailure>
+            <markForSuspension>
+                <errorCodes>-1</errorCodes>
+            </markForSuspension>
+        </address>
+    </endpoint>
+    ```
+
+The store `PENDING_REQUESTS` names the sequence and the grace period.
 
 ```xml
 <parameter name="onNotFound.sequence">CallbackNotFoundSeq</parameter>
 <parameter name="grace">5000</parameter>
 ```
 
-The not found sequence of the sample logs the key, the reason and the store.
+The not found sequence of the sample, CallbackNotFoundSeq, logs the key, the reason and the store.
 
-```xml
-<sequence xmlns="http://ws.apache.org/ns/synapse" name="CallbackNotFoundSeq">
-    <log level="custom">
-        <property name="CALLBACK_WITH_NO_FLOW" expression="$ctx:CORRELATION_ID"/>
-        <property name="REASON" expression="$ctx:SUSPEND_REASON"/>
-        <property name="STORE" expression="$ctx:SUSPEND_STORE"/>
-    </log>
-</sequence>
+Every node has the datasource of the table and the section `[suspend_store]` in `<MI_HOME>/conf/deployment.toml`.
+
+```toml
+[[datasource]]
+id = "SUSPEND_STORE_DB"
+url = "jdbc:mysql://<DB_HOST>:3306/<DB_NAME>?rewriteBatchedStatements=true"
+username = "<DB_USER>"
+password = "<DB_PASSWORD>"
+driver = "com.mysql.cj.jdbc.Driver"
+pool_options.maxActive = 50
+pool_options.maxWait = 60000
+pool_options.testOnBorrow = true
+
+[suspend_store]
+datasource = "SUSPEND_STORE_DB"
 ```
+
+On one machine the two nodes need different ports. Leave node1 as it is, it listens on 8290. On node2 set the offset to 11, it then listens on 8291.
+
+```toml
+[server]
+hostname = "localhost"
+offset = 11
+```
+
+Build the CAR of the project, copy it to both nodes and start them.
+
+```bash
+cp <YOUR_CAR_FILE> <MI_HOME>/repository/deployment/server/carbonapps/
+```
+
+Send a callback with a key that no request used, to node2.
+
+```bash
+curl -i -X POST http://localhost:8291/sample/callback \
+  -H 'Content-Type: application/json' -H 'X-Correlation-Id: nobody-1' \
+  -d '{"status":"COMPLETED"}'
+```
+
+## What the sender of the callback gets
+
+The callback is answered with `{"ack":true}`. After the grace period of 5 s one of the two nodes, not always the one that was called, logs these two lines. The second line is the log mediator of CallbackNotFoundSeq.
+
+```text
+Suspending store [PENDING_REQUESTS] no parked flow for key [nobody-1], reason EXPIRED_EVENT, running CallbackNotFoundSeq
+CALLBACK_WITH_NO_FLOW = nobody-1, REASON = EXPIRED_EVENT, STORE = PENDING_REQUESTS
+```
+
+The table is empty again after it.
 
 ## The reasons in SUSPEND_REASON
 
@@ -50,25 +280,6 @@ The not found sequence of the sample logs the key, the reason and the store.
 
 With registry none there is no table. A callback that finds no flow is kept in the memory of its node for the grace period, and a flow that parks in that time takes it.
 
-## The log lines
-
-One INFO line for each callback that ends this way.
-
-```text
-Suspending store [<store>] no parked flow for key [<key>], reason <reason>, running <sequence>
-```
-
-With the sample, a callback with a key that no request used was answered with `{"ack":true}`. After the grace period of 5 s one of the two nodes, not always the one that was called, logged these two lines. The second line is the log mediator of CallbackNotFoundSeq.
-
-```text
-Suspending store [PENDING_REQUESTS] no parked flow for key [<key>], reason EXPIRED_EVENT, running CallbackNotFoundSeq
-CALLBACK_WITH_NO_FLOW = <key>, REASON = EXPIRED_EVENT, STORE = PENDING_REQUESTS
-```
-
-## The measured outcome
-
-In our test the not found sequence ran 2.2 s after the callback, with a grace period of 2 s. Our function tests on three nodes included two callbacks for one flow and 2000 callbacks with no flow, and they passed. In the four load runs on three nodes no callback of a waiting flow ended in the not found sequence.
-
 ## What to do
 
 1. Do not expect an error status for such a callback. It is answered with success. Handle it in the not found sequence.
@@ -80,3 +291,22 @@ In our test the not found sequence ran 2.2 s after the callback, with a grace pe
 1. A longer grace period has a price. The not found sequence of a callback with no flow runs later, and such entries stay longer in the table. The open entries are the rate of callbacks with no flow times the grace period.
 2. An entry that names a store which no node of the group has is removed after 10 minutes with a warning line, and no sequence runs for it.
 3. When the answer of the database to the delete of step 5 is lost, the node runs no sequence, and the entry can be gone all the same. See [the limit on a removal with a lost answer]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-operations-guide/#a-removal-with-a-lost-answer-runs-no-not-found-sequence).
+
+## The parameters that matter
+
+| Parameter | Use |
+| --- | --- |
+| `grace` | how long a callback that no flow has taken is kept. After it the not found sequence runs |
+| `onNotFound.sequence` | runs once on the callback message of a callback that no flow took |
+
+## The log lines
+
+One INFO line for each callback that ends this way.
+
+```text
+Suspending store [<store>] no parked flow for key [<key>], reason <reason>, running <sequence>
+```
+
+## The result on the test bench
+
+In our test the not found sequence ran 2.2 s after the callback, with a grace period of 2 s. Our function tests on three nodes included two callbacks for one flow and 2000 callbacks with no flow, and they passed. In the four load runs on three nodes no callback of a waiting flow ended in the not found sequence.

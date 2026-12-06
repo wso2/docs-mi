@@ -1,4 +1,4 @@
-# Operations Guide
+# Operations guide
 
 What an operator of a suspending message store of WSO2 Micro Integrator watches, what each log line means, and the limits with what to do about each. Read the limits before you go to production.
 
