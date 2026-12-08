@@ -126,7 +126,7 @@ The Payload mediator supports [FreeMarker Templates](https://freemarker.apache.o
 <variable name="customer_id" type="STRING" value="43672343"/>
 <payloadFactory media-type="json" template-type="freemarker">
     <format><![CDATA[{
-        "name": "${payload.customer_name}"
+        "name": "${payload.customer_name}",
         "customer_id" : "${vars.customer_id}",
         "axis2 property": "${axis2.REST_URL_POSTFIX}",
         "trp property": "${trp.Host}"
@@ -1033,7 +1033,7 @@ See the instructions on how to [build and run](#build-and-run) this example.
 
 This example shows how to access variables and properties using the following variables: <code>vars</code>, <code>ctx</code>, <code>axis2</code>, and <code>trp</code>.
 
--   FreeMarker Tamplate
+-   FreeMarker Template
     ```json
     {
     "variable" : "${vars.user_id}",
