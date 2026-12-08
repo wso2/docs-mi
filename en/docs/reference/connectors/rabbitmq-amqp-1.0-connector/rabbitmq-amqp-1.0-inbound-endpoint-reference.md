@@ -1,6 +1,9 @@
 # RabbitMQ (AMQP 1.0) Inbound Endpoint Reference
 
-This reference page documents all the configuration parameters supported by the RabbitMQ Inbound Endpoint. These parameters control how the inbound endpoint connects to the RabbitMQ server, what queues it consumes from, the consumer type, message acknowledgment modes, and more. Use this table as a guide when configuring your inbound endpoint to ensure seamless and reliable integration with RabbitMQ.
+This reference page documents all the configuration parameters supported by the RabbitMQ Inbound Endpoint. These parameters control how the inbound endpoint connects to the RabbitMQ server, what queues it consumes from, the consumer type, message acknowledgment modes, and more. Use these tables as a guide when configuring your inbound endpoint to ensure seamless and reliable integration with RabbitMQ.
+
+## Generic properties
+
 <table>
     <tr>
         <th>Parameter Name</th>
@@ -8,9 +11,6 @@ This reference page documents all the configuration parameters supported by the 
         <th>Description</th>
         <th>Required</th>
         <th>Default Value</th>
-    </tr>
-    <tr>
-        <th colspan="5">Generic</th>
     </tr>
     <tr>
         <td>name</td>
@@ -41,7 +41,11 @@ This reference page documents all the configuration parameters supported by the 
         <td>false</td>
     </tr>
     <tr>
-        <th colspan="5">Inbound Functional</th>
+        <th>Parameter Name</th>
+        <th>Display Name</th>
+        <th>Description</th>
+        <th>Required</th>
+        <th>Default Value</th>
     </tr>
     <tr>
         <td>sequential</td>
@@ -57,8 +61,17 @@ This reference page documents all the configuration parameters supported by the 
         <td>No</td>
         <td>true</td>
     </tr>
+</table>
+
+## Basic configurations
+
+<table>
     <tr>
-        <th colspan="5">Basic</th>
+        <th>Parameter Name</th>
+        <th>Display Name</th>
+        <th>Description</th>
+        <th>Required</th>
+        <th>Default Value</th>
     </tr>
    <tr>
     <td>rabbitmq.server.host.name</td>
@@ -172,8 +185,17 @@ This reference page documents all the configuration parameters supported by the 
         <td>No</td>
         <td> - </td>
     </tr>
+</table>
+
+## User authentication configurations
+
+<table>
     <tr>
-        <th colspan="5">User Authentication</th>
+        <th>Parameter Name</th>
+        <th>Display Name</th>
+        <th>Description</th>
+        <th>Required</th>
+        <th>Default Value</th>
     </tr>
     <tr>
         <td>rabbitmq.connection.sasl.mechanism</td>
@@ -294,8 +316,17 @@ This reference page documents all the configuration parameters supported by the 
     <td>No</td>
     <td> - </td>
     </tr>
+</table>
+
+## Resilience configurations
+
+<table>
     <tr>
-        <th colspan="5">Resilience</th>
+        <th>Parameter Name</th>
+        <th>Display Name</th>
+        <th>Description</th>
+        <th>Required</th>
+        <th>Default Value</th>
     </tr>
     <tr>
         <td>rabbitmq.connection.idle.timeout</td>
@@ -353,8 +384,17 @@ This reference page documents all the configuration parameters supported by the 
         <td>No</td>
         <td>60000</td>
     </tr>
+</table>
+
+## Queue properties
+
+<table>
     <tr>
-        <th colspan="5">Queue Properties</th>
+        <th>Parameter Name</th>
+        <th>Display Name</th>
+        <th>Description</th>
+        <th>Required</th>
+        <th>Default Value</th>
     </tr>
     <tr>
         <td>rabbitmq.queue.arguments</td>
@@ -663,8 +703,17 @@ This reference page documents all the configuration parameters supported by the 
         <td>No</td>
         <td>false</td>
     </tr>
+</table>
+
+## Exchange properties
+
+<table>
     <tr>
-        <th colspan="5">Exchange Properties</th>
+        <th>Parameter Name</th>
+        <th>Display Name</th>
+        <th>Description</th>
+        <th>Required</th>
+        <th>Default Value</th>
     </tr>
     <tr>
         <td>rabbitmq.header.exchange.binding.arguments</td>
@@ -724,8 +773,17 @@ This reference page documents all the configuration parameters supported by the 
         <td>No</td>
         <td>false</td>
     </tr>
+</table>
+
+## Stream properties
+
+<table>
     <tr>
-        <th colspan="5">Stream Properties</th>
+        <th>Parameter Name</th>
+        <th>Display Name</th>
+        <th>Description</th>
+        <th>Required</th>
+        <th>Default Value</th>
     </tr>
     <tr>
     <td>rabbitmq.stream.filters</td>
@@ -845,8 +903,17 @@ This reference page documents all the configuration parameters supported by the 
     <td>No</td>
     <td>5</td>
 </tr>
+</table>
+
+## SSL configurations
+
+<table>
     <tr>
-        <th colspan="5">SSL Configurations</th>
+        <th>Parameter Name</th>
+        <th>Display Name</th>
+        <th>Description</th>
+        <th>Required</th>
+        <th>Default Value</th>
     </tr>
     <tr>
         <td>rabbitmq.connection.ssl.enabled</td>
@@ -918,8 +985,17 @@ This reference page documents all the configuration parameters supported by the 
         <td>No</td>
         <td>false</td>
     </tr>
+</table>
+
+## Dead-Letter configurations
+
+<table>
     <tr>
-        <th colspan="5">Dead-Letter Configurations</th>
+        <th>Parameter Name</th>
+        <th>Display Name</th>
+        <th>Description</th>
+        <th>Required</th>
+        <th>Default Value</th>
     </tr>
     <tr>
     <td>rabbitmq.dead.letter.queue.name</td>
@@ -1342,8 +1418,17 @@ This reference page documents all the configuration parameters supported by the 
     <td>No</td>
     <td>180000</td>
   </tr>
+</table>
+
+## Throttling configurations
+
+<table>
     <tr>
-        <th colspan="5">Throttling Configurations</th>
+        <th>Parameter Name</th>
+        <th>Display Name</th>
+        <th>Description</th>
+        <th>Required</th>
+        <th>Default Value</th>
     </tr>
    <tr>
     <td>rabbitmq.throttle.enabled</td>
@@ -1567,8 +1652,17 @@ This reference page documents all the configuration parameters supported by the 
     <td>No</td>
     <td> - </td>
   </tr>
+</table>
+
+## Other configurations
+
+<table>
     <tr>
-        <th colspan="5">Other</th>
+        <th>Parameter Name</th>
+        <th>Display Name</th>
+        <th>Description</th>
+        <th>Required</th>
+        <th>Default Value</th>
     </tr>
     <tr>
         <td>rabbitmq.server.virtual.host</td>
