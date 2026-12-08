@@ -26,17 +26,17 @@ window.addEventListener("DOMContentLoaded", function () {
     hljs.initHighlightingOnLoad();
 });
 (function () {
-    if (document.querySelector('.tab-selector')) {
-        document.querySelector('.tab-selector').addEventListener('click', function (e) {
+    document.querySelectorAll('.tab-selector').forEach(function (tabSelector) {
+        tabSelector.addEventListener('click', function (e) {
             // Show hide tab content next to the clicked tab
-            var tabContentToShow = e.target.nextElementSibling;
+            var tabContentToShow = e.currentTarget.nextElementSibling;
             if (tabContentToShow.style.display === 'none') {
                 tabContentToShow.style.display = 'block';
             } else {
                 tabContentToShow.style.display = 'none';
             }
         });
-    }
+    });
 })();
 
 

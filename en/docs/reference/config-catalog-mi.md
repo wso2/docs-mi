@@ -158,7 +158,7 @@ enable_swa=false
                                         
                                     </div>
                                     <div class="param-description">
-                                        <p></p>
+                                        <p>The user agent that the WSO2 Integrator: MI server uses in HTTP communication.</p>
                                     </div>
                                 </div>
                             </div><div class="param">
@@ -177,26 +177,7 @@ enable_swa=false
                                         
                                     </div>
                                     <div class="param-description">
-                                        <p></p>
-                                    </div>
-                                </div>
-                            </div><div class="param">
-                                <div class="param-name">
-                                  <span class="param-name-wrap"> <code>serverDetails</code> </span>
-                                </div>
-                                <div class="param-info">
-                                    <div>
-                                        <p>
-                                            <span class="param-type string"> string </span>
-                                            <span class="badge-required">Required</span>
-                                        </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>WSO2 ${product.key} ${product.version}</code></span>
-                                        </div>
-                                        
-                                    </div>
-                                    <div class="param-description">
-                                        <p></p>
+                                        <p>The server details that the WSO2 Integrator: MI server uses in HTTP communication.</p>
                                     </div>
                                 </div>
                             </div><div class="param">
@@ -368,9 +349,6 @@ password = "$secret{password}"</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>admin</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The user name for signing in to the API Manager runtime.</p>
@@ -388,9 +366,6 @@ password = "$secret{password}"</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>admin</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -488,9 +463,6 @@ node_id = "dev_node_2"</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>default</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The server group to which the WSO2 Integrator: MI instance belongs. Specify the same group ID in all the WSO2 Integrator: MI servers that should belong to a single group. By default, a &#39;group_id&#39; named &#39;default&#39; is assinged to every WSO2 Integrator: MI server that connects to the ICP server. When you sign in to the ICP server, you can view data per server group.</p>
@@ -508,9 +480,6 @@ node_id = "dev_node_2"</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>A random UUID or the node ID used for cluster coordination.</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -568,9 +537,6 @@ key_password = "wso2carbon"</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>wso2carbon.jks</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -706,9 +672,6 @@ key_password = "wso2carbon"</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>wso2carbon.jks</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -871,7 +834,7 @@ org.wso2.SecureVaultPasswordRegEx = "any_valid_regex"</code></pre>
                 <div class="superfences-content" style="display: none;">
                     <div class="mb-config-example">
 <pre><code class="toml">[truststore]
-file_name="wso2truststore.jks"
+file_name="client-truststore.jks"
 type="JKS"
 password="wso2carbon"
 alias="symmetric.key.value"</code></pre>
@@ -898,14 +861,11 @@ alias="symmetric.key.value"</code></pre>
                                             <span class="badge-required">Required</span>
                                         </p>
                                         <div class="param-default">
-                                            <span class="param-default-value">Default: <code>wso2truststore.jks</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
+                                            <span class="param-default-value">Default: <code>client-truststore.jks</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
-                                        <p>The name of the keystore file that is used for storing the trusted digital certificates. The product is shipped with a default trust store (wso2truststore.jks), which contains the self-signed digital certificate of the default keystore.</p>
+                                        <p>The name of the keystore file that is used for storing the trusted digital certificates. The product is shipped with a default trust store (<code>client-truststore.jks</code>), which contains the self-signed digital certificate of the default keystore.</p>
                                     </div>
                                 </div>
                             </div><div class="param">
@@ -1055,9 +1015,6 @@ user.password = "pwd-2"
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>admin</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>Enter a user name. Note that this will overwrite the default &#39;admin&#39; user that is stored in the user store.</p>
@@ -1075,9 +1032,6 @@ user.password = "pwd-2"
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>admin</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -1205,9 +1159,6 @@ connection_retry_delay = "120000"
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>org.wso2.micro.integrator.security.user.core.ldap.ReadOnlyLDAPUserStoreManager</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The implementation class that enables the read-only LDAP user store. If the type parameter is not used, you need to specify a value for this parameter.</p>
@@ -1247,12 +1198,9 @@ connection_retry_delay = "120000"
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>ldap://localhost:10389</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
-                                        <p>The URL for connecting to the LDAP. Override the default URL for your setup. If you are connecting over ldaps (secured LDAP), you need to import the certificate of the user store to the truststore (wso2truststore.jks by default). See the instructions on how to <a href='{{base_path}}/install-and-setup/setup/security/importing-ssl-certificate/'>add certificates to the truststore</a>.</p>
+                                        <p>The URL for connecting to the LDAP. Override the default URL for your setup. If you are connecting over ldaps (secured LDAP), you need to import the certificate of the user store to the truststore (<code>client-truststore.jks</code> by default). See the instructions on how to <a href='{{base_path}}/install-and-setup/setup/security/importing-ssl-certificate/'>add certificates to the truststore</a>.</p>
                                     </div>
                                 </div>
                             </div><div class="param">
@@ -1267,9 +1215,6 @@ connection_retry_delay = "120000"
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>uid=admin,ou=system</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -1308,9 +1253,6 @@ connection_retry_delay = "120000"
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>ou=system</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The DN of the context or object under which the user entries are stored in the user store. When the user store searches for users, it will start from this location of the directory.</p>
@@ -1328,9 +1270,6 @@ connection_retry_delay = "120000"
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>uid</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -1350,9 +1289,6 @@ connection_retry_delay = "120000"
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>(&amp;amp;(objectClass=person)(uid=?))</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>Filtering criteria used to search for a particular user entry.</p>
@@ -1370,9 +1306,6 @@ connection_retry_delay = "120000"
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>(objectClass=person)</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -1413,9 +1346,6 @@ connection_retry_delay = "120000"
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>ou=system</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The DN of the context or object under which the group entries are stored in the user store. When the user store searches for groups, it will start from this location of the directory.</p>
@@ -1433,9 +1363,6 @@ connection_retry_delay = "120000"
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>cn</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -1455,9 +1382,6 @@ connection_retry_delay = "120000"
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>(&amp;amp;(objectClass=groupOfNames)(cn=?))</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The filtering criteria used to search for a particular group entry.</p>
@@ -1475,9 +1399,6 @@ connection_retry_delay = "120000"
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>(objectClass=groupOfNames)</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -1497,9 +1418,6 @@ connection_retry_delay = "120000"
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>member</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>Defines the attribute that contains the distinguished names (DN) of user objects that are in a group.</p>
@@ -1517,9 +1435,6 @@ connection_retry_delay = "120000"
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>member</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -1539,9 +1454,6 @@ connection_retry_delay = "120000"
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>[a-zA-Z0-9._\-|//]{3,30}$</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The regular expression used by the back-end components for username validation. By default, a length of 3 to 30 allowed for strings with non-empty characters. You can provide ranges of alphabets, numbers, and also ranges of ASCII values in the RegEx properties.</p>
@@ -1560,9 +1472,6 @@ connection_retry_delay = "120000"
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>[a-zA-Z0-9._\-|//]{3,30}$</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The regular expression used by the back-end components for role name validation. By default, a length of 3 to 30 allowed for strings with non-empty characters. You can provide ranges of alphabets, numbers, and also ranges of ASCII values in the RegEx properties.</p>
@@ -1580,9 +1489,6 @@ connection_retry_delay = "120000"
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>^[\S]{5,30}$</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -1644,9 +1550,6 @@ connection_retry_delay = "120000"
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>,</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>This parameter is used to define a character to separate multiple attributes. This ensures that it will not appear as part of a claim value. Normally &#39;,&#39; is used to separate multiple attributes, but you can define &#39;,,,&#39;, &#39;...&#39;, or a similar character sequence.</p>
@@ -1665,9 +1568,6 @@ connection_retry_delay = "120000"
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>100</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>Controls the number of users listed in the user store. This is useful when you have a large number of users and you don&#39;t want to list them all. Setting this property to 0 displays all users. In some user stores, there are policies to limit the number of records that can be returned from the query. Setting the value to 0 will list the maximum results returned by the user store. To increase that value, you need to set it at the user store level. Active directory has the &#39;MaxPageSize&#39; property with the default value set to 1000.</p>
@@ -1685,9 +1585,6 @@ connection_retry_delay = "120000"
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>100</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -1749,9 +1646,6 @@ connection_retry_delay = "120000"
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>5000</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>This is the connection timeout period (in milliseconds) when the initial connection is created.</p>
@@ -1767,12 +1661,6 @@ connection_retry_delay = "120000"
                                             <span class="param-type string"> integer </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The value for this parameter is the read timeout in milliseconds for LDAP operations. If the LDAP provider cannot get an LDAP response within that period, it aborts the read attempt. The integer should be greater than zero. An integer less than or equal to zero means no read timeout is specified, which is equivalent to waiting for the response infinitely until it is received.</p>
@@ -1788,12 +1676,6 @@ connection_retry_delay = "120000"
                                             <span class="param-type string"> integer </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>Retry the authentication request if a timeout happened.</p>
@@ -1851,12 +1733,6 @@ pool_options.testOnBorrow = true</code></pre>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The name of the database.</p>
@@ -1872,12 +1748,6 @@ pool_options.testOnBorrow = true</code></pre>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The connection URL for your database. Note that the URL depends on the type of database you use.</p>
@@ -1893,12 +1763,6 @@ pool_options.testOnBorrow = true</code></pre>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The user name for connecting to the database.</p>
@@ -1914,12 +1778,6 @@ pool_options.testOnBorrow = true</code></pre>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The password for connecting to the database.</p>
@@ -1935,12 +1793,6 @@ pool_options.testOnBorrow = true</code></pre>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The driver class of your database.</p>
@@ -1959,9 +1811,6 @@ pool_options.testOnBorrow = true</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>50</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The maximum number of active connections that can be allocated from this pool at the same time. If you set this value too low, the response times for some requests might slow down as they have to wait for connections to get free. A value too high might cause too much memory/resource utilization and the system may slow down or be unresponsive.</p>
@@ -1979,9 +1828,6 @@ pool_options.testOnBorrow = true</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>60000</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -2022,9 +1868,6 @@ pool_options.testOnBorrow = true</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>8</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The maximum number of connections that can remain idle in the pool, without extra ones being released. Default value is 8. Put a negative value for unlimited. Idle connections are checked periodically (if enabled) and connections that have been idle for longer than minEvictableIdleTimeMillis will be released.</p>
@@ -2042,9 +1885,6 @@ pool_options.testOnBorrow = true</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>0</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -2064,9 +1904,6 @@ pool_options.testOnBorrow = true</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>30000</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>This parameter controls how frequently a given validation query is executed (time in milliseconds). The default value is 30000 (30 seconds). That is, if a connection is due for validation, but has been validated previously within this interval, it will not be validated again.</p>
@@ -2085,9 +1922,6 @@ pool_options.testOnBorrow = true</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>Null</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The SQL query used to validate connections from this pool before returning them to the caller. If specified, this query does not have to return any data, it just can&#39;t throw an SQLException. The default value is null. Example values are SELECT 1(mysql), select 1 from dual(oracle), SELECT 1(MS Sql Server).</p>
@@ -2103,12 +1937,6 @@ pool_options.testOnBorrow = true</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The memory size allocated for WSO2 Integrator: MI.</p>
@@ -2190,9 +2018,6 @@ pool_options.testOnBorrow = true</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>0</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The initial number of connections created when the pool is started. Default value is 0.</p>
@@ -2232,9 +2057,6 @@ pool_options.testOnBorrow = true</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>-1</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The timeout in seconds before a connection validation queries fail. This works by calling java.sql.Statement.setQueryTimeout(seconds) on the statement that executes the validationQuery . The pool itself doesn&#39;t timeout the query. It is still up to the JDBC driver to enforce query timeouts. A value less than or equal to zero will disable this feature. The default value is -1.</p>
@@ -2253,9 +2075,6 @@ pool_options.testOnBorrow = true</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>5000</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The number of milliseconds to sleep between runs of the idle connection validation/cleaner thread. This value should not be set under 1 second. It dictates how often we check for idle, abandoned connections, and how often we validate idle connections. The default value is 5000 (5 seconds).</p>
@@ -2271,12 +2090,6 @@ pool_options.testOnBorrow = true</code></pre>
                                             <span class="param-type string"> integer </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The number of objects to examine during each run of the idle object evictor thread.</p>
@@ -2295,9 +2108,6 @@ pool_options.testOnBorrow = true</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>60000</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The minimum amount of time an object may sit idle in the pool before it is eligible for eviction. The default value is 60000 (60 seconds).</p>
@@ -2313,12 +2123,6 @@ pool_options.testOnBorrow = true</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The default catalog of connections created by this pool.</p>
@@ -2334,12 +2138,6 @@ pool_options.testOnBorrow = true</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The name of a class that implements the org.apache.tomcat.jdbc.pool.Validator interface and provides a no-arg constructor (may be implicit). If specified, the class will be used to create a Validator instance, which is then used instead of any validation query to validate connections. The default value is null. An example value is com.mycompany.project.SimpleValidator.</p>
@@ -2358,9 +2156,6 @@ pool_options.testOnBorrow = true</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>Null</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The connection properties that will be sent to our JDBC driver when establishing new connections. Format of the string must be [propertyName=property;]* NOTE - The &#39;user&#39; and &#39;password&#39; properties will be passed explicitly, so they do not need to be included here. The default value is null.</p>
@@ -2376,12 +2171,6 @@ pool_options.testOnBorrow = true</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The ability to run a SQL statement exactly once, when the connection is created.</p>
@@ -2397,12 +2186,6 @@ pool_options.testOnBorrow = true</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>Flexible and pluggable interceptors to create any customizations around the pool, the query execution and the result set handling.</p>
@@ -2420,9 +2203,6 @@ pool_options.testOnBorrow = true</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>0</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -2442,9 +2222,6 @@ pool_options.testOnBorrow = true</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>0</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>Time in milliseconds to keep this connection. When a connection is returned to the pool, the pool will check to see if the now - time-when-connected &gt; maxAge has been reached, and if so, it closes the connection rather than returning it to the pool. The default value is 0, which implies that connections will be left open and no age check will be done upon returning the connection to the pool.</p>
@@ -2462,9 +2239,6 @@ pool_options.testOnBorrow = true</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>0</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -2546,9 +2320,6 @@ token_config.size= "2048"
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>200</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>Number of tokens stored in the in-memory token store. User can increase or decrease this value accordingly.</p>
@@ -2566,9 +2337,6 @@ token_config.size= "2048"
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>600</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -2609,9 +2377,6 @@ token_config.size= "2048"
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>3600</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>This configures the expiry time of the token (specified in seconds).</p>
@@ -2629,9 +2394,6 @@ token_config.size= "2048"
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>2048</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -2720,9 +2482,6 @@ path = "/apis"
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code></code></span>
-                                        </div>
                                         <div class="param-possible">
                                             <span class="param-possible-values">Possible Values: <code>/resource_name</code></span>
                                         </div>
@@ -2764,7 +2523,7 @@ allowed_headers = "Authorization"</code></pre>
                             <code>[management_api.cors]</code>
                             <span class="badge-required">Required</span>
                             <p>
-                                This configuration header is required for configuring CORs for the Management API of the WSO2 Integrator: MI. Read more about <a href='../../install-and-setup/setup/security/securing-management-api'>securing the Management API</a>.
+                                This configuration header is required for configuring CORS for the Management API of the WSO2 Integrator: MI. Read more about <a href='../../install-and-setup/setup/security/securing-management-api'>securing the Management API</a>.
                             </p>
                         </div>
                         <div class="params-wrap">
@@ -2781,12 +2540,9 @@ allowed_headers = "Authorization"</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>true</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
-                                        <p>Set this parameter to &#39;false&#39; if you want to disable CORs for the Management API.</p>
+                                        <p>Set this parameter to &#39;false&#39; if you want to disable CORS for the Management API.</p>
                                     </div>
                                 </div>
                             </div><div class="param">
@@ -2822,9 +2578,6 @@ allowed_headers = "Authorization"</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>Authorization</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -2887,9 +2640,6 @@ application_binary = "org.apache.axis2.format.BinaryBuilder"</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>org.apache.axis2.builder.ApplicationXMLBuilder</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The message builder implementation that builds messages with the &#39;application_xml&#39; content type. If required, you can change the default builder class.</p>
@@ -2905,9 +2655,6 @@ application_binary = "org.apache.axis2.format.BinaryBuilder"</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
                                         <div class="param-possible">
                                             <span class="param-possible-values">Possible Values: <code>org.apache.synapse.commons.builders.XFormURLEncodedBuilder</code></span>
                                         </div>
@@ -2929,9 +2676,6 @@ application_binary = "org.apache.axis2.format.BinaryBuilder"</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>org.apache.axis2.builder.MultipartFormDataBuilder</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The message builder implementation that builds messages with the &#39;multipart_form_data&#39; content type. If required, you can change the default builder class.</p>
@@ -2949,9 +2693,6 @@ application_binary = "org.apache.axis2.format.BinaryBuilder"</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>org.apache.axis2.format.PlainTextBuilder</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -2971,9 +2712,6 @@ application_binary = "org.apache.axis2.format.BinaryBuilder"</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>org.wso2.micro.integrator.core.json.JsonStreamBuilder</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The message builder implementation that builds messages with the &#39;application_json&#39; content type. If required, you can change the default builder class.</p>
@@ -2991,9 +2729,6 @@ application_binary = "org.apache.axis2.format.BinaryBuilder"</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>org.apache.axis2.json.JSONBadgerfishOMBuilder</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -3013,9 +2748,6 @@ application_binary = "org.apache.axis2.format.BinaryBuilder"</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>org.apache.axis2.json.JSONBuilder</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The message builder implementation that builds messages with the &#39;text_javascript&#39; content type. If required, you can change the default builder class.</p>
@@ -3034,9 +2766,6 @@ application_binary = "org.apache.axis2.format.BinaryBuilder"</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>org.wso2.carbon.relay.BinaryRelayBuilder</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The message builder implementation that builds messages with the &#39;octet_stream&#39; content type. If required, you can change the default builder class.</p>
@@ -3054,9 +2783,6 @@ application_binary = "org.apache.axis2.format.BinaryBuilder"</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>org.apache.axis2.format.BinaryBuilder</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -3164,9 +2890,6 @@ application_binary =  "org.apache.axis2.format.BinaryFormatter"</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>org.apache.axis2.transport.http.ApplicationXMLFormatter</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The message formating implementation that formats messages with the &#39;application_xml&#39; content type before they are sent out of the WSO2 Integrator: MI. If required, you can change the default formating class.</p>
@@ -3182,9 +2905,6 @@ application_binary =  "org.apache.axis2.format.BinaryFormatter"</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
                                         <div class="param-possible">
                                             <span class="param-possible-values">Possible Values: <code>org.apache.synapse.commons.formatters.XFormURLEncodedFormatter</code></span>
                                         </div>
@@ -3206,9 +2926,6 @@ application_binary =  "org.apache.axis2.format.BinaryFormatter"</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>org.apache.axis2.transport.http.MultipartFormDataFormatter</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The message formating implementation that formats messages with the &#39;multipart_form_data&#39; content type before they are sent out of the WSO2 Integrator: MI. If required, you can change the default formating class.</p>
@@ -3226,9 +2943,6 @@ application_binary =  "org.apache.axis2.format.BinaryFormatter"</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>org.apache.axis2.format.PlainTextFormatter</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -3248,9 +2962,6 @@ application_binary =  "org.apache.axis2.format.BinaryFormatter"</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>org.wso2.micro.integrator.core.json.JsonStreamFormatter</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The message formating implementation that formats messages with the &#39;application_json&#39; content type before they are sent out of the WSO2 Integrator: MI. If required, you can change the default formating class.</p>
@@ -3268,9 +2979,6 @@ application_binary =  "org.apache.axis2.format.BinaryFormatter"</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>org.apache.axis2.json.JSONBadgerfishMessageFormatter</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -3290,9 +2998,6 @@ application_binary =  "org.apache.axis2.format.BinaryFormatter"</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>org.apache.axis2.json.JSONMessageFormatter</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The message formating implementation that formats messages with the &#39;text_javascript&#39; content type before they are sent out of the WSO2 Integrator: MI. If required, you can change the default formating class.</p>
@@ -3310,9 +3015,6 @@ application_binary =  "org.apache.axis2.format.BinaryFormatter"</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>org.wso2.carbon.relay.ExpandingMessageFormatter</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -3332,9 +3034,6 @@ application_binary =  "org.apache.axis2.format.BinaryFormatter"</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>org.apache.axis2.format.BinaryFormatter</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The message formating implementation that formats messages with the &#39;application_binary&#39; content type before they are sent out of the WSO2 Integrator: MI. If required, you can change the default formating class.</p>
@@ -3353,9 +3052,6 @@ application_binary =  "org.apache.axis2.format.BinaryFormatter"</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>org.apache.axis2.transport.http.SOAPMessageFormatter</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The message formating implementation that formats messages with the &#39;text_xml&#39; content type before they are sent out of the WSO2 Integrator: MI. If required, you can change the default formating class.</p>
@@ -3373,9 +3069,6 @@ application_binary =  "org.apache.axis2.format.BinaryFormatter"</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>org.apache.axis2.transport.http.SOAPMessageFormatter</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -3473,12 +3166,6 @@ class = "org.apache.axis2.json.JSONBadgerfishOMBuilder"</code></pre>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The content types to which the custom message builder implementation should apply. You can specify the list of content types as follows: application/json/badgerfish.</p>
@@ -3494,12 +3181,6 @@ class = "org.apache.axis2.json.JSONBadgerfishOMBuilder"</code></pre>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The custom message builder implementation that should apply to the given content types.</p>
@@ -3587,12 +3268,6 @@ class = "org.apache.axis2.json.JSONBadgerfishMessageFormatter"</code></pre>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The content types to which the custom message formatter implementation should apply. You can specify the list of content types as follows: application/json/badgerfish.</p>
@@ -3608,12 +3283,6 @@ class = "org.apache.axis2.json.JSONBadgerfishMessageFormatter"</code></pre>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The custom message formatter implementation that should apply to the given content types.</p>
@@ -3708,9 +3377,6 @@ class = "org.wso2.micro.integrator.transport.handlers.requestprocessors.swagger.
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>&quot;swagger.yaml&quot; and &quot;swagger.json&quot;</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The item repesents the first parameter in the query string (e.g. ?wsdl), which needs special processing.</p>
@@ -3728,9 +3394,6 @@ class = "org.wso2.micro.integrator.transport.handlers.requestprocessors.swagger.
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>&quot;org.wso2.micro.integrator.transport.handlers.requestprocessors.swagger.format.SwaggerYamlProcessor&quot; and &quot;org.wso2.micro.integrator.transport.handlers.requestprocessors.swagger.format.SwaggerYamlProcessor&quot;</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -3836,9 +3499,6 @@ force_json_validation = false</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>180000</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>This is the maximum period of inactivity between two consecutive data packets, specified in milliseconds.</p>
@@ -3856,9 +3516,6 @@ force_json_validation = false</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>400</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -3878,9 +3535,6 @@ force_json_validation = false</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>400</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>This is the maximum number of threads in the worker thread pool. Specifying a maximum limit avoids performance degradation that can occur due to context switching. If the specified value is reached, you will see the error &#39;SYSTEM ALERT - HttpServerWorker threads were in BLOCKED state during last minute&#39;. This can occur due to an extraordinarily high number of requests sent at a time when all the threads in the pool are busy, and the maximum number of threads is already reached.</p>
@@ -3898,9 +3552,6 @@ force_json_validation = false</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>-1</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -3920,9 +3571,6 @@ force_json_validation = false</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>16384</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>This is the value of the memory buffer allocated when reading data into the memory from the underlying socket/file channels. You should leave this property set to the default value.</p>
@@ -3940,9 +3588,6 @@ force_json_validation = false</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>32767</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -3962,9 +3607,6 @@ force_json_validation = false</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>&quot;true&quot; or &quot;false&quot;</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>If this parameter is set to true, the user-agent HTTP header of messages passing through the integrator is preserved and printed in the outgoing message.</p>
@@ -3982,9 +3624,6 @@ force_json_validation = false</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>Content-Type</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -4025,9 +3664,6 @@ force_json_validation = false</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>8290</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The port on which this transport receiver should listen for incoming messages.</p>
@@ -4043,12 +3679,6 @@ force_json_validation = false</code></pre>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>A URL prefix which will be added to all service EPRs and EPRs in WSDLs etc.</p>
@@ -4067,9 +3697,6 @@ force_json_validation = false</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>8253</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The secured port on which this transport receiver should listen for incoming messages.</p>
@@ -4086,9 +3713,6 @@ force_json_validation = false</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>$ref{server.hostname}</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -4108,9 +3732,6 @@ force_json_validation = false</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>TLSv1,TLSv1.1,TLSv1.2</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>TLS (Transport Layer Security) protocols should be allowed when securing HTTP communications through HTTPS.</p>
@@ -4128,9 +3749,6 @@ force_json_validation = false</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>MI_HOME/repository/resources/security/wso2carbon.jks</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -4171,9 +3789,6 @@ force_json_validation = false</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>wso2carbon</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The password of the keystore file that is used for securing the HTTP passthrough connection. This keystore password is used when accessing the keys in the keystore. By default, the keystore password of the primary keystore is enabled for this purpose.</p>
@@ -4192,9 +3807,6 @@ force_json_validation = false</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>wso2carbon</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The password of the private key that is used for securing the HTTP passthrough connection. This keystore password is used when accessing the keys in the keystore. By default, the keystore password of the primary keystore is enabled for this purpose.</p>
@@ -4211,10 +3823,7 @@ force_json_validation = false</code></pre>
                                             <span class="badge-required">Required</span>
                                         </p>
                                         <div class="param-default">
-                                            <span class="param-default-value">Default: <code>MI_HOME/repository/resources/security/wso2truststore.jks</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
+                                            <span class="param-default-value">Default: <code>MI_HOME/repository/resources/security/client-truststore.jks</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -4255,9 +3864,6 @@ force_json_validation = false</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>wso2carbon</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The password of the keystore file that is used as the trust store. By default, the product&#39;s trust store is configured for this purpose.</p>
@@ -4273,12 +3879,6 @@ force_json_validation = false</code></pre>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>If the outgoing messages should be sent through an HTTP proxy server, use this parameter to specify the target proxy.</p>
@@ -4294,12 +3894,6 @@ force_json_validation = false</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>If the outgoing messages should be sent through an HTTP proxy server, use this parameter to specify the target proxy.</p>
@@ -4315,12 +3909,6 @@ force_json_validation = false</code></pre>
                                             <span class="param-type string"> integer </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The port through which the target proxy (specified by the &#39;sender.proxy_port&#39; parameter) accepts HTTP traffic.</p>
@@ -4336,12 +3924,6 @@ force_json_validation = false</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The username for authenticating the HTTP proxy server.</p>
@@ -4357,12 +3939,6 @@ force_json_validation = false</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The password for authenticating the HTTP proxy server.</p>
@@ -4378,12 +3954,6 @@ force_json_validation = false</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>If the outgoing messages should be sent through an HTTPS proxy server, use this parameter to specify the target proxy.</p>
@@ -4399,12 +3969,6 @@ force_json_validation = false</code></pre>
                                             <span class="param-type string"> integer </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The port through which the target proxy (specified by the &#39;sender.secured_proxy_port&#39; parameter) accepts HTTPS traffic.</p>
@@ -4420,12 +3984,6 @@ force_json_validation = false</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The username for authenticating the HTTPS proxy server.</p>
@@ -4441,12 +3999,6 @@ force_json_validation = false</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The password for authenticating the HTTPS proxy server.</p>
@@ -4462,12 +4014,6 @@ force_json_validation = false</code></pre>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The list of hosts to which the HTTP traffic should be sent directly without going through the proxy. When trying to add multiple hostnames along with an asterisk in order to define a set of sub-domains for non-proxy hosts, you need to add a period before the asterisk when configuring proxy server.</p>
@@ -4483,12 +4029,6 @@ force_json_validation = false</code></pre>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The list of hosts to which the HTTP traffic should be sent directly without going through the proxy. When trying to add multiple hostnames along with an asterisk in order to define a set of sub-domains for non-proxy hosts, you need to add a period before the asterisk when configuring proxy server.</p>
@@ -4506,9 +4046,6 @@ force_json_validation = false</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>MI_HOME/repository/resources/security/wso2carbon.jks</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -4549,9 +4086,6 @@ force_json_validation = false</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>wso2carbon</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The password of the keystore file that is used for securing the HTTP passthrough connection. This keystore password is used when accessing the keys in the keystore. By default, the keystore password of the primary keystore is enabled for this purpose.</p>
@@ -4570,9 +4104,6 @@ force_json_validation = false</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>wso2carbon</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The password of the private key that is used for securing the HTTP passthrough connection. This keystore password is used when accessing the keys in the keystore. By default, the keystore password of the primary keystore is enabled for this purpose.</p>
@@ -4589,10 +4120,7 @@ force_json_validation = false</code></pre>
                                             <span class="badge-required">Required</span>
                                         </p>
                                         <div class="param-default">
-                                            <span class="param-default-value">Default: <code>MI_HOME/repository/resources/security/wso2truststore.jks</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
+                                            <span class="param-default-value">Default: <code>MI_HOME/repository/resources/security/client-truststore.jks</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -4633,9 +4161,6 @@ force_json_validation = false</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>wso2carbon</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The password of the keystore file that is used as the trust store. By default, the product&#39;s trust store is configured for this purpose.</p>
@@ -4675,9 +4200,6 @@ force_json_validation = false</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>2147483647</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>If the size of the payload exceeds this value, the WSO2 Integrator: MI will discontinue reading the input stream. Only applicable if the ‘enable_message_size_validation’ property is enabled.</p>
@@ -4695,9 +4217,6 @@ force_json_validation = false</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>-1</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -4832,9 +4351,6 @@ sender.so_timeout = 60000</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>8200</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The port on which this transport receiver should listen for incoming messages.</p>
@@ -4850,9 +4366,6 @@ sender.so_timeout = 60000</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
                                         
                                     </div>
                                     <div class="param-description">
@@ -4869,9 +4382,6 @@ sender.so_timeout = 60000</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
                                         
                                     </div>
                                     <div class="param-description">
@@ -4888,9 +4398,6 @@ sender.so_timeout = 60000</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
                                         
                                     </div>
                                     <div class="param-description">
@@ -4907,9 +4414,6 @@ sender.so_timeout = 60000</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
                                         
                                     </div>
                                     <div class="param-description">
@@ -4926,9 +4430,6 @@ sender.so_timeout = 60000</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
                                         
                                     </div>
                                     <div class="param-description">
@@ -4945,9 +4446,6 @@ sender.so_timeout = 60000</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
                                         
                                     </div>
                                     <div class="param-description">
@@ -4964,9 +4462,6 @@ sender.so_timeout = 60000</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
                                         
                                     </div>
                                     <div class="param-description">
@@ -4983,9 +4478,6 @@ sender.so_timeout = 60000</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
                                         
                                     </div>
                                     <div class="param-description">
@@ -5023,9 +4515,6 @@ sender.so_timeout = 60000</code></pre>
                                             <span class="param-type string"> boolean </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
                                         <div class="param-possible">
                                             <span class="param-possible-values">Possible Values: <code>&quot;true&quot; or &quot;false&quot;</code></span>
                                         </div>
@@ -5044,9 +4533,6 @@ sender.so_timeout = 60000</code></pre>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
                                         <div class="param-possible">
                                             <span class="param-possible-values">Possible Values: <code>&quot;chunked&quot; or &quot;true&quot;</code></span>
                                         </div>
@@ -5065,12 +4551,6 @@ sender.so_timeout = 60000</code></pre>
                                             <span class="param-type string"> integer </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The maximum number of connections that will be created per host server by the client. If the backend server is slow, the connections in use at a given time will take a long time to be released and added back to the connection pool. As a result, connections may not be available for some requests. In such situations, it is recommended to increase the value for this parameter.</p>
@@ -5086,9 +4566,6 @@ sender.so_timeout = 60000</code></pre>
                                             <span class="param-type string"> boolean </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
                                         <div class="param-possible">
                                             <span class="param-possible-values">Possible Values: <code>&quot;true&quot; or &quot;false&quot;</code></span>
                                         </div>
@@ -5107,9 +4584,6 @@ sender.so_timeout = 60000</code></pre>
                                             <span class="param-type string"> integer </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
                                         <div class="param-possible">
                                             <span class="param-possible-values">Possible Values: <code>60000</code></span>
                                         </div>
@@ -5128,12 +4602,6 @@ sender.so_timeout = 60000</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>If the outgoing messages should be sent through an HTTP proxy server (in blocking mode), use this parameter to specify the target proxy.</p>
@@ -5149,12 +4617,6 @@ sender.so_timeout = 60000</code></pre>
                                             <span class="param-type string"> integer </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The port through which the target proxy (specified by the &#39;sender.proxy_host&#39; parameter) accepts HTTP traffic (in blocking mode).</p>
@@ -5170,12 +4632,6 @@ sender.so_timeout = 60000</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The username for authenticating the proxy server.</p>
@@ -5191,12 +4647,6 @@ sender.so_timeout = 60000</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The password for authenticating the proxy server.</p>
@@ -5214,9 +4664,6 @@ sender.so_timeout = 60000</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>20</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -5273,9 +4720,6 @@ bypass_hosts = ["xxx.sample.com"]</code></pre>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
                                         <div class="param-possible">
                                             <span class="param-possible-values">Possible Values: <code>&quot;*&quot;, &quot;example.com&quot;, &quot;&lt;any-ip-address&gt;&quot;</code></span>
                                         </div>
@@ -5294,12 +4738,6 @@ bypass_hosts = ["xxx.sample.com"]</code></pre>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The host name of the proxy server.</p>
@@ -5315,12 +4753,6 @@ bypass_hosts = ["xxx.sample.com"]</code></pre>
                                             <span class="param-type string"> integer </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The port number of the proxy server.</p>
@@ -5336,12 +4768,6 @@ bypass_hosts = ["xxx.sample.com"]</code></pre>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The password for authenticating the proxy server.</p>
@@ -5357,12 +4783,6 @@ bypass_hosts = ["xxx.sample.com"]</code></pre>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>A host name or a comma-separated list of host names that should not be sent via the proxy server. For example, if you want all requests sent to *.sample.com to be sent via a proxy server, while you need to directly send requests to hello.sample.com (without going through the proxy server), you can add hello.sample.com as a bypass host name.</p>
@@ -5418,9 +4838,6 @@ bypass_hosts = ["xxx.sample.com"]</code></pre>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
                                         <div class="param-possible">
                                             <span class="param-possible-values">Possible Values: <code>&quot;*&quot;, &quot;example.com&quot;, &quot;&lt;any-ip-address&gt;&quot;</code></span>
                                         </div>
@@ -5439,12 +4856,6 @@ bypass_hosts = ["xxx.sample.com"]</code></pre>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The host name of the proxy server.</p>
@@ -5460,12 +4871,6 @@ bypass_hosts = ["xxx.sample.com"]</code></pre>
                                             <span class="param-type string"> integer </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The port number of the proxy server.</p>
@@ -5481,12 +4886,6 @@ bypass_hosts = ["xxx.sample.com"]</code></pre>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The password for authenticating the proxy server.</p>
@@ -5502,12 +4901,6 @@ bypass_hosts = ["xxx.sample.com"]</code></pre>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The password for authenticating the proxy server.</p>
@@ -5523,12 +4916,6 @@ bypass_hosts = ["xxx.sample.com"]</code></pre>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>A host name or a comma-separated list of host names that should not be sent via the proxy server. For example, if you want all requests sent to *.sample.com to be sent via a proxy server, while you need to directly send requests to hello.sample.com (without going through the proxy server), you can add hello.sample.com as a bypass host name.</p>
@@ -5614,9 +5001,6 @@ sender.parameter.customParameter = ""</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>MI_HOME/repository/resources/security/wso2carbon.jks</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The path to the keystore file that is used for securing a VFS connection. By default, the keystore file of the primary keystore is enabled for this purpose.</p>
@@ -5656,9 +5040,6 @@ sender.parameter.customParameter = ""</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>wso2carbon</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The password of the keystore file that is used for securing a VFS connection. This keystore password is used when accessing the keys in the keystore. By default, the keystore password of the primary keystore is enabled for this purpose.</p>
@@ -5677,9 +5058,6 @@ sender.parameter.customParameter = ""</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>wso2carbon</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The alias of the public key corresponding to the private key that is included in the keystore. The public key is used for encrypting data in the WSO2 Integrator: MI server, which only the corresponding private key can decrypt. The public key is embedded in a digital certificate, and this certificate can be shared over the internet by storing it in a separate trust store file. By default, the alias of the primary keystore is enabled for this purpose.</p>
@@ -5697,9 +5075,6 @@ sender.parameter.customParameter = ""</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>wso2carbon</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -5807,9 +5182,6 @@ sender.parameter.customParameter = ""</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>MI_HOME/repository/resources/security/wso2carbon.jks</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The path to the keystore file that is used for securing a VFS connection. By default, the keystore file of the primary keystore is enabled for this purpose.</p>
@@ -5849,9 +5221,6 @@ sender.parameter.customParameter = ""</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>wso2carbon</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The password of the keystore file that is used for securing a VFS connection. This keystore password is used when accessing the keys in the keystore. By default, the keystore password of the primary keystore is enabled for this purpose.</p>
@@ -5870,9 +5239,6 @@ sender.parameter.customParameter = ""</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>wso2carbon</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The alias of the public key corresponding to the private key that is included in the keystore. The public key is used for encrypting data in the WSO2 Integrator: MI server, which only the corresponding private key can decrypt. The public key is embedded in a digital certificate, and this certificate can be shared over the internet by storing it in a separate trust store file. By default, the alias of the primary keystore is enabled for this purpose.</p>
@@ -5890,9 +5256,6 @@ sender.parameter.customParameter = ""</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>wso2carbon</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -5988,12 +5351,6 @@ parameter.customParameter = ""</code></pre>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The name of the transport receiver.</p>
@@ -6091,9 +5448,6 @@ parameter.from = "demo_user@wso2.com"</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>mailto</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The parameter for enabling the MAIL transport sender in the WSO2 Integrator: MI.</p>
@@ -6112,9 +5466,6 @@ parameter.from = "demo_user@wso2.com"</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>smtp.gmail.com</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The mail server that serves outgoing mails from the WSO2 Integrator: MI.</p>
@@ -6132,9 +5483,6 @@ parameter.from = "demo_user@wso2.com"</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>587</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -6175,9 +5523,6 @@ parameter.from = "demo_user@wso2.com"</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>demo_user</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The user name of the email account (mail sender). Note that in some email service providers, the user name is the same as the email address specified for &#39;parameter.from&#39;.</p>
@@ -6196,9 +5541,6 @@ parameter.from = "demo_user@wso2.com"</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>mailpassword</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The password of the email account (mail sender).</p>
@@ -6216,9 +5558,6 @@ parameter.from = "demo_user@wso2.com"</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>demo_user@wso2.com</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -6347,12 +5686,6 @@ parameter.consume_error_progression = "2.0"</code></pre>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The user-defined name of the JMS listener.</p>
@@ -6368,12 +5701,6 @@ parameter.consume_error_progression = "2.0"</code></pre>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>JNDI initial context factory class. The class must implement the java.naming.spi.InitialContextFactory interface.</p>
@@ -6389,12 +5716,6 @@ parameter.consume_error_progression = "2.0"</code></pre>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>URL of the JNDI provider.</p>
@@ -6410,12 +5731,6 @@ parameter.consume_error_progression = "2.0"</code></pre>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The JNDI name of the connection factory.</p>
@@ -6452,12 +5767,6 @@ parameter.consume_error_progression = "2.0"</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The JNDI Username.</p>
@@ -6473,12 +5782,6 @@ parameter.consume_error_progression = "2.0"</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The JNDI password.</p>
@@ -6494,12 +5797,6 @@ parameter.consume_error_progression = "2.0"</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>Preferred mode of transactionality. &lt;b&gt;Note&lt;/b&gt; that JMS transactions only works with either the Callout mediator or the Call mediator in blocking mode.</p>
@@ -6515,12 +5812,6 @@ parameter.consume_error_progression = "2.0"</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>JNDI name to be used to require user transaction.</p>
@@ -6581,9 +5872,6 @@ parameter.consume_error_progression = "2.0"</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>AUTO_ACKNOWLEDGE</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>JMS session acknowledgment mode.</p>
@@ -6602,9 +5890,6 @@ parameter.consume_error_progression = "2.0"</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>1.1</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>JMS API version.</p>
@@ -6620,12 +5905,6 @@ parameter.consume_error_progression = "2.0"</code></pre>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The JMS connection username.</p>
@@ -6641,12 +5920,6 @@ parameter.consume_error_progression = "2.0"</code></pre>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The JMS connection password.</p>
@@ -6662,12 +5935,6 @@ parameter.consume_error_progression = "2.0"</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The JNDI name of the destination.</p>
@@ -6683,9 +5950,6 @@ parameter.consume_error_progression = "2.0"</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
                                         <div class="param-possible">
                                             <span class="param-possible-values">Possible Values: <code>&quot;queue&quot; or &quot;topic&quot;</code></span>
                                         </div>
@@ -6704,12 +5968,6 @@ parameter.consume_error_progression = "2.0"</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The message selector implementation.</p>
@@ -6725,9 +5983,6 @@ parameter.consume_error_progression = "2.0"</code></pre>
                                             <span class="param-type string"> boolean </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
                                         <div class="param-possible">
                                             <span class="param-possible-values">Possible Values: <code>&quot;true&quot; or &quot;false&quot;</code></span>
                                         </div>
@@ -6746,12 +6001,6 @@ parameter.consume_error_progression = "2.0"</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The ClientId parameter when using durable subscriptions.</p>
@@ -6767,12 +6016,6 @@ parameter.consume_error_progression = "2.0"</code></pre>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The name of the durable subscriber.</p>
@@ -6788,9 +6031,6 @@ parameter.consume_error_progression = "2.0"</code></pre>
                                             <span class="param-type string"> boolean </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
                                         <div class="param-possible">
                                             <span class="param-possible-values">Possible Values: <code>&quot;true&quot; or &quot;false&quot;</code></span>
                                         </div>
@@ -6812,9 +6052,6 @@ parameter.consume_error_progression = "2.0"</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>1000</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>Time to wait for a JMS message during polling. Set this parameter value to a negative integer to wait indefinitely. Set to zero to prevent waiting.</p>
@@ -6832,9 +6069,6 @@ parameter.consume_error_progression = "2.0"</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>1</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -6854,9 +6088,6 @@ parameter.consume_error_progression = "2.0"</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>1</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The maximum number of concurrent threads to use during polling.</p>
@@ -6874,9 +6105,6 @@ parameter.consume_error_progression = "2.0"</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>10</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -6896,9 +6124,6 @@ parameter.consume_error_progression = "2.0"</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>-1</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The maximum number of successful message receipts per thread.</p>
@@ -6916,9 +6141,6 @@ parameter.consume_error_progression = "2.0"</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>10000</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -6938,9 +6160,6 @@ parameter.consume_error_progression = "2.0"</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>2</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The factor by which the reconnection duration will be increased.</p>
@@ -6958,9 +6177,6 @@ parameter.consume_error_progression = "2.0"</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>3600000</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -6980,9 +6196,6 @@ parameter.consume_error_progression = "2.0"</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>3600000</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The reconnection interval in milliseconds.</p>
@@ -7000,9 +6213,6 @@ parameter.consume_error_progression = "2.0"</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>10</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -7022,9 +6232,6 @@ parameter.consume_error_progression = "2.0"</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>20</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The number of retries on consume errors before sleep delay becomes effective.</p>
@@ -7043,9 +6250,6 @@ parameter.consume_error_progression = "2.0"</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>100</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The sleep delay when a consume error is encountered (in milliseconds).</p>
@@ -7063,9 +6267,6 @@ parameter.consume_error_progression = "2.0"</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>2.0</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -7233,12 +6434,6 @@ parameter.vender_class_loader = false</code></pre>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The user-defined name of the JMS sender.</p>
@@ -7254,12 +6449,6 @@ parameter.vender_class_loader = false</code></pre>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>JNDI initial context factory class. The class must implement the java.naming.spi.InitialContextFactory interface.</p>
@@ -7275,12 +6464,6 @@ parameter.vender_class_loader = false</code></pre>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The name of the JMS broker.</p>
@@ -7296,12 +6479,6 @@ parameter.vender_class_loader = false</code></pre>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>URL of the JNDI provider.</p>
@@ -7317,12 +6494,6 @@ parameter.vender_class_loader = false</code></pre>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The JNDI name of the connection factory.</p>
@@ -7359,12 +6530,6 @@ parameter.vender_class_loader = false</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The JNDI Username.</p>
@@ -7380,12 +6545,6 @@ parameter.vender_class_loader = false</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The JNDI password.</p>
@@ -7401,12 +6560,6 @@ parameter.vender_class_loader = false</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>Preferred mode of transactionality. &lt;b&gt;Note&lt;/b&gt; that JMS transactions only works with either the Callout mediator or the Call mediator in blocking mode.</p>
@@ -7422,12 +6575,6 @@ parameter.vender_class_loader = false</code></pre>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>JNDI name to be used to require user transaction.</p>
@@ -7488,9 +6635,6 @@ parameter.vender_class_loader = false</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>AUTO_ACKNOWLEDGE</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>JMS session acknowledgment mode.</p>
@@ -7509,9 +6653,6 @@ parameter.vender_class_loader = false</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>1.1</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>JMS API version.</p>
@@ -7527,12 +6668,6 @@ parameter.vender_class_loader = false</code></pre>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The JMS connection username.</p>
@@ -7548,12 +6683,6 @@ parameter.vender_class_loader = false</code></pre>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The JMS connection password.</p>
@@ -7569,12 +6698,6 @@ parameter.vender_class_loader = false</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The JNDI name of the destination.</p>
@@ -7590,9 +6713,6 @@ parameter.vender_class_loader = false</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
                                         <div class="param-possible">
                                             <span class="param-possible-values">Possible Values: <code>&quot;queue&quot; or &quot;topic&quot;</code></span>
                                         </div>
@@ -7611,12 +6731,6 @@ parameter.vender_class_loader = false</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The JNDI name of the default reply destination.</p>
@@ -7632,9 +6746,6 @@ parameter.vender_class_loader = false</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
                                         <div class="param-possible">
                                             <span class="param-possible-values">Possible Values: <code>&quot;queue&quot; or &quot;topic&quot;</code></span>
                                         </div>
@@ -7653,12 +6764,6 @@ parameter.vender_class_loader = false</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The message selector implementation.</p>
@@ -7674,9 +6779,6 @@ parameter.vender_class_loader = false</code></pre>
                                             <span class="param-type string"> boolean </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
                                         <div class="param-possible">
                                             <span class="param-possible-values">Possible Values: <code>&quot;true&quot; or &quot;false&quot;</code></span>
                                         </div>
@@ -7695,12 +6797,6 @@ parameter.vender_class_loader = false</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The ClientId parameter when using durable subscriptions.</p>
@@ -7716,12 +6812,6 @@ parameter.vender_class_loader = false</code></pre>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The name of the durable subscriber.</p>
@@ -7761,9 +6851,6 @@ parameter.vender_class_loader = false</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>1000</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>Time to wait for a JMS message during polling. Set this parameter value to a negative integer to wait indefinitely. Set to zero to prevent waiting.</p>
@@ -7781,9 +6868,6 @@ parameter.vender_class_loader = false</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>1</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -7803,9 +6887,6 @@ parameter.vender_class_loader = false</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>1</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The maximum number of concurrent threads to use during polling.</p>
@@ -7823,9 +6904,6 @@ parameter.vender_class_loader = false</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>10</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -7845,9 +6923,6 @@ parameter.vender_class_loader = false</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>-1</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The maximum number of successful message receipts per thread.</p>
@@ -7865,9 +6940,6 @@ parameter.vender_class_loader = false</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>10000</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -7887,9 +6959,6 @@ parameter.vender_class_loader = false</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>2</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The factor by which the reconnection duration will be increased.</p>
@@ -7907,9 +6976,6 @@ parameter.vender_class_loader = false</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>3600000</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -7929,9 +6995,6 @@ parameter.vender_class_loader = false</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>3600000</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The reconnection interval in milliseconds.</p>
@@ -7949,9 +7012,6 @@ parameter.vender_class_loader = false</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>10</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -7971,9 +7031,6 @@ parameter.vender_class_loader = false</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>20</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The number of retries on consume errors before sleep delay becomes effective.</p>
@@ -7992,9 +7049,6 @@ parameter.vender_class_loader = false</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>100</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The sleep delay when a consume error is encountered (in milliseconds).</p>
@@ -8012,9 +7066,6 @@ parameter.vender_class_loader = false</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>2.0</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -8142,9 +7193,6 @@ TopicConnectionFactory = "amqp://admin:admin@clientID/carbon?brokerlist='tcp://l
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
                                         <div class="param-possible">
                                             <span class="param-possible-values">Possible Values: <code>amqp://admin:admin@clientID/carbon?brokerlist=&#39;tcp://localhost:5675&#39;</code></span>
                                         </div>
@@ -8163,9 +7211,6 @@ TopicConnectionFactory = "amqp://admin:admin@clientID/carbon?brokerlist='tcp://l
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
                                         <div class="param-possible">
                                             <span class="param-possible-values">Possible Values: <code>amqp://admin:admin@clientID/carbon?brokerlist=&#39;tcp://localhost:5675&#39;</code></span>
                                         </div>
@@ -8220,9 +7265,6 @@ StockQuotesQueue = "StockQuotesQueue"</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
                                         <div class="param-possible">
                                             <span class="param-possible-values">Possible Values: <code>&lt;queue_name&gt;</code></span>
                                         </div>
@@ -8276,9 +7318,6 @@ MyTopic = "example.MyTopic"</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
                                         <div class="param-possible">
                                             <span class="param-possible-values">Possible Values: <code>&lt;topic_name&gt;</code></span>
                                         </div>
@@ -8364,12 +7403,6 @@ parameter.truststore_password = "$ref{truststore.password}"</code></pre>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>
@@ -8391,9 +7424,6 @@ parameter.truststore_password = "$ref{truststore.password}"</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>localhost</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The IP address of the RabbitMQ broker.</p>
@@ -8411,9 +7441,6 @@ parameter.truststore_password = "$ref{truststore.password}"</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>5672</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -8433,9 +7460,6 @@ parameter.truststore_password = "$ref{truststore.password}"</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>guest</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The username used to connect to the RabbitMQ broker.</p>
@@ -8454,9 +7478,6 @@ parameter.truststore_password = "$ref{truststore.password}"</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>guest</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The password used to connect to the RabbitMQ broker.</p>
@@ -8474,9 +7495,6 @@ parameter.truststore_password = "$ref{truststore.password}"</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: AMQP default</span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>Name of the RabbitMQ exchange to which the queue is bound. If not specified, the queue will be bound to the AMQP default exchange.</p>
@@ -8491,12 +7509,6 @@ parameter.truststore_password = "$ref{truststore.password}"</code></pre>
                                         <p>
                                             <span class="param-type string"> string </span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The name of the queue from which messages will be consumed. If this parameter is not specified, you must provide the <code>parameter.queue_routing_key</code> instead.</p>
@@ -8511,12 +7523,6 @@ parameter.truststore_password = "$ref{truststore.password}"</code></pre>
                                         <p>
                                             <span class="param-type string"> string </span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>Specifies the routing key used to route messages to the queue.</p>
@@ -8554,9 +7560,6 @@ parameter.truststore_password = "$ref{truststore.password}"</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>0</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>Defines the maximum number of unacknowledged messages the listener can process at a time. Applicable only when <code>parameter.queue_auto_ack</code> is <code>false</code>. A value of <code>0</code> allows unlimited message delivery.</p>
@@ -8571,12 +7574,6 @@ parameter.truststore_password = "$ref{truststore.password}"</code></pre>
                                         <p>
                                             <span class="param-type string"> string </span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>A unique identifier for the consumer attached to the queue. If not specified, RabbitMQ will generate a consumer tag automatically.</p>
@@ -8754,9 +7751,6 @@ parameter.truststore_password = "$ref{truststore.password}"</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>text/plain</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The content type to be used by the consumer. This parameter takes priority over the content type specified in the incoming message. If this parameter is not set, the WSO2 Integrator: MI will fall back to the content type in the message, and finally to the default content type if neither is available.</p>
@@ -8774,9 +7768,6 @@ parameter.truststore_password = "$ref{truststore.password}"</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>30000</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>In the event of a network failure or broker shutdown, the WSO2 Integrator: MI will attempt to reconnect a number of times (as specified by the <code>parameter.retry_count</code> parameter), waiting for the interval defined by this parameter (in milliseconds) between each retry attempt.</p>
@@ -8793,9 +7784,6 @@ parameter.truststore_password = "$ref{truststore.password}"</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>3</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -8831,12 +7819,6 @@ parameter.truststore_password = "$ref{truststore.password}"</code></pre>
                                         <p>
                                             <span class="param-type string"> string </span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>Specifies the SSL versions to be used.<br><b>Required</b> if <code>ssl_enable</code> is set to <code>true</code>.</p>
@@ -8851,12 +7833,6 @@ parameter.truststore_password = "$ref{truststore.password}"</code></pre>
                                         <p>
                                             <span class="param-type string"> string </span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The path to the keystore file used to secure the RabbitMQ connection.<br><b>Required</b> if <code>ssl_enable</code> is set to <code>true</code>.</p>
@@ -8871,12 +7847,6 @@ parameter.truststore_password = "$ref{truststore.password}"</code></pre>
                                         <p>
                                             <span class="param-type string"> string </span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The type of the keystore file.<br><b>Required</b> if <code>ssl_enable</code> is set to <code>true</code>.</p>
@@ -8891,12 +7861,6 @@ parameter.truststore_password = "$ref{truststore.password}"</code></pre>
                                         <p>
                                             <span class="param-type string"> string </span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The password of the keystore file used to secure the RabbitMQ connection.<br><b>Required</b> if <code>ssl_enable</code> is set to <code>true</code>.</p>
@@ -8911,12 +7875,6 @@ parameter.truststore_password = "$ref{truststore.password}"</code></pre>
                                         <p>
                                             <span class="param-type string"> string </span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The path to the truststore file used for storing trusted digital certificates.<br><b>Required</b> if <code>ssl_enable</code> is set to <code>true</code>.</p>
@@ -8931,12 +7889,6 @@ parameter.truststore_password = "$ref{truststore.password}"</code></pre>
                                         <p>
                                             <span class="param-type string"> string </span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The type of the truststore file used for storing trusted certificates.<br><b>Required</b> if <code>ssl_enable</code> is set to <code>true</code>.</p>
@@ -8951,12 +7903,6 @@ parameter.truststore_password = "$ref{truststore.password}"</code></pre>
                                         <p>
                                             <span class="param-type string"> string </span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The password of the truststore file used for storing trusted certificates.<br><b>Required</b> if <code>ssl_enable</code> is set to <code>true</code>.</p>
@@ -9045,12 +7991,6 @@ parameter.connection_pool_size = 10</code></pre>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The user-defined name of the RabbitMQ sender.</p>
@@ -9068,9 +8008,6 @@ parameter.connection_pool_size = 10</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>localhost</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -9090,9 +8027,6 @@ parameter.connection_pool_size = 10</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>5672</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The port on which the RabbitMQ broker can be accessed.</p>
@@ -9110,9 +8044,6 @@ parameter.connection_pool_size = 10</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>guest</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -9132,9 +8063,6 @@ parameter.connection_pool_size = 10</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>guest</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The password used to connect to the RabbitMQ broker.</p>
@@ -9151,9 +8079,6 @@ parameter.connection_pool_size = 10</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>100</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -9176,8 +8101,8 @@ parameter.connection_pool_size = 10</code></pre>
         <div class="mb-config-options">
             <div class="superfences-tabs">
 
-            <input name="42" type="checkbox" id="_tab_42">
-                <label class="tab-selector" for="_tab_42"><i class="icon fa fa-code"></i></label>
+            <input name="58" type="checkbox" id="_tab_58">
+                <label class="tab-selector" for="_tab_58"><i class="icon fa fa-code"></i></label>
                 <div class="superfences-content" style="display: none;">
                     <div class="mb-config-example">
 <pre><code class="toml">[transport.rabbitmq]
@@ -9400,9 +8325,6 @@ sender.parameter.customParameter = ""</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>$ref{server.hostname}</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The name of the host. By default, the hostname of the WSO2 Integrator: MI server is used.</p>
@@ -9418,12 +8340,6 @@ sender.parameter.customParameter = ""</code></pre>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The connection factory URL for connecting to a JMS topic.</p>
@@ -9439,9 +8355,6 @@ sender.parameter.customParameter = ""</code></pre>
                                             <span class="param-type string"> integer </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
                                         <div class="param-possible">
                                             <span class="param-possible-values">Possible Values: <code>&quot;1883&quot; or &quot;1885&quot;</code></span>
                                         </div>
@@ -9460,12 +8373,6 @@ sender.parameter.customParameter = ""</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The client ID.</p>
@@ -9481,12 +8388,6 @@ sender.parameter.customParameter = ""</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The name of the topic.</p>
@@ -9502,12 +8403,6 @@ sender.parameter.customParameter = ""</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>Replace &#39;customParameter&#39; with a required parameter name.</p>
@@ -9544,12 +8439,6 @@ sender.parameter.customParameter = ""</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>Replace &#39;customParameter&#39; with a required parameter name.</p>
@@ -9657,9 +8546,6 @@ sender.bapi.parameter.customParameter = ""</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>org.wso2.carbon.transports.sap.SAPTransportListener</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The class that implements the SAP transport listener for the Sap IDoc libary.</p>
@@ -9677,9 +8563,6 @@ sender.bapi.parameter.customParameter = ""</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>org.wso2.carbon.transports.sap.SAPTransportListener</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -9741,9 +8624,6 @@ sender.bapi.parameter.customParameter = ""</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>org.wso2.carbon.transports.sap.SAPTransportSender</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The class that implements the SAP transport sender for the Sap IDoc library.</p>
@@ -9761,9 +8641,6 @@ sender.bapi.parameter.customParameter = ""</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>org.wso2.carbon.transports.sap.SAPTransportSender</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -9865,9 +8742,6 @@ sender.parameter.customParameter = ""</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>$ref{server.hostname}</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -9973,9 +8847,6 @@ sender.parameter.customParameter = ""</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>$ref{server.hostname}</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The host name of the server to be displayed in WSDLs, etc.</p>
@@ -9991,9 +8862,6 @@ sender.parameter.customParameter = ""</code></pre>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
                                         <div class="param-possible">
                                             <span class="param-possible-values">Possible Values: <code>&quot;application/xml&quot;, &quot;application/json&quot;, or &quot;text/html&quot;</code></span>
                                         </div>
@@ -10161,9 +9029,6 @@ sender.parameter.customParameter = ""</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>outflowDispatchSeq</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The sequence for the back-end to client mediation.</p>
@@ -10182,9 +9047,6 @@ sender.parameter.customParameter = ""</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>outflowFaultSeq</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The fault sequence for the back-end to client mediation path.</p>
@@ -10200,12 +9062,6 @@ sender.parameter.customParameter = ""</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>Replace &#39;customParameter&#39; with required parameter name.</p>
@@ -10287,9 +9143,6 @@ sender.truststore_password = "$ref{truststore.password}"</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>outflowDispatchSeq</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The sequence for the back-end to client mediation.</p>
@@ -10308,9 +9161,6 @@ sender.truststore_password = "$ref{truststore.password}"</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>outflowFaultSeq</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The fault sequence for the back-end to client mediation path.</p>
@@ -10327,10 +9177,7 @@ sender.truststore_password = "$ref{truststore.password}"</code></pre>
                                             <span class="badge-required">Required</span>
                                         </p>
                                         <div class="param-default">
-                                            <span class="param-default-value">Default: <code>MI_HOME/repository/resources/security/wso2truststore.jks</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
+                                            <span class="param-default-value">Default: <code>MI_HOME/repository/resources/security/client-truststore.jks</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -10350,9 +9197,6 @@ sender.truststore_password = "$ref{truststore.password}"</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>wso2carbon</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The password of the keystore file that is used as the trust store.</p>
@@ -10368,12 +9212,6 @@ sender.truststore_password = "$ref{truststore.password}"</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>Replace &#39;customParameter&#39; with required parameter name.</p>
@@ -10547,12 +9385,6 @@ protocol = "hl7"</code></pre>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The class implementing the custom transport. For example, if you are using an HL7 transport listener, use the following class: org.wso2.micro.integrator.business.messaging.hl7.transport.HL7TransportListener.</p>
@@ -10568,12 +9400,6 @@ protocol = "hl7"</code></pre>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The transport protocol for the custom implementation. For example: hl7.</p>
@@ -10625,12 +9451,6 @@ protocol = "hl7"</code></pre>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The class implementing the custom transport. For example, if you are using an HL7 transport listener, use the following class: org.wso2.micro.integrator.business.messaging.hl7.transport.HL7TransportSender.</p>
@@ -10646,12 +9466,6 @@ protocol = "hl7"</code></pre>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The transport protocol for the custom implementation. For example: hl7.</p>
@@ -10734,9 +9548,6 @@ vault_registry_lookup_enabled = false</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>20</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The initial number of synapse threads in the pool. This parameter is applicable only if the Iterate and Clone mediators are used to handle a higher load. These mediators use a thread pool to create new threads when processing messages and sending messages in parallal. You can configure the size of the thread pool by this parameter. The number of threads specified via this parameter should be increased as required to balance an increased load. Increasing the value specified for this parameter results in higher performance of the Iterate and Clone mediators.</p>
@@ -10754,9 +9565,6 @@ vault_registry_lookup_enabled = false</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>100</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -10776,9 +9584,6 @@ vault_registry_lookup_enabled = false</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>10</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The length of the queue that is used to hold the runnable tasks that are to be executed by the pool. This parameter is applicable only if the Iterate and Clone mediators are used to handle a higher load. You can specify a finite value as the queue length by giving any positive number. If this parameter is set to (-1) it means that the task queue length is infinite. If the queue length is finite, there can be situations where requests are rejected when the task queue is full and all the cores are occupied. If the queue length is infinite, and if some thread locking happens, the server can go out of memory. Therefore, you need to decide on an optimal value based on the actual load.</p>
@@ -10796,9 +9601,6 @@ vault_registry_lookup_enabled = false</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>120000</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -10839,9 +9641,6 @@ vault_registry_lookup_enabled = false</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>3072</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The message size that can be processed by the WSO2 Integrator: MI.</p>
@@ -10859,9 +9658,6 @@ vault_registry_lookup_enabled = false</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>15</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -11195,9 +9991,6 @@ value = "your-api-key"
                                             <span class="param-type string"> string </span>
 
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
                                         <div class="param-possible">
                                             <span class="param-possible-values">Possible Values: <code>Valid URL</code></span>
                                         </div>
@@ -11277,9 +10070,6 @@ value = "custom-value"
                                             <span class="param-type string"> string </span>
 
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
                                         <div class="param-possible">
                                             <span class="param-possible-values">Possible Values: <code>Property or header name</code></span>
                                         </div>
@@ -11298,9 +10088,6 @@ value = "custom-value"
                                             <span class="param-type string"> string </span>
 
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
                                         <div class="param-possible">
                                             <span class="param-possible-values">Possible Values: <code>Property or header value</code></span>
                                         </div>
@@ -11327,8 +10114,8 @@ To enable CORS for the [REST APIs]({{base_path}}/develop/creating-artifacts/crea
         <div class="mb-config-options">
             <div class="superfences-tabs">
 
-            <input name="56" type="checkbox" id="_tab_56">
-                <label class="tab-selector" for="_tab_56"><i class="icon fa fa-code"></i></label>
+            <input name="59" type="checkbox" id="_tab_59">
+                <label class="tab-selector" for="_tab_59"><i class="icon fa fa-code"></i></label>
                 <div class="superfices-content" style="display: none;">
                     <div class="mb-config-example">
 <pre><code class="toml">[synapse_properties]
@@ -11380,12 +10167,6 @@ To enable CORS for the [REST APIs]({{base_path}}/develop/creating-artifacts/crea
                                             <span class="param-type string"> string </span>
                                             <span class="badge-optional">Optional</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>Specifies the allowed origins for CORS requests. Use '*' to allow all origins or specify a specific URL.</p>
@@ -11401,12 +10182,6 @@ To enable CORS for the [REST APIs]({{base_path}}/develop/creating-artifacts/crea
                                             <span class="param-type string"> string </span>
                                             <span class="badge-optional">Optional</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>Specifies the allowed headers for CORS requests. Provide a comma-separated list of header names.</p>
@@ -11422,12 +10197,6 @@ To enable CORS for the [REST APIs]({{base_path}}/develop/creating-artifacts/crea
                                             <span class="param-type string"> string </span>
                                             <span class="badge-optional">Optional</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>Specifies the allowed methods for CORS requests. Provide a comma-separated list of HTTP methods (e.g., GET, POST).</p>
@@ -11450,13 +10219,13 @@ To enable CORS for the [REST APIs]({{base_path}}/develop/creating-artifacts/crea
         <div class="mb-config-options">
             <div class="superfences-tabs">
 
-            <input name="56" type="checkbox" id="_tab_56">
-                <label class="tab-selector" for="_tab_56"><i class="icon fa fa-code"></i></label>
+            <input name="60" type="checkbox" id="_tab_60">
+                <label class="tab-selector" for="_tab_60"><i class="icon fa fa-code"></i></label>
                 <div class="superfences-content" style="display: none;">
                     <div class="mb-config-example">
 <pre><code class="toml">[[synapse_handlers]]
-name = <handler_name>
-class = <handler_class>
+name = "CustomObservabilityHandler"
+class = "org.wso2.micro.integrator.observability.metric.handler.MetricHandler"
 </code></pre>
                     </div>
                 </div>
@@ -11480,12 +10249,6 @@ class = <handler_class>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>Name of the synapse handler.</p>
@@ -11501,12 +10264,6 @@ class = <handler_class>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The synapse handler implementation.</p>
@@ -11529,8 +10286,8 @@ class = <handler_class>
         <div class="mb-config-options">
             <div class="superfences-tabs">
 
-            <input name="57" type="checkbox" id="_tab_57">
-                <label class="tab-selector" for="_tab_57"><i class="icon fa fa-code"></i></label>
+            <input name="61" type="checkbox" id="_tab_61">
+                <label class="tab-selector" for="_tab_61"><i class="icon fa fa-code"></i></label>
                 <div class="superfences-content" style="display: none;">
                     <div class="mb-config-example">
 <pre><code class="toml">#Static Token Authentication
@@ -11599,9 +10356,6 @@ keyStorePassword = "KEY_STORE_PASSWORD"</code></pre>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
                                         <div class="param-possible">
                                             <span class="param-possible-values">Possible Values: <code>hashicorp</code></span>
                                         </div>
@@ -11620,12 +10374,6 @@ keyStorePassword = "KEY_STORE_PASSWORD"</code></pre>
                                             <span class="param-type string"> string </span>
                                             <span class="badge-required">Required</span>
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>The URL for connecting to the vault.</p>
@@ -11641,12 +10389,6 @@ keyStorePassword = "KEY_STORE_PASSWORD"</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>Specify the root token generated from the HashiCorp server. This is only applicable if static token authentication is used when connecting the WSO2 Integrator: MI to the HashiCorp server.</p>
@@ -11662,12 +10404,6 @@ keyStorePassword = "KEY_STORE_PASSWORD"</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>Specify the role ID generated from HashiCorp. The secret ID and role ID you specify in the deployment.toml file will internally generate a token and authenticate the HashiCorp server connection. The role ID is only applicable if AppRole Pull authentication is used when connecting the WSO2 Integrator: MI to the HashiCorp server.</p>
@@ -11683,12 +10419,6 @@ keyStorePassword = "KEY_STORE_PASSWORD"</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>Specify the secret ID generated from HashiCorp. The secret ID and role ID you sepecify in the deployment.toml file will internally generate a token and authenticate the HashiCorp server connection. The secret ID you generate in HashiCorp may expire. If that happens, you can renew the security token. The secret ID is only applicable if AppRole Pull authentication is used when connecting the WSO2 Integrator: MI to the HashiCorp server.</p>
@@ -11707,9 +10437,6 @@ keyStorePassword = "KEY_STORE_PASSWORD"</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>15000</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>All resources fetched from the HashiCorp vault would be cached for this number of milliseconds.</p>
@@ -11725,9 +10452,6 @@ keyStorePassword = "KEY_STORE_PASSWORD"</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
                                         <div class="param-possible">
                                             <span class="param-possible-values">Possible Values: <code>2</code></span>
                                         </div>
@@ -11746,12 +10470,6 @@ keyStorePassword = "KEY_STORE_PASSWORD"</code></pre>
                                             <span class="param-type string"> string </span>
                                             
                                         </p>
-                                        <div class="param-default">
-                                            <span class="param-default-value">Default: <code>-</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>Namespace support is available only in the Enterprise edition of HashiCorp. The namespace value specified here applies globally to HashiCorp secrets in all synapse configurations.</p>
@@ -11769,9 +10487,6 @@ keyStorePassword = "KEY_STORE_PASSWORD"</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>${carbon.home}/repository/resources/security/client-truststore.jks</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -11791,9 +10506,6 @@ keyStorePassword = "KEY_STORE_PASSWORD"</code></pre>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>${carbon.home}/repository/resources/security/wso2carbon.jks</code></span>
                                         </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
-                                        </div>
                                     </div>
                                     <div class="param-description">
                                         <p>This keystore used for SSL handshaking when the WSO2 Integrator: MI communicates with the HashiCorp server.</p>
@@ -11811,9 +10523,6 @@ keyStorePassword = "KEY_STORE_PASSWORD"</code></pre>
                                         </p>
                                         <div class="param-default">
                                             <span class="param-default-value">Default: <code>wso2carbon</code></span>
-                                        </div>
-                                        <div class="param-possible">
-                                            <span class="param-possible-values">Possible Values: <code>-</code></span>
                                         </div>
                                     </div>
                                     <div class="param-description">
@@ -11836,8 +10545,8 @@ keyStorePassword = "KEY_STORE_PASSWORD"</code></pre>
         <div class="mb-config-options">
             <div class="superfences-tabs">
 
-            <input name="56" type="checkbox" id="_tab_56">
-                <label class="tab-selector" for="_tab_56"><i class="icon fa fa-code"></i></label>
+            <input name="62" type="checkbox" id="_tab_62">
+                <label class="tab-selector" for="_tab_62"><i class="icon fa fa-code"></i></label>
                 <div class="superfices-content" style="display: none;">
                     <div class="mb-config-example">
 <pre><code class="toml">[synapse_properties]
