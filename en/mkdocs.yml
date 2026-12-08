@@ -756,6 +756,11 @@ nav:
               - FHIR Overview: reference/connectors/fhir-connector/fhir-connector-overview.md
               - FHIR Example: reference/connectors/fhir-connector/fhir-connector-example.md
               - FHIR Reference: reference/connectors/fhir-connector/fhir-connector-config.md
+          - FHIR Repository Connector:
+              - FHIR Repository Overview: reference/connectors/fhir-repository-connector/fhir-repository-connector-overview.md
+              - Set up the FHIR Repository Connector: reference/connectors/fhir-repository-connector/fhir-repository-connector-configuration.md
+              - FHIR Repository Reference: reference/connectors/fhir-repository-connector/fhir-repository-connector-reference.md
+              - FHIR Repository Error Handling: reference/connectors/fhir-repository-connector/fhir-repository-connector-error-handling.md
           - File Connector:
               - File Connector Overview: reference/connectors/file-connector/file-connector-overview.md
               - 6.x:
