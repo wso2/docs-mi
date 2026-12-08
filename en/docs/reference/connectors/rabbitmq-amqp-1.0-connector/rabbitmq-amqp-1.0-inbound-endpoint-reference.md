@@ -2,7 +2,7 @@
 
 This reference page documents all the configuration parameters supported by the RabbitMQ Inbound Endpoint. These parameters control how the inbound endpoint connects to the RabbitMQ server, what queues it consumes from, the consumer type, message acknowledgment modes, and more. Use these tables as a guide when configuring your inbound endpoint to ensure seamless and reliable integration with RabbitMQ.
 
-## Generic
+## Generic properties
 
 <table>
     <tr>
@@ -40,11 +40,6 @@ This reference page documents all the configuration parameters supported by the 
         <td>No</td>
         <td>false</td>
     </tr>
-</table>
-
-## Inbound Functional
-
-<table>
     <tr>
         <th>Parameter Name</th>
         <th>Display Name</th>
@@ -68,7 +63,7 @@ This reference page documents all the configuration parameters supported by the 
     </tr>
 </table>
 
-## Basic
+## Basic configurations
 
 <table>
     <tr>
@@ -192,7 +187,7 @@ This reference page documents all the configuration parameters supported by the 
     </tr>
 </table>
 
-## User Authentication
+## User authentication configurations
 
 <table>
     <tr>
@@ -323,7 +318,7 @@ This reference page documents all the configuration parameters supported by the 
     </tr>
 </table>
 
-## Resilience
+## Resilience configurations
 
 <table>
     <tr>
@@ -391,7 +386,7 @@ This reference page documents all the configuration parameters supported by the 
     </tr>
 </table>
 
-## Queue Properties
+## Queue properties
 
 <table>
     <tr>
@@ -710,7 +705,7 @@ This reference page documents all the configuration parameters supported by the 
     </tr>
 </table>
 
-## Exchange Properties
+## Exchange properties
 
 <table>
     <tr>
@@ -780,7 +775,7 @@ This reference page documents all the configuration parameters supported by the 
     </tr>
 </table>
 
-## Stream Properties
+## Stream properties
 
 <table>
     <tr>
@@ -910,7 +905,7 @@ This reference page documents all the configuration parameters supported by the 
 </tr>
 </table>
 
-## SSL Configurations
+## SSL configurations
 
 <table>
     <tr>
@@ -992,7 +987,7 @@ This reference page documents all the configuration parameters supported by the 
     </tr>
 </table>
 
-## Dead-Letter Configurations
+## Dead-Letter configurations
 
 <table>
     <tr>
@@ -1425,7 +1420,7 @@ This reference page documents all the configuration parameters supported by the 
   </tr>
 </table>
 
-## Throttling Configurations
+## Throttling configurations
 
 <table>
     <tr>
@@ -1659,7 +1654,7 @@ This reference page documents all the configuration parameters supported by the 
   </tr>
 </table>
 
-## Other
+## Other configurations
 
 <table>
     <tr>
