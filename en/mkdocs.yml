@@ -990,6 +990,10 @@ nav:
               - Snowflake Connector Overview: reference/connectors/snowflake-connector/snowflake-connector-overview.md
               - Snowflake Connector Example: reference/connectors/snowflake-connector/snowflake-connector-example.md
               - Snowflake Connector Reference: reference/connectors/snowflake-connector/snowflake-connector-reference.md
+          - Stripe Connector:
+              - Stripe Connector Overview: reference/connectors/stripe-connector/stripe-connector-overview.md
+              - Set up the Stripe Connector: reference/connectors/stripe-connector/stripe-connector-configuration.md
+              - Stripe Connector Reference: reference/connectors/stripe-connector/stripe-connector-reference.md
           - Utility Module:
               - Utility Module Overview: reference/connectors/utility-module/utility-module-overview.md
               - Utility Module Reference: reference/connectors/utility-module/utility-module-config.md
