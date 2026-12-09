@@ -20,7 +20,7 @@ Go to the <a target="_blank" href="https://store.wso2.com/connector/esb-connecto
 
 | Connector version | Supported product versions |
 | ------------- |-------------|
-| 2.0.0    | MI 4.7.0 |
+| 2.0.0    | MI 4.X.X |
 
 For older versions, see the details in the connector store.
 
