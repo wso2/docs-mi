@@ -752,6 +752,10 @@ nav:
               - Salesforce Marketing Cloud Reference: reference/connectors/salesforce-marketing-cloud-connector/salesforce-marketing-cloud-configuration.md
               - Salesforce Marketing Cloud Token Generation: reference/connectors/salesforce-marketing-cloud-connector/salesforce-marketing-cloud-token-generation.md
               - Salesforce Marketing Cloud Email Prerequisites: reference/connectors/salesforce-marketing-cloud-connector/salesforce-marketing-cloud-email-prerequisites.md
+          - Epic Connector:
+              - Epic Connector Overview: reference/connectors/epic-connector/epic-connector-overview.md
+              - Set up the Epic Connector: reference/connectors/epic-connector/epic-connector-configuration.md
+              - Epic Connector Reference: reference/connectors/epic-connector/epic-connector-reference.md
           - FHIR Connector:
               - FHIR Overview: reference/connectors/fhir-connector/fhir-connector-overview.md
               - FHIR Example: reference/connectors/fhir-connector/fhir-connector-example.md
