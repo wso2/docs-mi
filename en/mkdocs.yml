@@ -711,6 +711,10 @@ nav:
                       - employeeSSOAccounts: reference/connectors/ceridiandayforce-connector/user-security-authority-and-management/employeessoaccounts.md
                       - employeeWorkAssignmentManagers: reference/connectors/ceridiandayforce-connector/user-security-authority-and-management/employeeworkassignmentmanagers.md
                       - userPayAdjustmentCodeGroups: reference/connectors/ceridiandayforce-connector/user-security-authority-and-management/userpayadjustmentcodegroups.md
+          - Creatio Connector:
+              - Creatio Connector Overview: reference/connectors/creatio-connector/creatio-connector-overview.md
+              - Set up the Creatio Connector: reference/connectors/creatio-connector/creatio-connector-configuration.md
+              - Creatio Connector Reference: reference/connectors/creatio-connector/creatio-connector-reference.md
           - Cryptography (PGP) Module:
               - Cryptography Module Overview: reference/connectors/cryptography-module/cryptography-module-overview.md
               - 1.x:
