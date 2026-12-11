@@ -79,7 +79,7 @@ Do not use it in these cases.
 
 1. The wait must survive the end of a node. A parked flow is not stored anywhere.
 2. No value is new for every wait. A business key that can come again is not a key.
-3. The callback carries a payload that is not JSON and not XML.
+3. The payload of the callback cannot reach the store as JSON or XML.
 4. The client does not wait for the result. Then the flow can answer at once, and nothing has to be parked.
 
 ## Where to go next
