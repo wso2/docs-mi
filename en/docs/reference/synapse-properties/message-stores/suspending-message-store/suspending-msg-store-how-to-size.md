@@ -27,7 +27,7 @@ This guide gives the rules to size a suspending message store of WSO2 Integrator
 
 8. Check `write_wait`. A callback on another node holds its transport thread until its entry is committed, at most this long. The default is 2000 ms.
 
-9. Check `drain_timeout`. On Kubernetes a rolling update drains each pod. The termination grace period of the pod, `terminationGracePeriodSeconds`, must be above the drain, the destroy and the wait of the listener after the drain together. The drain takes at most `drain_timeout`. [Stop a node safely]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-how-to-stop-node/) gives the bound of the wait of the listener and what we measured.
+9. Check `drain_timeout`. On Kubernetes a rolling update drains each pod. The termination grace period of the pod, `terminationGracePeriodSeconds`, must be above the drain, the destroy, the wait of the listener after the drain and the wait for requests in service together. The drain takes at most `drain_timeout`. [Stop a node safely]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-how-to-stop-node/) gives the bounds of the two waits and what we measured.
 
 10. Check `max_trigger_payload`. It counts the bytes of the payload and of every header name and value of the callback, in UTF 8. A callback over it is refused before anything is written. The default is 1048576 and the largest value is 8388608. A callback of the largest size was written and read back equal on PostgreSQL, SQL Server, Oracle and DB2.
 

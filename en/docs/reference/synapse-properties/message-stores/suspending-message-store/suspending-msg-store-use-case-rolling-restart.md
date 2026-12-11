@@ -426,7 +426,7 @@ The table is empty after both runs.
 ## What to do
 
 1. Take a node out of the load balancer before it is stopped, so that no new request reaches it while it stops. [Stop a node safely]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-how-to-stop-node/) has the steps.
-2. Set the termination grace period of the pod, `terminationGracePeriodSeconds`, above the drain, the destroy and the wait of the listener together, see [the parameters that matter](#the-parameters-that-matter).
+2. Set the termination grace period of the pod, `terminationGracePeriodSeconds`, above the drain, the destroy, the wait of the listener and the wait for requests in service together, see [the parameters that matter](#the-parameters-that-matter).
 3. Write the fault sequence of the flow that waits for the refused suspend. After a call to a backend the client gets 500 unless the fault sequence sets a status, and a client that tries again calls the backend a second time.
 
 ## A redeploy is not a drain
@@ -444,7 +444,7 @@ drain_timeout = 60000
 
 The destroy sequence of the sample, PendingDestroySeq, answers 503 with the key. It has to finish on the thread that runs it. A non blocking call inside it is not supported.
 
-On Kubernetes a rolling update drains each pod. The termination grace period of the pod, `terminationGracePeriodSeconds`, must be above the drain, the destroy and the wait of the listener together. The drain takes at most `drain_timeout`. After the drain the pass through listener of the server waits until no request is in flight, at most the socket timeout of the HTTP transport and about 3 s more. The socket timeout is `socket_timeout` in `[transport.http]`, 180000 ms by default. Then the node waits at most about 60 s more for requests that are still in service. In our runs the wait of the listener was 2.0 s and about 40 s, see [the result on the test bench](#the-result-on-the-test-bench). That field is in seconds, and the keys are in milliseconds.
+On Kubernetes a rolling update drains each pod. The termination grace period of the pod, `terminationGracePeriodSeconds`, must be above the drain, the destroy, the wait of the listener and the wait for requests in service together. The drain takes at most `drain_timeout`. After the drain the pass through listener of the server waits until no request is in flight, at most the socket timeout of the HTTP transport and about 3 s more. The socket timeout is `socket_timeout` in `[transport.http]`, 180000 ms by default. Then the node waits at most about 60 s more for requests that are still in service. In our runs the wait of the listener was 2.0 s and about 40 s, see [the result on the test bench](#the-result-on-the-test-bench). That field is in seconds, and the keys are in milliseconds.
 
 ## The log lines
 

@@ -351,7 +351,7 @@ The steps are for stores with registry database. With registry none a callback f
 
 2. Take the node out of the load balancer, so that no new request reaches it. The callbacks of the flows that are parked on this node still arrive through the table when they reach another node. The sample has no load balancer in front of the nodes, and it sends no request after the six of step 4.
 
-3. On Kubernetes set the termination grace period of the pod, `terminationGracePeriodSeconds`, above the drain, the destroy and the wait of the listener together. The drain takes at most `drain_timeout`. After the drain the pass through listener of the server waits until no request is in flight, at most the socket timeout of the HTTP transport and about 3 s more. The socket timeout is `socket_timeout` in `[transport.http]`, 180000 ms by default. Then the node waits at most about 60 s more for requests that are still in service. In our runs the wait of the listener was 2.0 s and about 40 s, see [why the load balancer comes first](#why-the-load-balancer-comes-first). The field is in seconds, and the keys are in milliseconds.
+3. On Kubernetes set the termination grace period of the pod, `terminationGracePeriodSeconds`, above the drain, the destroy, the wait of the listener and the wait for requests in service together. The drain takes at most `drain_timeout`. After the drain the pass through listener of the server waits until no request is in flight, at most the socket timeout of the HTTP transport and about 3 s more. The socket timeout is `socket_timeout` in `[transport.http]`, 180000 ms by default. Then the node waits at most about 60 s more for requests that are still in service. In our runs the wait of the listener was 2.0 s and about 40 s, see [why the load balancer comes first](#why-the-load-balancer-comes-first). The field is in seconds, and the keys are in milliseconds.
 
 4. Stop the node in the graceful way, see [Running the WSO2 Integrator: MI Runtime]({{base_path}}/install-and-setup/install/running-the-mi/). Do not kill the process. A node that is killed drains nothing.
 
@@ -420,9 +420,11 @@ After the drain the pass through listener of the server waits until no request i
 
 An undeploy, a redeploy or a rename of a store is not a drain. It destroys the store, and the destroy sequence runs on every parked message. Let the parked flows end before you redeploy the CAR.
 
-1. Take the node out of the load balancer, so that no new flow parks on it.
-2. Wait at least the timeout of the store and one interval of its timeout check, counted from the last flow that parked on the node. The interval is a tenth of the timeout, at least 500 ms and at most 5 s. Then no flow of the store is parked on the node any more, each has ended by its callback or by its timeout. With many timeouts at the same time this takes longer, see [many timeouts at the same time]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-operations-guide/#many-timeouts-at-the-same-time). When the CAR has more than one store, wait for the longest timeout.
-3. Redeploy the CAR.
+1. Take the node out of the load balancer, so that no new flow parks on it. With registry none a callback finds its flow only on the node of the flow, so the callbacks of the flows parked on this node must still reach this node until those flows have ended.
+2. Wait until the requests that were inside their call to the backend at step 1 have left that call, by an answer or by the timeout of the call. Such a request parks only after its call, so it can still park after step 1.
+3. Wait at least the timeout of the store and one interval of its timeout check after step 2. The interval is a tenth of the timeout, at least 500 ms and at most 5 s. Then no flow of the store is parked on the node any more, each has ended by its callback or by its timeout. With many timeouts at the same time this takes longer, see [many timeouts at the same time]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-operations-guide/#many-timeouts-at-the-same-time). When the CAR has more than one store, wait for the longest timeout.
+4. Check that no flow is parked. The size of a store in the management API of the node is the number of flows that are parked on the node, see [the message stores in the management API]({{base_path}}/observe-and-manage/working-with-management-api/#get-message-stores). Read it for each store of the CAR. When a size is not 0, wait and read it again. Redeploy only when every size is 0.
+5. Redeploy the CAR.
 
 We did not test these steps.
 
