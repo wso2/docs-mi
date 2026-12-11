@@ -29,7 +29,6 @@ The lines below are written at the normal log level. A park and a resume write n
 | INFO | `Suspend store services registered in group [<group>], poll interval <n> ms, write wait <n> ms` | The database side is on. The node has found the table, and its writer and its poll run. |
 | INFO | `Suspending store [<store>] initialised, registry <mode>, timeout <n> ms` | The store is deployed. |
 | ERROR | `Suspend store table is missing or unreachable, <cause>, retrying every 5000 ms` | Check the URL, the user and that the script was run. The cause is the class name of the error, its SQL state and its vendor code, see [the cause of a database error](#the-cause-of-a-database-error). The node tries again by itself every 5 s, no restart is needed. Until then every suspend on a store with registry database is refused. |
-| ERROR | `Suspend store identifier [<name>] with value [<value>] is outside the allowed alphabet, the feature stays off` | The `group_id` has a character outside the alphabet of the key. Correct it and start the node again. |
 | WARN | `Suspend store key [<key>] is not a number, using the default <n>` | A key of `[suspend_store]` has a bad value. The default is used. |
 | WARN | `Suspend store key [<key>] with value <n> is outside <min> to <max>, using the default <n>` | The same for a value outside its range. |
 | WARN | `Suspending store [<store>] refused key [<key>], <reason>` | A suspend or a callback was refused. The reason is one of: store draining, capacity reached, duplicate key, empty continuation stack, registry failure, key missing, key invalid. |
@@ -43,12 +42,12 @@ The lines below are written at the normal log level. A park and a resume write n
 | WARN | `Suspend store writer could not write <n> statements, <cause>` | The database could not be reached, or the result of one transaction is not known. The cause is the class name of the error, its SQL state and its vendor code, see [the cause of a database error](#the-cause-of-a-database-error). Every caller of it got the error. The line names a count and no key. |
 | WARN | `Suspend store writer rolled back a transaction of <n> statements, <cause>, running each alone` | One statement of a shared transaction failed. The cause is the class name of the error, its SQL state and its vendor code, see [the cause of a database error](#the-cause-of-a-database-error). Each caller then got its own result or its own error. Nothing is lost by this line. |
 | WARN | `Suspend store writer got the count <n> for a delete in a batch, deletes run one by one from now on` | The driver did not return an exact count for each delete of a batch. The node sends its deletes one by one until it is started again. We did not see this line on any of the five databases. |
-| WARN | `Suspend store poll left <n> callbacks for the next tick, no free dispatch permit` | A poll found more callbacks in the table than the node has free permits. The entries wait one more poll. Nothing is lost by this line. A node that writes it again and again is at the bound of its worker pool, see [the worker pool and its permits]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-how-to-size/#the-worker-pool-and-its-permits). |
+| WARN | `Suspend store poll left <n> callbacks for the next tick, no free dispatch permit` | A poll found more callbacks in the table than the node has free permits. The entries wait for the next poll, and for further polls while no permit is free. Nothing is lost by this line. A node that writes it again and again is at the bound of its worker pool, see [the worker pool and its permits]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-how-to-size/#the-worker-pool-and-its-permits). |
 | WARN | `Suspending store [<store>] does not know the outcome of the claim of the callback entry of key [<key>], <cause>, nothing runs without a confirmed claim` | The database failed while the node took an entry. The cause is the class name of the error, its SQL state and its vendor code, or `the delete was not confirmed within <n> ms`. The flow stays parked and the next poll tries again. When the delete had in fact been committed, the callback is lost and the flow ends by its timeout. |
 | WARN | `Suspending store [<store>] found the callback entry of key [<key>] already taken, the flow keeps waiting` | The entry was gone at the delete. The flow stays parked. |
-| WARN | `Suspending store [<store>] named by a callback entry for key [<key>] is not deployed on this node, entry removed` | An entry named a store that this node does not have, and no node took it for 10 minutes. No sequence runs for it. |
+| WARN | `Suspending store [<store>] named by a callback entry for key [<key>] is not deployed on this node, entry removed` | An entry named a store that this node does not have with registry database, and it was open for 10 minutes after this node first saw it. The node does not check the other nodes, and no sequence runs for it, see [a node removes an entry for a store it does not have]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-operations-guide/#a-node-removes-an-entry-for-a-store-it-does-not-have). |
 | FATAL | `Suspending store [<store>] executor refused the job for key [<key>] after its callback entry was deleted, the callback is lost` | The worker pool refused the resumed flow. The flow ends by its timeout. The worker pool of the Micro Integrator has no queue length by default and then refuses no job, so this needs a shutdown or a queue length that somebody has set. |
-| WARN | `Suspending store [<store>] has no free dispatch permit for key [<key>], running inline` | The resumed flow ran on the callback thread. Nothing is lost. |
+| WARN | `Suspending store [<store>] has no free dispatch permit for key [<key>], running inline` | The resumed flow ran on the callback thread. The answer to the callback waited until the resumed flow ended or reached a non blocking call. Nothing is lost. |
 | WARN | `Suspending store [<store>] put back <n> claims, no free dispatch permit` | More flows reached their timeout than the worker pool had free permits. The rest is answered at a later look, so later than the timeout. See [the limit on many timeouts at the same time]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-operations-guide/#many-timeouts-at-the-same-time). |
 | WARN | `Suspend store could not clean up a database resource after an operation, <cause>` | Can come when a connection is lost. The cause is the class name of the error, its SQL state and its vendor code, see [the cause of a database error](#the-cause-of-a-database-error). On Oracle it came with every operation that failed on a lost connection, 40 lines in our test. No action is needed. |
 | ERROR | `Suspending store [<store>] outcome sequence [<sequence>] failed for key [<key>]` | A timeout, destroy or not found sequence threw an error. Correct the sequence. |
@@ -111,11 +110,11 @@ We measured it with a test that closes every connection of the store from the da
 
 What to do: the timeout sequence must treat the result of the backend as not known. It must not report the transaction as failed and must not start it again.
 
-### A removal with a lost answer runs no not found sequence
+### A removal with a result that is not known runs no not found sequence
 
-A node removes an entry that nobody took after the grace period and then runs the not found sequence. When the answer of the database to that delete is lost, the node does not know whether it removed the entry, and it runs no sequence. The entry can be gone all the same. The only trace is the line `Suspend store writer could not write <n> statements` of that node, which names a count and no key. A flow that waited for that entry ends by its timeout. For a waiting flow this needs two things at once: the node of the flow takes the entry later than the grace period, and the database fails at the moment of the removal. In our last runs of the test with closed connections no flow ended this way.
+A node removes an entry that nobody took after the grace period and then runs the not found sequence. When the result of that removal is not known, no not found sequence runs for it, and the entry can be gone all the same. When the writer fails, its line `Suspend store writer could not write <n> statements` is the only trace, and it names a count and no key. When the poll stops waiting for the delete after 10 s and the writer commits it later, there is no line at all. A flow that waited for that entry ends by its timeout. For a waiting flow this needs two things at once: the node of the flow takes the entry later than the grace period, and the database fails or is slow at the moment of the removal. In our last runs of the test with closed connections no flow ended this way.
 
-What to do: keep the grace period above its lower bound, and watch for that line.
+What to do: keep the grace period above its lower bound, and watch for the line of the writer. A late commit leaves no line, so do not take the not found sequence as a full record of the callbacks that no flow took.
 
 ### The grace period has a lower bound
 
@@ -155,11 +154,11 @@ A flow whose resume waits for a worker thread is counted twice for that moment. 
 
 What to do: do not read the number as an exact count.
 
-### Two groups on one database
+### A node removes an entry for a store it does not have
 
-`group_id` names the set of nodes that work together. A node reads only the entries of its own group. We tested the same key parked in two groups: the callback was taken by the node of its own group, and the flow of the other group was not touched. Inside one group an entry that names a store a node does not have is left to the nodes that have it. When no node has the store, the entry is removed after 10 minutes with a warning line and no sequence.
+Each node decides alone about an entry in the table that names a store it does not have with registry database. It removes the entry 10 minutes after it first saw it, with a warning line and no sequence. It does not check whether another node has the store. So when the nodes that share the table do not have the same stores, a store with a grace period above 10 minutes can lose a callback before its own grace period ends, and its not found sequence does not run for it.
 
-What to do: give every node of one service the same `group_id`, and give two services that share a database different ones.
+What to do: deploy the same stores with registry database on all nodes that share the table. Where they can not have the same stores, keep the grace period of every store below 10 minutes.
 
 ### A redeploy of a store ends its parked flows
 
@@ -203,7 +202,7 @@ What to do: give the client, or the load balancer in front of the nodes, a timeo
 
 1. The payload of a callback must be JSON or XML when it reaches the store. Another type fails the callback flow and nothing is kept, see [the payload of a callback]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-configuration-reference/#the-payload-of-a-callback).
 2. The callback flow learns only that its callback was accepted. It does not learn the outcome of the resume.
-3. A callback on another node waits up to one poll interval and the time of one pass more than a callback on the node of its flow. On our test nodes with an empty table the client had its answer 103 to 270 ms after the callback was sent, in ten flows one after the other, 106 ms at the median.
+3. A callback on another node waits at least until the next poll of the node that holds the flow. While that node has no free permit, it waits for further polls, and there is no fixed upper bound. On our test nodes with an empty table the client had its answer 103 to 270 ms after the callback was sent, in ten flows one after the other, 106 ms at the median.
 4. A timeout means the result of the backend is not known. It does not mean the transaction failed.
 5. After the resume the store no longer protects the client. The rest of the flow owns the connection, as after any non blocking call.
 6. With registry none on several nodes, a callback that reaches the wrong node is lost. Only registry database has the table for it.
