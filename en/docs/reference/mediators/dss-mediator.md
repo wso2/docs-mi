@@ -13,6 +13,7 @@ The **Data Service Call Mediator** is used to invoke data service operations. It
    <operations [type="single" | "batch" | "request-box"] >
       <operation name="operation-name">
          <param name="param-name" value="param-value"/>
+         <param name="param-name" expression="param-expression" [evaluator="xml" | "json"]/>
       </operation>
    </operations>
    <target [type="body" | "property"] name="target-property-name"/>
@@ -60,9 +61,18 @@ The <strong>Operation Configurations</strong> for the Data Source Call mediator 
 <td><strong>Params Configuration</strong></td>
 <td><p>The possible values for this parameter are as follows:</p>
 <ul>
-<li><strong>Name</strong>: Defines the name of the parameter.
-<li><strong>Evaluator</strong>: Only required for json param expressions (json).</li>
-<li><p><strong>Value/Expression</strong>: Value of the parameter. If the expression is configured, the parameter value is determined during message mediation by evaluating an expression. The expression should be specified for the Expression parameter.
+<li><strong>Name</strong>: Defines the name of the parameter.</li>
+<li><strong>Value</strong>: A static value for the parameter.</li>
+<li><strong>Expression</strong>: An expression that is evaluated during mediation to determine the parameter value. If both <code>value</code> and <code>expression</code> are set, <code>value</code> is used.</li>
+<li><strong>Evaluator</strong>: Defines how the expression is evaluated. The available values are as follows:
+<ul>
+<li><strong>xml</strong>: The expression is evaluated as an XPath expression. This is the default when no evaluator is set.</li>
+<li><strong>json</strong>: The expression is evaluated as a JSONPath expression. You must set this to use a <code>json-eval()</code> expression. The <code>json-eval()</code> wrapper is optional, so <code>json-eval($.employee.number)</code> and <code>$.employee.number</code> are equivalent.</li>
+</ul>
+</li>
+</ul>
+<p>For an example, see <a href="#example-8-inline-single-request-operation-with-parameter-expressions">Example 8</a>.</p></td>
+</tr>
 </tbody>
 </table>
 
@@ -534,3 +544,84 @@ The following log will appear in the server console:
 ```bash
 INFO {LogMediator} - {proxy:test} responseValue = SUCCESSFUL
 ```
+
+### Example 8: Inline single request operation with parameter expressions
+
+In this example, the values of the inline parameters are taken from the request payload and from a property by using expressions, instead of static values. The request is sent to the `DSSCallMediatorTest` service.
+
+**Synapse Configuration**
+
+```xml
+<proxy xmlns="http://ws.apache.org/ns/synapse"
+       name="dssCallMediatorInlineExpressionProxy"
+       transports="http https"
+       startOnLoad="true">
+    <description/>
+    <target>
+        <inSequence>
+            <property name="salary" value="6000"/>
+            <dataServiceCall serviceName="DSSCallMediatorTest">
+                <source type="inline"/>
+                <operations type="single">
+                    <operation name="addEmployee">
+                        <param name="EmployeeNumber" expression="//employee/number" evaluator="xml"/>
+                        <param name="FirstName" expression="//employee/firstName" evaluator="xml"/>
+                        <param name="LastName" expression="//employee/lastName" evaluator="xml"/>
+                        <param name="Email" expression="//employee/email" evaluator="xml"/>
+                        <param name="Salary" expression="$ctx:salary" evaluator="xml"/>
+                    </operation>
+                </operations>
+                <target type="body"/>
+            </dataServiceCall>
+            <respond/>
+        </inSequence>
+    </target>
+</proxy>
+```
+
+**Sample Request**
+
+Invoke the `dssCallMediatorInlineExpressionProxy` proxy service with the given payload:
+
+```bash
+http://localhost:8290/services/dssCallMediatorInlineExpressionProxy
+```
+
+```xml
+<employee>
+    <number>999</number>
+    <firstName>Tony</firstName>
+    <lastName>Stark</lastName>
+    <email>tony@wso2.com</email>
+</employee>
+```
+
+**Response**
+
+```
+<axis2ns3:REQUEST_STATUS xmlns:axis2ns3="http://ws.wso2.org/dataservice">SUCCESSFUL</axis2ns3:REQUEST_STATUS>
+```
+
+!!! Note
+    If the request payload is JSON, use JSONPath expressions and set `evaluator="json"`. Without it, the expression is evaluated as XPath and `json-eval()` expressions don't work. For example, to read the parameter values from the following JSON payload:
+
+    ```json
+    {
+        "employee": {
+            "number": "999",
+            "firstName": "Tony",
+            "lastName": "Stark",
+            "email": "tony@wso2.com"
+        }
+    }
+    ```
+
+    Configure the parameters as follows:
+
+    ```xml
+    <param name="EmployeeNumber" expression="json-eval($.employee.number)" evaluator="json"/>
+    <param name="FirstName" expression="json-eval($.employee.firstName)" evaluator="json"/>
+    <param name="LastName" expression="json-eval($.employee.lastName)" evaluator="json"/>
+    <param name="Email" expression="json-eval($.employee.email)" evaluator="json"/>
+    <param name="Salary" expression="$ctx:salary" evaluator="xml"/>
+    ```
