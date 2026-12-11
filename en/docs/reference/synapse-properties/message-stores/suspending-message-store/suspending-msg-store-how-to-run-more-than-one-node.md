@@ -4,7 +4,7 @@ At the end of this guide two or more nodes of WSO2 Integrator: MI run the same s
 
 <img src="{{base_path}}/assets/img/reference/suspending-message-store/suspend-store-other-node.png" title="The callback reaches node 2, node 2 writes one entry to the shared table, node 1 polls the table, deletes the entry and continues its flow" width="800" alt="The callback reaches node 2, node 2 writes one entry to the shared table, node 1 polls the table, deletes the entry and continues its flow"/>
 
-The nodes do not have to be clustered. They share only the database of the store.
+The nodes do not have to be clustered. They are individual nodes, connected only through the table of the store. A callback is matched by the store name and the correlation key on every node that uses that table. So all nodes that use one table must deploy the same stores.
 
 ## Steps
 
@@ -25,17 +25,15 @@ The nodes do not have to be clustered. They share only the database of the store
     datasource = "SUSPEND_STORE_DB"
     ```
 
-2. Give every node of one service the same `group_id`. Nodes see the callbacks of each other only inside one group. The default is `default`. Two services that share a database set different groups.
+2. Keep `max_trigger_payload` the same on all nodes that share the table, because a node sizes its reads from its own value.
 
-3. Keep `max_trigger_payload` the same on all nodes of a group, because a node sizes its reads from its own value.
-
-4. Set `registry` to `database` in the store.
+3. Set `registry` to `database` in the store.
 
     ```xml
     <parameter name="registry">database</parameter>
     ```
 
-5. Put the store and the flows that use it in one CAR, and deploy that CAR on every node. The sample of the [quick start]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-quick-start/) is such a CAR. These are its artifacts as we ran them. Its store `PENDING_REQUESTS` has registry database.
+4. Put the store and the flows that use it in one CAR, and deploy that CAR on every node. The sample of the [quick start]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-quick-start/) is such a CAR. These are its artifacts as we ran them. Its store `PENDING_REQUESTS` has registry database.
 
     === "API"
         ```xml
@@ -229,7 +227,7 @@ The nodes do not have to be clustered. They share only the database of the store
     cp <YOUR_CAR_FILE> <MI_HOME>/repository/deployment/server/carbonapps/
     ```
 
-6. On one machine the nodes need different ports. An untouched installation listens for HTTP on port 8290. Leave node1 as it is. On node2 set the offset to 11, it then listens on 8291.
+5. On one machine the nodes need different ports. An untouched installation listens for HTTP on port 8290. Leave node1 as it is. On node2 set the offset to 11, it then listens on 8291.
 
     ```toml
     [server]
@@ -237,9 +235,9 @@ The nodes do not have to be clustered. They share only the database of the store
     offset = 11
     ```
 
-7. Start the nodes. The endpoint of the sample calls `http://localhost:8290/sample/core`. That is node1, so node1 is the stand in for the backend of both nodes and has to run.
+6. Start the nodes. The endpoint of the sample calls `http://localhost:8290/sample/core`. That is node1, so node1 is the stand in for the backend of both nodes and has to run.
 
-8. Send a request to node1 and its callback to node2, within 30 s. Use a new key. A key is never used again.
+7. Send a request to node1 and its callback to node2, within 30 s. Use a new key. A key is never used again.
 
     Terminal 1, the request to node1.
 
@@ -272,7 +270,7 @@ Suspending store [PENDING_REQUESTS] initialised, registry database, timeout 3000
 Suspending store [PENDING_REQUESTS_LOCAL] initialised, registry none, timeout 30000 ms
 ```
 
-The callback of step 8 gets `{"ack":true}`. The client gets status 200 with the payload of the callback:
+The callback of step 7 gets `{"ack":true}`. The client gets status 200 with the payload of the callback:
 
 ```text
 {"key":"cross-1","result":{"status":"COMPLETED","reference":"R-B1"}}
@@ -291,9 +289,8 @@ SELECT COUNT(*) FROM SUSPEND_CALLBACK_TABLE;
 
 1. A node that has the store with registry database and no `datasource` key refuses every suspend on that store, with an ERROR line that says that no datasource is configured for suspending stores.
 2. The backend can send a callback to any node. A deployment that routes every callback to the node of its flow needs no table, and its stores can have registry none. With registry none on several nodes, a callback that reaches the wrong node is lost.
-3. We tested the same key parked in two groups on one database. The callback was taken by the node of its own group, and the flow of the other group was not touched.
-4. Inside one group an entry that names a store a node does not have is left to the nodes that have it. When no node has the store, the entry is removed after 10 minutes with a warning line and no sequence.
-5. Take a node out of the load balancer before you stop it or redeploy the CAR on it, and before a redeploy let its parked flows end, see [stop a node safely]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-how-to-stop-node/). With registry none the callbacks of the flows parked on the node must still reach it until those flows have ended.
+3. Each node decides alone about an entry that names a store it does not have with registry database. It removes the entry 10 minutes after it first saw it, with a warning line and no sequence, also when another node has the store. So nodes that share the table must have the same stores. Where they can not, keep the grace period below 10 minutes, see [a node removes an entry for a store it does not have]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-operations-guide/#a-node-removes-an-entry-for-a-store-it-does-not-have).
+4. Take a node out of the load balancer before you stop it or redeploy the CAR on it, and before a redeploy let its parked flows end, see [stop a node safely]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-how-to-stop-node/). With registry none the callbacks of the flows parked on the node must still reach it until those flows have ended.
 
 ## Undo
 

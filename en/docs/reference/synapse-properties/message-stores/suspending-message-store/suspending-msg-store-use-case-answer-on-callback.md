@@ -299,7 +299,7 @@ The key is ASCII letters, digits and the characters dot, underscore, colon, at s
 | `correlation.property` | the property that both flows set before the store. Its value is the key |
 | `timeout` | how long a flow may stay parked, in milliseconds. Keep it below the socket timeout of the transport and below the timeout of the client |
 | `max.entries` | the upper bound of parked flows of this store on one node. Beyond it a suspend is refused through the fault sequence |
-| `headers` | `keep` continues with the transport headers of the parked message, `replace` takes the headers of the callback |
+| `headers` | `keep` continues with the transport headers of the parked message, `replace` takes only the headers of the callback, with the first value of a header that repeats |
 
 The [configuration reference]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-configuration-reference/) has every parameter.
 

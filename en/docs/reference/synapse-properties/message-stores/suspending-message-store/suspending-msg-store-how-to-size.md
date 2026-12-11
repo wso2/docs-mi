@@ -49,7 +49,7 @@ After a lost connection a node is away from the database for 1.2 to 1.5 s. So th
 
 In our load test on three nodes the oldest entry in the table was 755 ms old at the most up to 600 requests a second and 1486 ms at 1200, against the grace period of 2000 ms of the test stores.
 
-A longer grace period has a price: the not found sequence of a callback with no flow runs later, and such entries stay longer in the table.
+A longer grace period has a price: the not found sequence of a callback with no flow runs later, and such entries stay longer in the table. When the nodes that share the table do not all have the same stores, keep the grace period below 10 minutes, see [a node removes an entry for a store it does not have]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-operations-guide/#a-node-removes-an-entry-for-a-store-it-does-not-have).
 
 ## The worker pool and its permits
 
@@ -60,13 +60,19 @@ The store hands every resume to the worker pool of the server through a fixed nu
 | `synapse.core_threads` | 20 | the number of threads the pool keeps |
 | `synapse.max_threads` | 100 | the maximum size of the pool |
 
-A resume from the table holds its permit from before the node takes the entry until the resumed flow has ended. When a poll finds more entries than free permits, the node writes this line, and those entries wait one more poll.
+A resume from the table holds its permit from before the node takes the entry until the resumed flow has ended. When a poll finds more entries than free permits, the node writes this line. A callback that arrives through the table waits for the next poll, and for further polls while no permit is free.
 
 ```text
 Suspend store poll left <n> callbacks for the next tick, no free dispatch permit
 ```
 
 At 1200 requests a second on three nodes, which is 400 resumes a second for each node, the nodes wrote 601 lines with no free dispatch permit in 150 s, about one a second on each node. Nothing was lost. The store added 279 ms at the median, against 168 ms at 600 requests a second, where the line did not come once. So the line by itself is not an error. It means that the node is at the bound of its permits and that callbacks wait longer in the table, which uses up the room under the grace period.
+
+When no permit is free, a callback that arrives on the node of its flow runs the resumed flow on its own thread, and the node writes this line. The answer to the callback then waits until the resumed flow ends or reaches a non blocking call.
+
+```text
+Suspending store [<store>] has no free dispatch permit for key [<key>], running inline
+```
 
 A node that is meant to take more than about 400 resumes a second can need a larger worker pool. We ran every test with the default pool and did not test a larger one.
 

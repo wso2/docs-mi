@@ -27,11 +27,11 @@ The class is `org.apache.synapse.message.store.impl.suspend.SuspendMessageStore`
 | `correlation.property` | Name of the message context property that holds the key. Both flows set it before the store. The key must be new for every wait. It is ASCII letters, digits and the characters dot, underscore, colon, at sign, slash and hyphen, 1 to 255 characters. |
 | `timeout` | Milliseconds a flow may stay parked. The store looks for timeouts at a fixed interval, a tenth of the timeout, at least 500 ms and at most 5 s. So the timeout sequence runs up to one interval after the timeout. That holds only while fewer flows time out in one interval than the worker pool has free permits. With more, the rest waits, see [the limit on many timeouts at the same time]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-operations-guide/#many-timeouts-at-the-same-time). |
 | `onTimeout.sequence` | Runs on the parked message when the timeout passes. It decides what the client gets. |
-| `onNotFound.sequence` | Runs on the callback message when no flow took the callback. It has no client to answer. The key is under the correlation property, the store name is in `SUSPEND_STORE` and the reason is in `SUSPEND_REASON`. |
+| `onNotFound.sequence` | Runs on a new message when no flow took the callback. It has no client to answer. The message has the payload and the transport headers of the callback, the key under the correlation property, the store name in `SUSPEND_STORE` and the reason in `SUSPEND_REASON`. A property or a variable of the callback flow is not there, so put a value that the sequence needs in the payload or in a header of the callback before the store. |
 | `onDestroy.sequence` | Runs on every parked message when the store is destroyed. When it is left out, `onTimeout.sequence` runs. It has to finish on the thread that runs it, a non blocking call inside it is not supported. |
 | `max.entries` | Upper bound of parked flows of this store on one node. Beyond it a suspend is refused through the fault sequence. |
 | `grace` | Milliseconds a callback that no flow has taken is kept. |
-| `headers` | `keep` continues with the transport headers of the parked message. `replace` takes the headers of the callback. In both, `Content-Length`, `Transfer-Encoding`, `Connection` and `Host` are dropped, and the content type follows the payload of the callback. |
+| `headers` | `keep` continues with the transport headers of the parked message. `replace` takes only the headers of the callback, and of a header that repeats only the first value. In both, `Content-Length`, `Transfer-Encoding`, `Connection` and `Host` are dropped, and the content type follows the payload of the callback. |
 | `registry` | `database` for more than one node. `none` for one node, or for nodes where every callback is routed to the node of its flow. |
 
 Every parameter is required except `onDestroy.sequence`. None has a default.
@@ -105,7 +105,7 @@ A callback that the store refuses for its payload goes to the fault sequence of 
 
 ## The keys in deployment.toml
 
-More than one node needs a datasource and the section `[suspend_store]` in `<MI_HOME>/conf/deployment.toml` on every node. A node that runs only stores with registry none needs neither.
+More than one node needs a datasource and the section `[suspend_store]` in `<MI_HOME>/conf/deployment.toml` on every node. A node that runs only stores with registry none needs neither. The nodes that use one table are connected only through it, and a callback is matched by the store name and the correlation key on every node that uses the table. So all nodes that use one table must deploy the same stores.
 
 ```toml
 [[datasource]]
@@ -127,13 +127,12 @@ The keys of `[suspend_store]`.
 | <span style="display:inline-block;min-width:170px">Key</span> | Default | Range | Meaning |
 | --- | --- | --- | --- |
 | `datasource` | none | | The id of the datasource of the shared table. Without it only stores with registry none work on the node. |
-| `group_id` | default | | Nodes see the callbacks of each other only inside one group. Services that share a database set different groups. |
 | `poll_interval` | 200 ms | 10 to 60000 | How often a node reads the open entries of the table. |
 | `write_wait` | 2000 ms | 100 to 60000 | How long a callback waits for its entry to be written. |
 | `max_trigger_payload` | 1048576 bytes | 1024 to 8388608 | Upper bound of the payload of a callback with its headers. |
 | `drain_timeout` | 60000 ms | 0 to 3600000 | How long a graceful shutdown waits for parked flows. |
 
-A value that is not a number or is outside its range logs one warning that names the key, and the default is used. `max_trigger_payload` has to be the same on all nodes of a group, because a node sizes its reads from its own value.
+A value that is not a number or is outside its range logs one warning that names the key, and the default is used. `max_trigger_payload` has to be the same on all nodes that share the table, because a node sizes its reads from its own value.
 
 The poll interval is `poll_interval`. The write wait is `write_wait`. The drain is the wait of a graceful shutdown for the parked flows, and `drain_timeout` is its bound.
 
@@ -142,7 +141,6 @@ The section with every key written out. The five keys below `datasource` are at 
 ```toml
 [suspend_store]
 datasource = "SUSPEND_STORE_DB"
-group_id = "default"
 poll_interval = 200
 write_wait = 2000
 max_trigger_payload = 1048576
@@ -159,7 +157,7 @@ The store sets a time limit of 5 s on every statement and a network timeout of 1
 
 ## The worker pool
 
-The resumed flow runs on the worker pool of the server. The store hands every resume to it through a fixed number of permits, the maximum size of the pool. The pool has two keys under `[mediation]`.
+The resumed flow runs on the worker pool of the server. The store hands every resume to it through a fixed number of permits, the maximum size of the pool. When no permit is free, a callback that arrives on the node of its flow runs the resumed flow on its own thread, and the node writes the `running inline` line. The answer to the callback then waits until the resumed flow ends or reaches a non blocking call. A callback that arrives through the table waits for the next poll, and for further polls while no permit is free. The pool has two keys under `[mediation]`.
 
 | Key | When it is not set | What it is |
 | --- | --- | --- |
@@ -170,7 +168,7 @@ We ran every test with the default pool and did not test a larger one. [Size the
 
 ## The headers of the resumed flow
 
-`headers` set to `keep` continues with the transport headers of the parked message. `replace` takes the headers of the callback. In both, `Content-Length`, `Transfer-Encoding`, `Connection` and `Host` are dropped, and the content type follows the payload of the callback.
+`headers` set to `keep` continues with the transport headers of the parked message. `replace` continues with the headers of the callback only, and none of the parked message is kept. Of a header that the callback has more than once, `replace` carries only the first value. In both, `Content-Length`, `Transfer-Encoding`, `Connection` and `Host` are dropped, and the content type follows the payload of the callback.
 
 ## The payload of a callback
 
@@ -185,11 +183,11 @@ The message type of the callback flow at the store decides if the payload is JSO
 | JSON | `application/json` and every type that ends with `+json` |
 | XML | `application/xml`, `text/xml`, `application/soap+xml` and every type that ends with `+xml` |
 
-Every other type is refused, and the reason names the type. So `text/plain`, `text/json` and `application/octet-stream` are refused.
+Every other type is refused, and the reason names the type. So `text/plain`, `text/json`, `application/octet-stream` and a form post, `application/x-www-form-urlencoded`, are refused.
 
-A payload factory sets the type of the body it builds. So a callback flow that builds a new body with a payload factory resumes the parked flow with that body and its type. A JSON callback that a mediator changed through its XML form, for example an enrich with an XPath target, resumes with that form written as JSON.
+A payload factory sets the type of the body it builds. So a callback flow that builds a new body with a payload factory resumes the parked flow with that body and its type. A JSON callback that a mediator changed or replaced through its XML form, for example an enrich with an XPath target or a script that sets the body with `setPayloadXML`, resumes with that form written as JSON, as the server would send it.
 
-A body with no content is refused as empty. An XML body must have one element at the top. A body with more than one is refused. The same holds for a JSON callback that a mediator changed through its XML form.
+A body with no content is refused as empty. An XML body must have one element at the top. A body with more than one is refused. The same holds for a JSON callback that a mediator changed through its XML form. The store keeps the element with the namespace declarations that are in scope on it, so a prefix inside a value still resolves after the resume. An `xml:lang` that is set on the envelope or on the body of a SOAP callback, and not on the payload element, is not carried.
 
 ### What the parked flow continues with
 
@@ -204,38 +202,47 @@ The store reads a JSON callback in the charset that its content type names at th
 A JSON callback is refused in these cases, and the reason names the charset.
 
 1. The content type names a charset that the server does not know.
-2. The body is not valid in the charset, or the text read in that charset is not JSON. A sender that names a wrong charset gives this. So does a mediator that changes the content type of a callback in another charset before the store.
+2. The body is not valid in the charset, or the text read in that charset is not JSON. A sender that names a wrong charset gives this. So does a mediator that changes the content type of a callback in another charset before the store. This case holds only for an object or an array.
 3. The content type names a charset other than UTF 8, and the body holds text outside ASCII that is valid UTF 8. The store cannot tell if that is UTF 8 text, for example a new body that a mediator wrote, or text of the named charset.
 4. A mediator worked on the XML form of a callback in another charset, for example an enrich with an XPath target, or gave it an XML type. To build the XML form of a JSON body the server reads it as UTF 8, so text of the other charset is lost in it. The same holds when a mediator read a callback in another charset as UTF 8 and lost characters of it.
+5. The body is a single JSON value that is not an object or an array, for example a string, and the content type names a charset other than UTF 8. For such a body the server builds the XML form in every case, and reads the body as UTF 8 for it, so text of the other charset is lost as in case 4.
 
-Cases 3 and 4 need text outside ASCII. Text that is only ASCII is not refused for them. When a callback must come in another charset, do not change its body or its content type before the store.
+A single JSON value that is labelled UTF 8, or has no charset, and holds bytes that are not valid UTF 8 is not refused. It resumes with the replacement character in place of those bytes, as the server would send it.
+
+Cases 3, 4 and 5 need text outside ASCII. Text that is only ASCII is not refused for them. When a callback must come in another charset, do not change its body or its content type before the store.
 
 Case 3 also refuses two kinds of callback that no mediator changed. UTF 8 text sent under a content type that names another charset is refused when it holds text outside ASCII. Short text in a charset such as `GBK`, `EUC-KR` or `Shift_JIS` can happen to be valid UTF 8, and is then refused too. Send callbacks as UTF 8.
 
 The store has no rule for the charset of an XML callback. When the server builds the body, it reads the callback in its own charset.
 
-### A callback with no type, a form post and a GET to an API
+### A callback with no type, a form post and a GET
 
 A POST with no `Content-Type` header gets the content type `application/octet-stream` from the server, which keeps its body as bytes. The store refuses it, and the reason names `application/octet-stream`. A body kept as bytes is refused in both families, also when the callback flow only sets the message type to JSON. The same holds for a callback of another type that the server keeps as bytes, for example `application/pdf`, whose flow only sets the message type to JSON or XML. The reason then names `application/octet-stream`. When the callback flow builds a body before the store, for example with a payload factory, the parked flow resumes with that body.
 
-A form post, of the type `application/x-www-form-urlencoded`, is carried as the XML form that the server builds for it. That is the element `xformValues` with one element for each parameter, and the parked flow resumes with it as `application/xml`. For example the form body below
+A form post, of the type `application/x-www-form-urlencoded`, is refused. When the server builds a form body it sets the message type to that type, so the reason names `application/x-www-form-urlencoded`.
+
+A callback flow that sets the property `messageType` with the scope `axis2` to `application/xml` before the store resumes the parked flow with the XML form of the fields. With `application/json` the parked flow resumes with the same fields as JSON. For example the form body below
 
 ```text
 status=COMPLETED
 ```
 
-resumes the parked flow with this payload.
+resumes the parked flow with this payload when the flow sets `application/xml`, and with `{"xformValues":{"status":"COMPLETED"}}` when it sets `application/json`.
 
 ```xml
 <xformValues><status>COMPLETED</status></xformValues>
 ```
 
-A GET to an API has no body, and the store refuses it as empty.
+A GET carries no body, to an API and to a proxy service, with or without a query. The store refuses it as empty.
 
 ### SOAP
 
 A `text/xml` callback resumes the parked flow as a SOAP 1.1 message, and an `application/soap+xml` callback as a SOAP 1.2 message. Where the parked message has the other version, the store converts its envelope. The SOAP header blocks of the parked message are kept in both cases. Of a SOAP callback the store keeps the element in its body and not its header blocks. With any other type the parked message keeps its SOAP version.
 
+A `text/xml` callback with no `SOAPAction` header is read by the server as plain XML. The body of the resumed flow is then the whole envelope that was sent. With a `SOAPAction` header it is read as SOAP, and the body is the payload of the envelope.
+
+A callback whose body is a SOAP fault, the `Fault` element of SOAP 1.1 or SOAP 1.2, is refused with the reason `Callback trigger for key [<key>] refused, the body is a SOAP fault`. The parked flow keeps waiting, and it ends by its timeout sequence when no other callback comes. A callback flow that has to pass a failure on turns the fault into a normal element before the store, for example with a payload factory that writes its own element with the code and the reason of the fault.
+
 ### The size of a callback
 
-`max_trigger_payload` is the upper bound of a callback. It counts the payload as the store keeps it, in UTF 8, and every header name and value of the callback, in UTF 8. The count can differ from the bytes that were sent, for example for a callback in another charset. A callback over the bound is refused before anything is written.
+`max_trigger_payload` is the upper bound of a callback. It counts the payload as the store keeps it, in UTF 8, and every header name and value of the callback, in UTF 8. The headers include the ones that the server adds itself, for example `activityid`, 46 bytes, which it adds when the request has none. So a callback whose payload and sent headers come exactly to the bound can still be refused. The count can differ from the bytes that were sent, for example for a callback in another charset. A callback over the bound is refused before anything is written.

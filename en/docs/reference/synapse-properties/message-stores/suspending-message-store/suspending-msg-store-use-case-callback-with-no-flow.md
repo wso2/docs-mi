@@ -16,7 +16,7 @@ With registry database.
 
 The same holds for a second callback for a flow that has already continued.
 
-The not found sequence runs on the callback message. It has no client to answer. The key is under the correlation property, the store name is in `SUSPEND_STORE` and the reason is in `SUSPEND_REASON`.
+The not found sequence runs on a new message, not on the message of the callback flow. It has no client to answer. The message has the payload and the transport headers of the callback, the key under the correlation property, the store name in `SUSPEND_STORE` and the reason in `SUSPEND_REASON`. A property or a variable of the callback flow is not there. Put a value that the sequence needs, for example the id of the transaction, in the payload or in a header of the callback before the store.
 
 ## The artifacts
 
@@ -289,15 +289,15 @@ With registry none there is no table. A callback that finds no flow is kept in t
 ## What to keep in mind
 
 1. A longer grace period has a price. The not found sequence of a callback with no flow runs later, and such entries stay longer in the table. The entries of such callbacks are the rate of callbacks with no flow times the grace period.
-2. An entry that names a store which no node of the group has is removed after 10 minutes with a warning line, and no sequence runs for it.
-3. When the answer of the database to the delete of step 5 is lost, the node runs no sequence, and the entry can be gone all the same. See [the limit on a removal with a lost answer]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-operations-guide/#a-removal-with-a-lost-answer-runs-no-not-found-sequence).
+2. A node removes an entry that names a store it does not have with registry database 10 minutes after it first saw it, with a warning line and no sequence, also when another node has the store. So all nodes that share the table must deploy the same stores, or the grace period must stay below 10 minutes.
+3. When the result of the delete of step 5 is not known, no sequence runs, and the entry can be gone all the same. A failed write leaves the line of the writer, and a late commit leaves no line. See [the limit on a removal with a result that is not known]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-operations-guide/#a-removal-with-a-result-that-is-not-known-runs-no-not-found-sequence).
 
 ## The parameters that matter
 
 | <span style="display:inline-block;min-width:165px">Parameter</span> | Use |
 | --- | --- |
 | `grace` | how long a callback that no flow has taken is kept. After it the not found sequence runs |
-| `onNotFound.sequence` | runs once on the callback message of a callback that no flow took |
+| `onNotFound.sequence` | runs once, on a new message with the payload and the headers of a callback that no flow took |
 
 ## The log lines
 
