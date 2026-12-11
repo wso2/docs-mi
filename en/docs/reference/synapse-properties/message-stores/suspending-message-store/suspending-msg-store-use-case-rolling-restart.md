@@ -315,7 +315,7 @@ The sample of the [quick start]({{base_path}}/reference/synapse-properties/messa
 
 The test backend answers every request with 202 at once and sends the result later as a callback, to the callback URLs of its command line in turn. Three headers of a request change that for the one request. `X-Backend-Delay-Ms` is the wait before the callback. `X-Backend-Callback-Url` is the URL that gets the callback. `X-Backend-Mode` set to `none` sends no callback, and set to `early` sends the callback at once and holds the 202 back for 500 ms. The flow of the sample sends these headers on to the backend with its call. A callback that is not answered with 200 is sent again after 1 s, up to 5 times in all. The test backend needs Python 3 and nothing else.
 
-Every node has the datasource of the table and the section `[suspend_store]` in `<MI_HOME>/conf/deployment.toml`.
+Every node has the datasource of the table and the section `[suspend_store]` in `<MI_HOME>/conf/deployment.toml`. [Set up the table and the datasource]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-how-to-set-up-database/) has the steps.
 
 ```toml
 [[datasource]]
@@ -426,12 +426,12 @@ The table is empty after both runs.
 ## What to do
 
 1. Take a node out of the load balancer before it is stopped, so that no new request reaches it while it stops. [Stop a node safely]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-how-to-stop-node/) has the steps.
-2. Set the termination grace period of the pod, `terminationGracePeriodSeconds`, above `drain_timeout` and the time of the destroy together.
+2. Set the termination grace period of the pod, `terminationGracePeriodSeconds`, above the drain, the destroy and the wait of the listener together, see [the parameters that matter](#the-parameters-that-matter).
 3. Write the fault sequence of the flow that waits for the refused suspend. After a call to a backend the client gets 500 unless the fault sequence sets a status, and a client that tries again calls the backend a second time.
 
 ## A redeploy is not a drain
 
-An undeploy, a redeploy or a rename of a store destroys it, and the destroy sequence runs on every parked message. Nothing waits for the callbacks. In our test at 200 requests a second with a redeploy on one of three nodes, 229 of 24000 requests did not get 200, all of them in the 2.8 s around the redeploy. Take a node out of the load balancer before you redeploy the CAR, see [the limit on a redeploy]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-operations-guide/#a-redeploy-of-a-store-ends-its-parked-flows).
+An undeploy, a redeploy or a rename of a store destroys it, and the destroy sequence runs on every parked message. Nothing waits for the callbacks. In our test at 200 requests a second with a redeploy on one of three nodes, 229 of 24000 requests did not get 200, all of them in the 2.8 s around the redeploy. Before you redeploy the CAR, take the node out of the load balancer and let its parked flows end, see [redeploy a CAR]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-how-to-stop-node/#redeploy-a-car) and [the limit on a redeploy]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-operations-guide/#a-redeploy-of-a-store-ends-its-parked-flows).
 
 ## The parameters that matter
 
@@ -444,7 +444,7 @@ drain_timeout = 60000
 
 The destroy sequence of the sample, PendingDestroySeq, answers 503 with the key. It has to finish on the thread that runs it. A non blocking call inside it is not supported.
 
-On Kubernetes a rolling update drains each pod. The termination grace period of the pod, `terminationGracePeriodSeconds`, must be above `drain_timeout` and the time of the destroy together. That field is in seconds, and `drain_timeout` is in milliseconds.
+On Kubernetes a rolling update drains each pod. The termination grace period of the pod, `terminationGracePeriodSeconds`, must be above the drain, the destroy and the wait of the listener together. The drain takes at most `drain_timeout`. After the drain the pass through listener of the Micro Integrator waits until no request is in flight, at most the socket timeout of the HTTP transport and about 3 s more. The socket timeout is `socket_timeout` in `[transport.http]`, 180000 ms by default. Then the node waits at most about 60 s more for requests that are still in service. In our runs the wait of the listener was 2.0 s and about 40 s, see [the result on the test bench](#the-result-on-the-test-bench). That field is in seconds, and the keys are in milliseconds.
 
 ## The log lines
 

@@ -215,7 +215,7 @@ The store `PENDING_REQUESTS` has `registry` set to `database`.
 <parameter name="registry">database</parameter>
 ```
 
-Every node has the datasource of the table and the section `[suspend_store]` in `<MI_HOME>/conf/deployment.toml`.
+Every node has the datasource of the table and the section `[suspend_store]` in `<MI_HOME>/conf/deployment.toml`. [Set up the table and the datasource]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-how-to-set-up-database/) has the steps and the script for each database.
 
 ```toml
 [[datasource]]
@@ -240,7 +240,7 @@ hostname = "localhost"
 offset = 11
 ```
 
-[Run the store on more than one node]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-how-to-run-more-than-one-node/) has the steps, and [set up the table and the datasource]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-how-to-set-up-database/) has the script for each database.
+[Run the store on more than one node]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-how-to-run-more-than-one-node/) has the steps.
 
 Build the CAR of the project, copy it to both nodes and start them. The endpoint of the sample calls `http://localhost:8290/sample/core`. That is node1, so node1 is the stand in for the backend of both nodes and has to run.
 

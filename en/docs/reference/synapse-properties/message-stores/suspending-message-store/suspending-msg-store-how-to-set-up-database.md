@@ -119,7 +119,7 @@ A cluster that already has a coordination database can keep the table in that sa
 
 Do not give the datasource of the store the id `WSO2_COORDINATION_DB` on a node that is not clustered. That id turns cluster coordination on.
 
-The rows are short lived. They do not have to survive a crash of the database. A database that is used only for this table can run with relaxed flush settings. That is advice for the deployment, the store does not depend on it. We did not test relaxed settings.
+The rows are short lived. A database that is used only for this table can run with relaxed flush settings, but that has a cost. A callback on another node is answered with success once its entry is committed. When a crash of the database loses that entry, its flow ends by its timeout, although the sender of the callback got success. Use relaxed settings only when that loss is acceptable. The store does not depend on them. We did not test relaxed settings.
 
 ## The databases we tested
 

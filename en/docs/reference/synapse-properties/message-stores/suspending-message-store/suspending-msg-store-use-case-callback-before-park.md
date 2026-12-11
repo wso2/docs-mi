@@ -317,7 +317,7 @@ The sample of the [quick start]({{base_path}}/reference/synapse-properties/messa
 
 The test backend answers every request with 202 at once and sends the result later as a callback, to the callback URLs of its command line in turn. Three headers of a request change that for the one request. `X-Backend-Delay-Ms` is the wait before the callback. `X-Backend-Callback-Url` is the URL that gets the callback. `X-Backend-Mode` set to `none` sends no callback, and set to `early` sends the callback at once and holds the 202 back for 500 ms. The flow of the sample sends these headers on to the backend with its call. A callback that is not answered with 200 is sent again after 1 s, up to 5 times in all. The test backend needs Python 3 and nothing else.
 
-Every node has the datasource of the table and the section `[suspend_store]` in `<MI_HOME>/conf/deployment.toml`.
+Every node has the datasource of the table and the section `[suspend_store]` in `<MI_HOME>/conf/deployment.toml`. [Set up the table and the datasource]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-how-to-set-up-database/) has the steps.
 
 ```toml
 [[datasource]]
