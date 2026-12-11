@@ -216,7 +216,7 @@ The store has no rule for the charset of an XML callback. When the Micro Integra
 
 ### A callback with no type, a form post and a GET to an API
 
-A POST with no `Content-Type` header gets the content type `application/octet-stream` from the Micro Integrator, which keeps its body as bytes. The store refuses it, and the reason names `application/octet-stream`. A body kept as bytes is refused in both families, also when the callback flow only sets the message type to JSON. When the callback flow builds a body before the store, for example with a payload factory, the parked flow resumes with that body.
+A POST with no `Content-Type` header gets the content type `application/octet-stream` from the Micro Integrator, which keeps its body as bytes. The store refuses it, and the reason names `application/octet-stream`. A body kept as bytes is refused in both families, also when the callback flow only sets the message type to JSON. The same holds for a callback of another type that the Micro Integrator keeps as bytes, for example `application/pdf`, whose flow only sets the message type to JSON or XML. The reason then names `application/octet-stream`. When the callback flow builds a body before the store, for example with a payload factory, the parked flow resumes with that body.
 
 A form post, of the type `application/x-www-form-urlencoded`, is carried as the XML form that the Micro Integrator builds for it. That is the element `xformValues` with one element for each parameter, and the parked flow resumes with it as `application/xml`. For example the form body below
 

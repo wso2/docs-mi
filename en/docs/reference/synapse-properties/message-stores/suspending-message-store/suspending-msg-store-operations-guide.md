@@ -169,7 +169,7 @@ A callback for an old key that comes after the redeploy ends in the not found se
 
 One more case belongs to the instant the undeploy of the API starts. A request that is inside its call to the backend at that instant can be answered with the accept status of the backend and no body. Its flow finds no API after the call, the store is not reached and nothing is parked. Its callback then finds no flow and ends in the not found sequence. This is how the Micro Integrator continues a call, and no suspend is refused on this path. The valid run of the test above had no such request. Two runs on a machine that was behind its load had 135 and 95.
 
-What to do: before you redeploy the CAR, take the node out of the load balancer and let its parked flows end, see [redeploy a CAR]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-how-to-stop-node/#redeploy-a-car). And a caller must not read an accept status with no body as a result.
+What to do: before you redeploy the CAR, take the node out of the load balancer and let its parked flows end, see [redeploy a CAR]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-how-to-stop-node/#redeploy-a-car). With registry none the callbacks of those flows must still reach the node. And a caller must not read an accept status with no body as a result.
 
 ### A graceful shutdown drains first
 
