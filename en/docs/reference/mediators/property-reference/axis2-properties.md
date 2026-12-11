@@ -568,3 +568,36 @@ Axis2 properties allow you to configure the web services engine in WSO2 Integrat
 | **Scope**            | axis2                                                                                                                             |
 | **Description**      | Remove cookie header from blocking request calls that passes through the HTTPS Servlet transport (for GET and POST HTTP methods). |
 | **Example**          | `<property name="DISABLE_COOKIE" value="true" scope="axis2" type="BOOLEAN"/>`                                                         |
+
+## WRITE_XML_DECLARATION
+
+|     Parameter       | Value                                                                                                                                                                                                                   |
+|---------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Name**             | WRITE_XML_DECLARATION                                                                                                                                                                                                   |
+| **Possible Values**  | true/false                                                                                                                                                                                                              |
+| **Default Behavior** | false                                                                                                                                                                                                                   |
+| **Scope**            | axis2                                                                                                                                                                                                                   |
+| **Description**      | When set to `true`, adds the XML declaration (for example, `<?xml version="1.0" encoding="UTF-8" ?>`) to the beginning of `application/xml` payload. When set to `false`, removes the XML declaration from the payload. |
+| **Example**          | `<property name="WRITE_XML_DECLARATION" value="true" scope="axis2" type="STRING"/>`                                                                                                                                     |
+
+## XML_DECLARATION_ENCODING
+
+|     Parameter       | Value                                                                                                                                                                                                                                                                                                                                        |
+|---------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Name**             | XML_DECLARATION_ENCODING                                                                                                                                                                                                                                                                                                                     |
+| **Possible Values**  | Any valid encoding standard (E.g., UTF-8, ISO-8859-1 etc.)                                                                                                                                                                                                                                                                                   |
+| **Default Behavior** | The default charset defined by the JVM                                                                                                                                                                                                                                                                                                       |
+| **Scope**            | axis2                                                                                                                                                                                                                                                                                                                                        |
+| **Description**      | Specifies the `encoding` value of the XML declaration that is added when the `WRITE_XML_DECLARATION` property is set to `true`. This property only changes the value written in the declaration, not the actual encoding of the message.  |
+| **Example**          | `<property name="XML_DECLARATION_ENCODING" value="ISO-8859-1" scope="axis2" type="STRING"/>`                                                                                                                                                                                                                                                 |
+
+## XML_DECLARATION_STANDALONE
+
+|     Parameter       | Value                                                                                                                             |
+|---------------------|-----------------------------------------------------------------------------------------------------------------------------------|
+| **Name**             | XML_DECLARATION_STANDALONE                                                                                                        |
+| **Possible Values**  | yes/no                                                                                                                            |
+| **Default Behavior** | The `standalone` attribute is not added to the XML declaration.                                                                   |
+| **Scope**            | axis2                                                                                                                             |
+| **Description**      | Adds the `standalone` attribute with the given value to the XML declaration that is added when the `WRITE_XML_DECLARATION` property is set to `true`. |
+| **Example**          | `<property name="XML_DECLARATION_STANDALONE" value="yes" scope="axis2" type="STRING"/>`                                               |
