@@ -288,7 +288,7 @@ The key is ASCII letters, digits and the characters dot, underscore, colon, at s
 
 1. After the resume the store no longer protects the client. The rest of the flow owns the connection, as after any non blocking call.
 2. The resumed flow runs on the worker pool of the server, the one that clone and iterate use. A blocking call after the store holds a worker thread for its time.
-3. The payload of a callback must be JSON or XML. Another content type fails the callback flow and nothing is kept.
+3. The payload of a callback must be JSON or XML when it reaches the store. Another type fails the callback flow and nothing is kept, see [the payload of a callback]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-configuration-reference/#the-payload-of-a-callback).
 4. The callback flow learns only that its callback was accepted. It does not learn the outcome of the resume.
 5. A suspend can be refused, for example when the store is full. A refusal is a fault of the flow, and the fault sequence of the flow decides the answer. After a call to a backend the client gets 500 unless the fault sequence sets a status, see [the limit on a refused suspend]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-operations-guide/#a-refused-suspend-after-a-backend-call-answers-500).
 

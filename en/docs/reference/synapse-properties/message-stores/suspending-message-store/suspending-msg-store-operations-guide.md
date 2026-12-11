@@ -52,6 +52,7 @@ The lines below are written at the normal log level. A park and a resume write n
 | WARN | `Suspending store [<store>] put back <n> claims, no free dispatch permit` | More flows reached their timeout than the worker pool had free permits. The rest is answered at a later look, so later than the timeout. See [the limit on many timeouts at the same time]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-operations-guide/#many-timeouts-at-the-same-time). |
 | WARN | `Suspend store could not clean up a database resource after an operation, <cause>` | Can come when a connection is lost. The cause is the class name of the error, its SQL state and its vendor code, see [the cause of a database error](#the-cause-of-a-database-error). On Oracle it came with every operation that failed on a lost connection, 40 lines in our test. No action is needed. |
 | ERROR | `Suspending store [<store>] outcome sequence [<sequence>] failed for key [<key>]` | A timeout, destroy or not found sequence threw an error. Correct the sequence. |
+| ERROR | `Suspending store [<store>] could not look up the sequence [<sequence>] for key [<key>], it is treated as not deployed` | The lookup of a timeout, destroy or not found sequence failed, for example for a sequence from the registry that cannot be built. The store goes on as for a sequence that is not deployed. Correct the sequence. |
 | INFO | `Starting to drain suspended flows before shutdown, bound <n> ms` | A graceful shutdown began. |
 | INFO | `Suspending store [<store>] draining with <n> active flows` | The store drains. The number is an upper bound, see [the limits]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-operations-guide/#the-number-of-active-flows-in-the-drain-line-is-an-upper-bound). |
 | INFO | `Suspending store [<store>] drain complete` | No flow of the store is parked or running. |
@@ -200,7 +201,7 @@ What to do: give the client, or the load balancer in front of the nodes, a timeo
 
 ## More points in short
 
-1. The payload of a callback must be JSON or XML. Another content type fails the callback flow and nothing is kept.
+1. The payload of a callback must be JSON or XML when it reaches the store. Another type fails the callback flow and nothing is kept, see [the payload of a callback]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-configuration-reference/#the-payload-of-a-callback).
 2. The callback flow learns only that its callback was accepted. It does not learn the outcome of the resume.
 3. A callback on another node waits up to one poll interval and the time of one pass more than a callback on the node of its flow. On our test nodes with an empty table the client had its answer 103 to 270 ms after the callback was sent, in ten flows one after the other, 106 ms at the median.
 4. A timeout means the result of the backend is not known. It does not mean the transaction failed.

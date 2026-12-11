@@ -75,6 +75,8 @@ Suspending store [<store>] refused key [<key>], <reason>
 
 The reason is one of: store draining, capacity reached, duplicate key, empty continuation stack, registry failure, key missing, key invalid.
 
+A callback that the store refuses for its payload goes to the fault sequence of the callback flow as well, with the reason in the property `ERROR_MESSAGE`. The node does not write the line above for it. [The payload of a callback](#the-payload-of-a-callback) has the rules.
+
 ## What the store does not support
 
 1. A message processor. A message processor cannot be attached to a suspending message store. The store gives out no message producer and no message consumer. So a message processor that names the store cannot work, and the node writes this ERROR line.
@@ -172,4 +174,68 @@ We ran every test with the default pool and did not test a larger one. [Size the
 
 ## The payload of a callback
 
-The payload of a callback must be JSON or XML. Another content type fails the callback flow and nothing is kept. The payload with its headers has an upper bound, `max_trigger_payload`. It counts the bytes of the payload and of every header name and value of the callback, in UTF 8. A callback over it is refused before anything is written.
+The store takes the payload of a callback as the callback flow holds it at the store mediator with `action="resume"`. The parked flow continues with that payload as its message. A callback that the store refuses for its payload goes to the fault sequence of the callback flow, and nothing is kept. [Troubleshooting]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-troubleshooting/) has the reason of each refusal with what to do.
+
+### JSON or XML
+
+The message type of the callback flow at the store decides if the payload is JSON or XML, because the server writes a message in its message type when it sends it. The content type counts only when the flow has no message type. The store reads the type in lower case and without its parameters.
+
+| Family | Types |
+| --- | --- |
+| JSON | `application/json` and every type that ends with `+json` |
+| XML | `application/xml`, `text/xml`, `application/soap+xml` and every type that ends with `+xml` |
+
+Every other type is refused, and the reason names the type. So `text/plain`, `text/json` and `application/octet-stream` are refused.
+
+A payload factory sets the type of the body it builds. So a callback flow that builds a new body with a payload factory resumes the parked flow with that body and its type. A JSON callback that a mediator changed through its XML form, for example an enrich with an XPath target, resumes with that form written as JSON.
+
+A body with no content is refused as empty. An XML body must have one element at the top. A body with more than one is refused. The same holds for a JSON callback that a mediator changed through its XML form.
+
+### What the parked flow continues with
+
+The parked flow continues with the payload of the callback in its type. Its content type is the type that the store read, without parameters, and its charset is UTF 8.
+
+What ran in the parked flow before the store does not change this. A call before the store, blocking or not, with or without a source or a target on a property or a variable, leaves nothing that changes the payload after the resume.
+
+### The charset of a JSON callback
+
+The store reads a JSON callback in the charset that its content type names at the store, and in UTF 8 when it names none. `US-ASCII` counts as UTF 8. Send callbacks as UTF 8.
+
+A JSON callback is refused in these cases, and the reason names the charset.
+
+1. The content type names a charset that the server does not know.
+2. The body is not valid in the charset, or the text read in that charset is not JSON. A sender that names a wrong charset gives this. So does a mediator that changes the content type of a callback in another charset before the store.
+3. The content type names a charset other than UTF 8, and the body holds text outside ASCII that is valid UTF 8. The store cannot tell if that is UTF 8 text, for example a new body that a mediator wrote, or text of the named charset.
+4. A mediator worked on the XML form of a callback in another charset, for example an enrich with an XPath target, or gave it an XML type. To build the XML form of a JSON body the server reads it as UTF 8, so text of the other charset is lost in it. The same holds when a mediator read a callback in another charset as UTF 8 and lost characters of it.
+
+Cases 3 and 4 need text outside ASCII. Text that is only ASCII is not refused for them. When a callback must come in another charset, do not change its body or its content type before the store.
+
+Case 3 also refuses two kinds of callback that no mediator changed. UTF 8 text sent under a content type that names another charset is refused when it holds text outside ASCII. Short text in a charset such as `GBK`, `EUC-KR` or `Shift_JIS` can happen to be valid UTF 8, and is then refused too. Send callbacks as UTF 8.
+
+The store has no rule for the charset of an XML callback. When the server builds the body, it reads the callback in its own charset.
+
+### A callback with no type, a form post and a GET to an API
+
+A POST with no `Content-Type` header gets the content type `application/octet-stream` from the server, which keeps its body as bytes. The store refuses it, and the reason names `application/octet-stream`. A body kept as bytes is refused in both families, also when the callback flow only sets the message type to JSON. When the callback flow builds a body before the store, for example with a payload factory, the parked flow resumes with that body.
+
+A form post, of the type `application/x-www-form-urlencoded`, is carried as the XML form that the server builds for it. That is the element `xformValues` with one element for each parameter, and the parked flow resumes with it as `application/xml`. For example the form body below
+
+```text
+status=COMPLETED
+```
+
+resumes the parked flow with this payload.
+
+```xml
+<xformValues><status>COMPLETED</status></xformValues>
+```
+
+A GET to an API has no body, and the store refuses it as empty.
+
+### SOAP
+
+A `text/xml` callback resumes the parked flow as a SOAP 1.1 message, and an `application/soap+xml` callback as a SOAP 1.2 message. Where the parked message has the other version, the store converts its envelope. The SOAP header blocks of the parked message are kept in both cases. Of a SOAP callback the store keeps the element in its body and not its header blocks. With any other type the parked message keeps its SOAP version.
+
+### The size of a callback
+
+`max_trigger_payload` is the upper bound of a callback. It counts the payload as the store keeps it, in UTF 8, and every header name and value of the callback, in UTF 8. The count can differ from the bytes that were sent, for example for a callback in another charset. A callback over the bound is refused before anything is written.
