@@ -293,7 +293,7 @@ SELECT COUNT(*) FROM SUSPEND_CALLBACK_TABLE;
 2. The backend can send a callback to any node. A deployment that routes every callback to the node of its flow needs no table, and its stores can have registry none. With registry none on several nodes, a callback that reaches the wrong node is lost.
 3. We tested the same key parked in two groups on one database. The callback was taken by the node of its own group, and the flow of the other group was not touched.
 4. Inside one group an entry that names a store a node does not have is left to the nodes that have it. When no node has the store, the entry is removed after 10 minutes with a warning line and no sequence.
-5. Take a node out of the load balancer before you stop it or redeploy the CAR on it, see [stop a node safely]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-how-to-stop-node/).
+5. Take a node out of the load balancer before you stop it or redeploy the CAR on it, and before a redeploy let its parked flows end, see [stop a node safely]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-how-to-stop-node/).
 
 ## Undo
 

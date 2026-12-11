@@ -21,13 +21,13 @@ This guide gives the rules to size a suspending message store of WSO2 Integrator
 
 5. Count the connections. Two for each node at most.
 
-6. Set the grace period. Start with 5000 ms. Then check it in your own environment: it must stay clearly above the time a callback needs to reach its flow through the table at your rate, at the 99th percentile. The grace period also bounds the table: the open entries are the rate of callbacks with no flow times the grace period.
+6. Set the grace period. Start with 5000 ms. Then check it in your own environment: it must stay clearly above the time a callback needs to reach its flow through the table at your rate, at the 99th percentile. The table holds two kinds of entries. A callback on its way to the node of its flow stays until that node takes it. In our test at 1200 requests a second, with two of three callbacks through the table, the table held 238 entries at the median and 687 at the highest, and every entry was taken by the node of its flow. A callback with no flow stays for the grace period, so these entries are the rate of callbacks with no flow times the grace period.
 
 7. Set the timeout of the store below the socket timeout of the transport and below the timeout of the client. That is the responsibility of the user. The timeout of the client is still the one that bounds its wait.
 
 8. Check `write_wait`. A callback on another node holds its transport thread until its entry is committed, at most this long. The default is 2000 ms.
 
-9. Check `drain_timeout`. On Kubernetes a rolling update drains each pod. The termination grace period of the pod, `terminationGracePeriodSeconds`, must be above `drain_timeout` and the time of the destroy together.
+9. Check `drain_timeout`. On Kubernetes a rolling update drains each pod. The termination grace period of the pod, `terminationGracePeriodSeconds`, must be above the drain, the destroy and the wait of the listener after the drain together. The drain takes at most `drain_timeout`. [Stop a node safely]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-how-to-stop-node/) gives the bound of the wait of the listener and what we measured.
 
 10. Check `max_trigger_payload`. It counts the bytes of the payload and of every header name and value of the callback, in UTF 8. A callback over it is refused before anything is written. The default is 1048576 and the largest value is 8388608. A callback of the largest size was written and read back equal on PostgreSQL, SQL Server, Oracle and DB2.
 

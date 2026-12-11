@@ -219,7 +219,7 @@ The store `PENDING_REQUESTS` names the sequence and the grace period.
 
 The not found sequence of the sample, CallbackNotFoundSeq, logs the key, the reason and the store.
 
-Every node has the datasource of the table and the section `[suspend_store]` in `<MI_HOME>/conf/deployment.toml`.
+Every node has the datasource of the table and the section `[suspend_store]` in `<MI_HOME>/conf/deployment.toml`. [Set up the table and the datasource]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-how-to-set-up-database/) has the steps.
 
 ```toml
 [[datasource]]
@@ -288,7 +288,7 @@ With registry none there is no table. A callback that finds no flow is kept in t
 
 ## What to keep in mind
 
-1. A longer grace period has a price. The not found sequence of a callback with no flow runs later, and such entries stay longer in the table. The open entries are the rate of callbacks with no flow times the grace period.
+1. A longer grace period has a price. The not found sequence of a callback with no flow runs later, and such entries stay longer in the table. The entries of such callbacks are the rate of callbacks with no flow times the grace period.
 2. An entry that names a store which no node of the group has is removed after 10 minutes with a warning line, and no sequence runs for it.
 3. When the answer of the database to the delete of step 5 is lost, the node runs no sequence, and the entry can be gone all the same. See [the limit on a removal with a lost answer]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-operations-guide/#a-removal-with-a-lost-answer-runs-no-not-found-sequence).
 

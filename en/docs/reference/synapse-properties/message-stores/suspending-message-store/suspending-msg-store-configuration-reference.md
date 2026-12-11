@@ -5,7 +5,7 @@ Every parameter of a suspending message store of WSO2 Integrator: MI, the two li
 ## The store
 
 ```xml
-<messageStore name="PENDING_REQUESTS" class="org.apache.synapse.message.store.impl.suspend.SuspendMessageStore">
+<messageStore xmlns="http://ws.apache.org/ns/synapse" name="PENDING_REQUESTS" class="org.apache.synapse.message.store.impl.suspend.SuspendMessageStore">
     <parameter name="correlation.property">CORRELATION_ID</parameter>
     <parameter name="timeout">30000</parameter>
     <parameter name="onTimeout.sequence">PendingTimeoutSeq</parameter>

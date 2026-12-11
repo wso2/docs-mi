@@ -4,6 +4,8 @@ At the end of this guide a node of WSO2 Integrator: MI that holds parked flows i
 
 <img src="{{base_path}}/assets/img/reference/suspending-message-store/suspend-store-drain.png" title="After the stop signal the node drains its parked flows, then the listeners stop, then the node stops" width="800" alt="After the stop signal the node drains its parked flows, then the listeners stop, then the node stops"/>
 
+The steps are for stores with registry database. With registry none a callback finds its flow only on the node of the flow, so the callbacks of the flows parked on this node must keep reaching this node until those flows have ended.
+
 ## Steps
 
 1. Deploy the sample on two nodes. It is the sample of the [quick start]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-quick-start/) with one line changed: its endpoint calls a test backend on port 7290, and the test backend sends the callback by itself, to the node and after the wait that each request sets. These are the artifacts as we ran them.
@@ -347,9 +349,11 @@ At the end of this guide a node of WSO2 Integrator: MI that holds parked flows i
     python3 test_backend.py --port 7290 --delay 17 --callbacks http://localhost:8290/sample/callback http://localhost:8291/sample/callback
     ```
 
-2. Take the node out of the load balancer, so that no new request reaches it. The callbacks of the flows that are parked on this node still arrive through the table when they reach another node. The sample has no load balancer in front of the nodes, and it sends no request after the six of step 3.
+2. Take the node out of the load balancer, so that no new request reaches it. The callbacks of the flows that are parked on this node still arrive through the table when they reach another node. The sample has no load balancer in front of the nodes, and it sends no request after the six of step 4.
 
-3. Stop the node in the graceful way, see [Running the WSO2 Integrator: MI Runtime]({{base_path}}/install-and-setup/install/running-the-mi/). Do not kill the process. A node that is killed drains nothing.
+3. On Kubernetes set the termination grace period of the pod, `terminationGracePeriodSeconds`, above the drain, the destroy and the wait of the listener together. The drain takes at most `drain_timeout`. After the drain the pass through listener of the server waits until no request is in flight, at most the socket timeout of the HTTP transport and about 3 s more. The socket timeout is `socket_timeout` in `[transport.http]`, 180000 ms by default. Then the node waits at most about 60 s more for requests that are still in service. In our runs the wait of the listener was 2.0 s and about 40 s, see [why the load balancer comes first](#why-the-load-balancer-comes-first). The field is in seconds, and the keys are in milliseconds.
+
+4. Stop the node in the graceful way, see [Running the WSO2 Integrator: MI Runtime]({{base_path}}/install-and-setup/install/running-the-mi/). Do not kill the process. A node that is killed drains nothing.
 
     The sample does it in one block of commands. Six flows park on node1. Three get their callback after 4 s, their keys start with `j-fast`. Three get it after 25 s, their keys start with `j-slow`. All callbacks go to node2, so they reach node1 through the table while it drains. One second after the requests node1 gets the stop signal. `<PID_OF_NODE1>` is the process id of node1. Each answer goes to a file.
 
@@ -360,9 +364,7 @@ At the end of this guide a node of WSO2 Integrator: MI that holds parked flows i
     wait; for f in j_fast_*.txt j_slow_*.txt; do echo "$(basename $f .txt): $(cat $f)"; done
     ```
 
-4. Wait for the drain. The node waits until no flow is parked or in resume, at most `drain_timeout`, 60000 ms by default.
-
-5. On Kubernetes set the termination grace period of the pod, `terminationGracePeriodSeconds`, above `drain_timeout` and the time of the destroy together. That field is in seconds, and `drain_timeout` is in milliseconds.
+5. Wait for the drain. The node waits until no flow is parked or in resume, at most `drain_timeout`, 60000 ms by default.
 
 ## Verify
 
@@ -416,7 +418,13 @@ After the drain the pass through listener of the server waits until no request i
 
 ## Redeploy a CAR
 
-An undeploy, a redeploy or a rename of a store is not a drain. It destroys the store, and the destroy sequence runs on every parked message. Take the node out of the load balancer before you redeploy the CAR.
+An undeploy, a redeploy or a rename of a store is not a drain. It destroys the store, and the destroy sequence runs on every parked message. Let the parked flows end before you redeploy the CAR.
+
+1. Take the node out of the load balancer, so that no new flow parks on it.
+2. Wait at least the timeout of the store and one interval of its timeout check, counted from the last flow that parked on the node. The interval is a tenth of the timeout, at least 500 ms and at most 5 s. Then no flow of the store is parked on the node any more, each has ended by its callback or by its timeout. With many timeouts at the same time this takes longer, see [many timeouts at the same time]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-operations-guide/#many-timeouts-at-the-same-time). When the CAR has more than one store, wait for the longest timeout.
+3. Redeploy the CAR.
+
+We did not test these steps.
 
 ## Undo
 
