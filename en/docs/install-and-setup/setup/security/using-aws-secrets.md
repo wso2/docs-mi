@@ -39,7 +39,7 @@ The extension can be configured in two ways:
 
 ## Step 1: Install the extension
 
-Download the [org.wso2.carbon.securevault.aws-1.1.3.jar](https://maven.wso2.org/nexus/content/groups/wso2-public/org/wso2/carbon/org.wso2.carbon.securevault.aws/1.1.3/org.wso2.carbon.securevault.aws-1.1.3.jar) file and copy it to the `dropins` folder of your WSO2 Integrator: MI distribution (`<MI_HOME>/dropins`).
+Download the [org.wso2.carbon.securevault.aws-1.1.3.jar](https://repo1.maven.org/maven2/org/wso2/carbon/org.wso2.carbon.securevault.aws/1.1.3/org.wso2.carbon.securevault.aws-1.1.3.jar) file and copy it to the `dropins` folder of your WSO2 Integrator: MI distribution (`<MI_HOME>/dropins`).
 
 !!! Note
     Use version **1.1.1** or later with the WSO2 Integrator: MI. Earlier versions depend on Carbon Kernel classes that are not shipped with the MI runtime. The [secret name prefix](#using-a-secret-name-prefix-for-multiple-environments) is available from version **1.1.3** onwards.
