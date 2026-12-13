@@ -13,9 +13,9 @@ By default, the WSO2 Integrator: MI is configured to use [WSO2 secure vault for 
 -   Generate the required secrets in your HashiCorp vault. 
 -   Select the server authentication method that you want to use when connecting the WSO2 Integrator: MI with HashiCorp. There are three authentication methods available for HashiCorp:
 
-    -   [Static Token](https://learn.hashicorp.com/tutorials/vault/tokens?in=vault/auth-methods) authentication
-    -   [AppRole Pull](https://learn.hashicorp.com/tutorials/vault/approle) authentication
-    -   [LDAP](https://learn.hashicorp.com/tutorials/vault/openldap) authentication
+    -   [Static Token](https://developer.hashicorp.com/vault/docs/concepts/tokens) authentication
+    -   [AppRole Pull](https://developer.hashicorp.com/vault/tutorials/auth-methods/approle) authentication
+    -   [LDAP](https://developer.hashicorp.com/vault/tutorials/secrets-management/openldap) authentication
 
     If you select <b>Static Token</b> authentication, you need to generate a tokenID from HashiCorp. If you select <b>AppRole Pull</b> authentication, you need to generate a secret ID and role ID. See the HashiCorp documentation for details and instructions.
 
@@ -170,7 +170,7 @@ Add the following configurations to the `deployment.toml` file (stored in the `<
 </table>
 
 !!! Note
-    For information on enabling AppRole auth method in HashiCorp secure vault, see the [ACL rules](https://www.vaultproject.io/docs/secrets/kv/kv-v2#acl-rules) and [configuration](https://www.vaultproject.io/docs/auth/approle#configuration) sections.
+    For information on enabling AppRole auth method in HashiCorp secure vault, see the [ACL rules](https://developer.hashicorp.com/vault/docs/secrets/kv/kv-v2/setup#step-2-create-an-acl-policy-file) and [configuration](https://developer.hashicorp.com/vault/docs/auth/approle#configuration) sections.
 
 
 ## Accessing HashiCorp secrets in synapse configurations
