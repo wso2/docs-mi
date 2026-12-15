@@ -98,8 +98,8 @@ The parameters available to configure the XQuery mediator are as follows.
                                     <td>
                                        <p>This parameter specifies whether the variable value should be a static value or a dynamic value</p>
                                        <ul>
-                                          <li><strong>Value</strong> : If this is selected, the variable value is a static value. The static value should be entered in the <strong>Value/Experession</strong> parameter.</li>
-                                          <li><strong>Expression</strong> : If this is selected the variable value is a dynamic value. The XPath expression to calculate it should be entered in the <strong>Value/Experession</strong> parameter.</li>
+                                          <li><strong>Value</strong> : If this is selected, the variable value is a static value. The static value should be entered in the <strong>Value/Expression</strong> parameter.</li>
+                                          <li><strong>Expression</strong> : If this is selected the variable value is a dynamic value. The XPath expression to calculate it should be entered in the <strong>Value/Expression</strong> parameter.</li>
                                        </ul>
                                     </td>
                                  </tr>
@@ -155,8 +155,8 @@ The parameters available to configure the XQuery mediator are as follows.
                                     <td>
                                        <p>This parameter specifies whether the variable value should be a static value or a dynamic value</p>
                                        <ul>
-                                          <li><strong>Value</strong> : If this is selected, the variable value is a static value. The static value should be entered in the <strong>Value/Experession</strong> parameter.</li>
-                                          <li><strong>Expression</strong> : If this is selected the variable value is a dynamic value. The XPath expression to calculate it should be entered in the <strong>Value/Experession</strong> parameter.</li>
+                                          <li><strong>Value</strong> : If this is selected, the variable value is a static value. The static value should be entered in the <strong>Value/Expression</strong> parameter.</li>
+                                          <li><strong>Expression</strong> : If this is selected the variable value is a dynamic value. The XPath expression to calculate it should be entered in the <strong>Value/Expression</strong> parameter.</li>
                                        </ul>
                                     </td>
                                  </tr>
