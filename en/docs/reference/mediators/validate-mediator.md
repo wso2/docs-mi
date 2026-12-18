@@ -166,6 +166,11 @@ The `on-fail` sequence of this Validate mediator includes a [Log mediator]({{bas
 
 ### Validate JSON payload
 
+!!! Note
+    The Validate mediator supports JSON Schema [draft 4](https://json-schema.org/specification-links#draft-4) and draft 3. Draft 4 is used by default. To use draft 3, declare it in the schema with `"$schema": "http://json-schema.org/draft-03/schema#"`.
+
+    Later drafts, such as draft 6, draft 7, 2019-09, and 2020-12, aren't supported. Keywords that were added in those drafts, such as `const` and `if`/`then`/`else`, are ignored, so a payload is not rejected for failing them.
+
 The following examples use the below sample schema `StockQuoteSchema.json` file. Add the sample schema file to the registry path: `conf:/schema/StockQuoteSchema.json`.
 
 !!! Tip
