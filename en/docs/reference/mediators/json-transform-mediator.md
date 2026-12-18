@@ -213,7 +213,7 @@ Use the following payload to test the examples:
 
 ### Example 1 - Overriding global synapse properties
 
-This example will override the XML to JSON transformation properties defined in the **synapse.properies** configuration with the properties given by the JSON transform mediator.
+This example will override the XML to JSON transformation properties defined in the **synapse.properties** configuration with the properties given by the JSON transform mediator.
 
 ``` xml
     <proxy xmlns="http://ws.apache.org/ns/synapse" name="transformMediatorSimpleAutoPrimitive" startOnLoad="true" transports="https http">
@@ -269,7 +269,7 @@ Output: The 'fruit' value has been converted to string and the 'price' value has
 
 ### Example 3 - Overriding global synapse properties and applying a JSON schema
 
-This will first override the XML to JSON transformation properties defined in the synapse.properies configuration with the properties given by the JSON transform mediator and also apply the JSON Schema given in the mediator.
+This will first override the XML to JSON transformation properties defined in the synapse.properties configuration with the properties given by the JSON transform mediator and also apply the JSON Schema given in the mediator.
 
 ``` java
     <proxy xmlns="http://ws.apache.org/ns/synapse" name="transformMediatorPropertyAndSchema" startOnLoad="true" transports="https http">
