@@ -5,6 +5,7 @@ Once you have developed an integration solution, WSO2 Integrator: MI VS Code Ext
 - Test [mediation sequences]({{base_path}}/develop/creating-artifacts/creating-reusable-sequences) and [REST apis]({{base_path}}/develop/creating-artifacts/creating-an-api) with multiple test cases.
 - Test the artifacts with [registry resources]({{base_path}}/develop/creating-artifacts/creating-registry-resources).
 - Test the artifacts with [Connectors]({{base_path}}/develop/creating-artifacts/adding-connectors).
+- Test the artifacts that call [data services]({{base_path}}/develop/creating-artifacts/data-services/creating-data-services) through the [Data Service Call mediator]({{base_path}}/reference/mediators/dss-mediator), with or without a database.
 
     !!! Note
          [Scheduled triggers]({{base_path}}/develop/creating-artifacts/creating-scheduled-task) are not supported by the Unit Testing framework.
@@ -140,6 +141,242 @@ Once you have developed an integration solution, WSO2 Integrator: MI VS Code Ext
      
      - If you are trying to mock an endpoint `http://petstore.com/pets` where the mock service context is `/pet`, the sub-context should be `/`.
      - If you are trying to mock an endpoint `http://petstore.com/pets/id` where the mock service context is `/pet`, the sub-context should be `/id`.
+
+## Test Integrations that Call Data Services
+
+When an API or a sequence invokes a data service using the [Data Service Call mediator]({{base_path}}/reference/mediators/dss-mediator), the data service must be available while the test suite runs. You can provide it in two ways:
+
+- [Add the data service as a supportive artifact](#add-a-data-service-as-a-supportive-artifact). The data service runs its real queries, so the test suite needs a database.
+- [Mock the data service](#mock-a-data-service). The data service returns the responses you define, so the test suite does not need a database.
+
+The examples in this section use the following API, which reads and adds students using the `StudentDataService` data service.
+
+```xml
+<api xmlns="http://ws.apache.org/ns/synapse" name="StudentAPI" context="/students">
+    <resource methods="GET" uri-template="/">
+        <inSequence>
+            <dataServiceCall serviceName="StudentDataService">
+                <source type="inline"/>
+                <operations type="single">
+                    <operation name="getStudents"/>
+                </operations>
+                <target type="body"/>
+            </dataServiceCall>
+            <respond/>
+        </inSequence>
+    </resource>
+    <resource methods="POST" uri-template="/">
+        <inSequence>
+            <dataServiceCall serviceName="StudentDataService">
+                <source type="inline"/>
+                <operations type="single">
+                    <operation name="addStudent">
+                        <param name="Name" expression="json-eval($.name)" evaluator="json"/>
+                        <param name="Age" expression="json-eval($.age)" evaluator="json"/>
+                    </operation>
+                </operations>
+                <target type="body"/>
+            </dataServiceCall>
+            <respond/>
+        </inSequence>
+        <faultSequence>
+            <property name="HTTP_SC" value="500" scope="axis2"/>
+            <respond/>
+        </faultSequence>
+    </resource>
+</api>
+```
+
+The `StudentDataService` data service defines the `getStudents` and `addStudent` operations. The `addStudent` operation has `returnRequestStatus="true"`, so it returns the request status when the insert succeeds.
+
+### Add a data service as a supportive artifact
+
+A data service that the tested artifact calls cannot be the test artifact of the suite. Add it as a supportive artifact instead. If the data service uses a [data source]({{base_path}}/develop/creating-artifacts/data-services/creating-datasources) of the project, add the data source as a supportive artifact as well.
+
+1. Open the unit test suite of the artifact that calls the data service.
+
+    <!-- TODO: Add image - Update Unit Test Suite page of the StudentAPI test suite (suggested file: assets/img/develop/unit-tests/data-service-test-suite.png) -->
+
+2. In the **Supportive Artifacts** section, add the data service.
+
+    <!-- TODO: Add image - Selecting the StudentDataService data service as a supportive artifact (suggested file: assets/img/develop/unit-tests/add-data-service-supportive-artifact.png) -->
+
+3. If the data service uses a data source of the project, add the data source as a supportive artifact.
+
+    <!-- TODO: Add image - Selecting the data source as a supportive artifact (suggested file: assets/img/develop/unit-tests/add-data-source-supportive-artifact.png) -->
+
+4. Click **Update** to save the unit test suite.
+
+The supportive artifacts are added to the unit test suite file in the `src/test/wso2mi` directory of the project as follows.
+
+```xml
+<unit-test>
+    <artifacts>
+        <test-artifact>
+            <artifact>src/main/wso2mi/artifacts/apis/StudentAPI.xml</artifact>
+        </test-artifact>
+        <supportive-artifacts>
+            <artifact>src/main/wso2mi/artifacts/data-services/StudentDataService.dbs</artifact>
+            <artifact>src/main/wso2mi/artifacts/data-sources/StudentDataSource.xml</artifact>
+        </supportive-artifacts>
+        <registry-resources/>
+        <connector-resources/>
+    </artifacts>
+    <test-cases>
+        ...
+    </test-cases>
+</unit-test>
+```
+
+When the test suite runs, the data sources are deployed first, followed by the other supportive artifacts, regardless of the order in which they are listed. All of them are undeployed when the test suite completes.
+
+!!! Note
+    - A data service that is not mocked runs its real queries. The database must be reachable from the server that runs the tests, and the JDBC driver of the database must be available in the `<MI_HOME>/lib` directory of that server.
+    - The test cases change the data in the database, as a real call would. Use a test database, and design the test cases so that they do not depend on data that other test cases change.
+    - A data service or a data source with the same name, or a data source with the same JNDI name, must not already be deployed in the server that runs the tests. Such a supportive artifact is not deployed and the test suite fails.
+
+### Mock a data service
+
+You can mock a data service to test the artifact that calls it without a database. You define the response of each data service operation in a mock service of the `dataservice` type. You can return a different response depending on the params of the call, and you can return an error to test how the artifact handles a failure.
+
+!!! Note
+    Only data service operations can be mocked. Data service resources cannot be mocked. If an artifact calls a data service resource over HTTP through a named endpoint, mock that endpoint instead, as explained in [Create Mock Service](#create-mock-service).
+
+!!! Info
+    A mocked data service is mocked as a whole. When a mock is defined for a data service, the data service is deployed without its data source configurations, queries, and event triggers. Every operation of the data service returns the mocked responses:
+
+    - You cannot mock some operations of a data service and send the other operations to the database.
+    - An operation that is not mocked fails with an error stating that it is not mocked. It does not access the database.
+    - Event triggers of the data service are not triggered.
+
+    As the database is not accessed, a mocked data service does not need a database or a JDBC driver. You do not need to add the data source of a mocked data service as a supportive artifact.
+
+1. Add the data service as a supportive artifact, as explained in [Add a data service as a supportive artifact](#add-a-data-service-as-a-supportive-artifact).
+
+    !!! Note
+        A data service mock is applied only to a data service that is a supportive artifact of the test suite. If the data service is not a supportive artifact, the mock is not used, and only a warning is logged.
+
+2. In the **Mock Services** section of the unit test suite, click **Add mock service**, and then click **Add New**.
+
+    <!-- TODO: Add image - Adding a new mock service to the StudentAPI test suite (suggested file: assets/img/develop/unit-tests/add-data-service-mock.png) -->
+
+3. Select **Data Service** as the type of the mock service, and select the data service to mock.
+
+    <!-- TODO: Add image - Mock service form with the Data Service type and the StudentDataService data service selected (suggested file: assets/img/develop/unit-tests/new-data-service-mock.png) -->
+
+4. Add a mocked operation for each data service operation that the test cases call, and enter the following information:
+
+    - **Operation Name**: Name of the data service operation.
+    - **Expected Params**: Name and value of each param that the call must have to receive this response. Leave the params empty to use this response for any call to the operation that does not match another mocked response of it.
+    - **Response**: The response of the operation. This can be a payload, an error, or empty.
+
+    <!-- TODO: Add image - Mocked operation form of the addStudent operation (suggested file: assets/img/develop/unit-tests/data-service-mock-operation.png) -->
+
+5. Once all the operations are added, click **Create** to save the mock service.
+
+    <!-- TODO: Add image - Completed data service mock of StudentDataService (suggested file: assets/img/develop/unit-tests/data-service-mock-completed.png) -->
+
+The mock service is saved in the `src/test/resources/mock-services` directory of the project, and the test suite refers to it in its `mock-services` section. The following mock service mocks the operations of `StudentDataService`.
+
+```xml
+<mock-service>
+    <service-name>StudentDataService</service-name>
+    <type>dataservice</type>
+    <operations>
+        <!-- Any call to getStudents returns these students -->
+        <operation>
+            <name>getStudents</name>
+            <response>
+                <payload><![CDATA[<students xmlns="http://ws.wso2.org/dataservice"><student><Name>John</Name><Age>21</Age></student><student><Name>Jane</Name><Age>22</Age></student></students>]]></payload>
+            </response>
+        </operation>
+
+        <!-- addStudent for kamal (23) succeeds without a result -->
+        <operation>
+            <name>addStudent</name>
+            <request>
+                <params>
+                    <param name="Name">kamal</param>
+                    <param name="Age">23</param>
+                </params>
+            </request>
+        </operation>
+
+        <!-- addStudent for alibaba (66) fails -->
+        <operation>
+            <name>addStudent</name>
+            <request>
+                <params>
+                    <param name="Name">alibaba</param>
+                    <param name="Age">66</param>
+                </params>
+            </request>
+            <response>
+                <error>Duplicate entry 'alibaba' for key 'students.PRIMARY'</error>
+            </response>
+        </operation>
+
+        <!-- addStudent for any other student -->
+        <operation>
+            <name>addStudent</name>
+            <response>
+                <payload><![CDATA[<addResult xmlns="http://ws.wso2.org/dataservice"><status>ADDED</status></addResult>]]></payload>
+            </response>
+        </operation>
+    </operations>
+</mock-service>
+```
+
+```xml
+<unit-test>
+    <artifacts>
+        ...
+    </artifacts>
+    <test-cases>
+        ...
+    </test-cases>
+    <mock-services>
+        <mock-service>src/test/resources/mock-services/StudentDataServiceMock.xml</mock-service>
+    </mock-services>
+</unit-test>
+```
+
+With this mock service, the test cases of `StudentAPI` receive the following responses.
+
+| Request to `StudentAPI` | Mocked response used | Response of `StudentAPI` |
+|---|---|---|
+| `GET /students` | The `getStudents` response | The two mocked students |
+| `POST /students` with `{"name":"kamal","age":23}` | The `addStudent` response for kamal | `{"REQUEST_STATUS":"SUCCESSFUL"}` |
+| `POST /students` with `{"name":"alibaba","age":66}` | The `addStudent` error for alibaba | Status code `500` from the fault sequence |
+| `POST /students` with `{"name":"nimal","age":30}` | The `addStudent` response without params | `{"addResult":{"status":"ADDED"}}` |
+
+#### How a call is matched with a mocked response
+
+- A mocked response with params is used only when the call has exactly the same params: every param of the call must be in the mocked response with the same value, and every param of the mocked response must be in the call. A param that is left out of a mocked response must be left out of the call too.
+- Param values are compared as text, exactly as they are written in the mock. Do not add spaces or line breaks around a value, and write a value as the data service receives it. For example, `23` does not match `23.0`.
+- The names of the params are the names of the params of the data service operation.
+- A mocked operation without a `request` element is used for any call that does not match another mocked response of the operation. Each operation can have only one such response. Note that an empty `request` element is different: it matches only a call without params.
+- If a call does not match any mocked response and the operation has no mocked response without a `request` element, the call fails. The error lists the params of the call, for example, `No mock matched operation addStudent of data service StudentDataService for params {Name=sunil, Age=40}`.
+- An array param is written as `{a,b}`, or as one `item` element per item when an item contains a comma.
+
+    ```xml
+    <param name="Names">
+        <item>Silva, John</item>
+        <item>Perera, Jane</item>
+    </param>
+    ```
+
+#### Mocked responses
+
+- **Payload**: The `payload` element contains the XML that the operation returns, with a single root element. The payload is returned as it is written, and it is not validated against the result definition of the data service. To return the same response as the data service, use the element names of its result and the namespace of the data service (`http://ws.wso2.org/dataservice` by default).
+- **Error**: The `error` element contains an error message. The operation fails with a data service fault with this message, and the fault sequence of the artifact is executed. In the fault sequence, the `ERROR_MESSAGE` property contains the general message of a data service fault (`DataService exception occurred while accessing the dataservice to do the operation`). The mocked message is part of the stack trace in the `ERROR_DETAIL` property, and it is printed in the server logs. Use the status code or the payload set by the fault sequence in the assertions.
+- **Empty**: A mocked operation without a `response` element succeeds without a result. If the operation has `returnRequestStatus="true"`, it returns the `SUCCESSFUL` request status.
+
+A mocked response cannot have both a payload and an error. If a mock service is not valid, the test suite is not deployed, and the result of the test suite shows the reason.
+
+!!! Note
+    - If [batch requests]({{base_path}}/learn/examples/data-integration/batch-requesting) are enabled for the data service, mock the operation, not its batch request (for example, mock `addStudent`, not `addStudent_batch_req`). Each entry of a batch call is matched with the mocked responses of the operation.
+    - Optional params of `UPDATE` queries can be left out of a call to a mocked operation, but their validators are not applied.
 
 ## Update Unit Test Suite
 
