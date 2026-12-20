@@ -76,3 +76,4 @@ Follow our examples on message stores:
 - [JDBC Message Store]({{base_path}}/learn/examples/message-store-processor-examples/using-jdbc-message-store)
 - [JMS Message Store]({{base_path}}/learn/examples/message-store-processor-examples/using-jms-message-stores)
 - [RabbitMQ Message Store]({{base_path}}/learn/examples/message-store-processor-examples/using-rabbitmq-message-stores)
+- [Suspending Message Store]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-quick-start)

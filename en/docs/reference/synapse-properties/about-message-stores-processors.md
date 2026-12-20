@@ -18,6 +18,7 @@ Multiple message processors can use the same message store. For example, in a cl
 - <a href="{{base_path}}/reference/synapse-properties/message-stores/wso2mb-msg-store-properties">WSO2 MB Message Store</a>
 - <a href="{{base_path}}/reference/synapse-properties/message-stores/in-memory-msg-store-properties">In-Memory Message Store</a>
 - <a href="{{base_path}}/reference/synapse-properties/message-stores/custom-msg-store-properties">Custom Message Store</a>
+- <a href="{{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-overview">Suspending Message Store</a>
 
 <!--
 
