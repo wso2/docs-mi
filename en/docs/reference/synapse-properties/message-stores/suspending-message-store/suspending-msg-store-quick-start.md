@@ -5,11 +5,11 @@ In a few minutes one node of WSO2 Micro Integrator takes a request, calls a back
 <a href="{{base_path}}/assets/img/reference/suspending-message-store/suspend-store-idea.png"><img src="{{base_path}}/assets/img/reference/suspending-message-store/suspend-store-idea.png" title="The client sends a request, the flow calls the backend and parks, the callback comes later, the flow continues and answers the client" width="800" alt="The client sends a request, the flow calls the backend and parks, the callback comes later, the flow continues and answers the client"/></a>
 
 !!! info
-    The suspending message store comes with the latest U2 update level of WSO2 Micro Integrator 4.4.0.
+    The suspending message store comes with U2 update level 4.4.0.81 of WSO2 Micro Integrator 4.4.0. Update the pack to this level or a later one to use it.
 
 ## Before you start
 
-1. WSO2 Micro Integrator 4.4.0 at the latest U2 update level. See [Updating WSO2 Micro Integrator]({{base_path}}/install-and-setup/setup/updating-mi/).
+1. WSO2 Micro Integrator 4.4.0 at U2 update level 4.4.0.81 or later. See [Updating WSO2 Micro Integrator]({{base_path}}/install-and-setup/setup/updating-mi/).
 2. curl and three terminals, one for the node and two for the commands.
 
 ## Step 1, the artifacts

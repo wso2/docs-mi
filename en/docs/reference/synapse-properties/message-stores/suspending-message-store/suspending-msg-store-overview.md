@@ -5,7 +5,7 @@ A client sends a request and waits for the result. The backend accepts the reque
 <a href="{{base_path}}/assets/img/reference/suspending-message-store/suspend-store-idea.png"><img src="{{base_path}}/assets/img/reference/suspending-message-store/suspend-store-idea.png" title="The client sends a request, the flow calls the backend and parks, the callback comes later, the flow continues and answers the client" width="800" alt="The client sends a request, the flow calls the backend and parks, the callback comes later, the flow continues and answers the client"/></a>
 
 !!! info
-    The suspending message store comes with the latest U2 update level of WSO2 Micro Integrator 4.4.0.
+    The suspending message store comes with U2 update level 4.4.0.81 of WSO2 Micro Integrator 4.4.0. Update the pack to this level or a later one to use it.
 
 ## The problem
 

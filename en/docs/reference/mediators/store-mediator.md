@@ -85,7 +85,7 @@ An [API]({{base_path}}/reference/synapse-properties/rest-api-properties) can be 
 The Store mediator has one more attribute, `action`, for a message store of the type [Suspending Message Store]({{base_path}}/reference/synapse-properties/message-stores/suspending-message-store/suspending-msg-store-overview/).
 
 !!! info
-    The suspending message store and the `action` attribute come with the latest U2 update level of WSO2 Micro Integrator 4.4.0.
+    The suspending message store and the `action` attribute come with U2 update level 4.4.0.81 of WSO2 Micro Integrator 4.4.0. Update the pack to this level or a later one to use them.
 
 ```xml
 <store messageStore="string|expression"/>
