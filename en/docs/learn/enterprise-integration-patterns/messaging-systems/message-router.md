@@ -138,7 +138,6 @@ Content-Type: application/json
         "email": "johndoe@gmail.com"
     },
     "doctor": "thomas collins",
-    "hospital_id": "grandoaks",
     "hospital": "grand oak community hospital",
     "appointment_date": "2025-04-02"
 }
