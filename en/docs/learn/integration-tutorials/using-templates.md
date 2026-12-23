@@ -438,9 +438,7 @@ Let's send a simple request to invoke the service. You can use Postman or any ot
                         "email": "johndoe@gmail.com"
                     },
                     "doctor": "thomas collins",
-                    "hospital_id": "grandoaks",
                     "hospital": "grand oak community hospital",
-                    "cardNo": "7844481124110331",
                     "appointment_date": "2025-04-02"
                 }
               </code>
@@ -473,9 +471,7 @@ If you want to send the client request from your terminal:
             "email": "johndoe@gmail.com"
         },
         "doctor": "thomas collins",
-        "hospital_id": "grandoaks",
         "hospital": "grand oak community hospital",
-        "cardNo": "7844481124110331",
         "appointment_date": "2025-04-02"
     }
     ```

@@ -350,7 +350,6 @@ Select the `HealthcareAPI` you have developed and test the resource using the fo
                 "email": "johndoe@gmail.com"
                 },
                 "doctor": "thomas collins",
-                "hospital_id": "grandoaks",
                 "hospital": "grand oak community hospital",
                 "appointment_date": "2025-04-02"
             }
@@ -399,7 +398,6 @@ Optionally, you can use [Postman](https://www.postman.com/downloads/) or [cURL](
                 "email": "johndoe@gmail.com"
                 },
                 "doctor": "thomas collins",
-                "hospital_id": "grandoaks",
                 "hospital": "grand oak community hospital",
                 "appointment_date": "2025-04-02"
             }
