@@ -83,6 +83,7 @@ Follow the steps in the [create integration project]({{base_path}}/develop/creat
     In the pop-up window, the following parameters must be provided. <br/>
     
     - **Connection Name** - A unique name to identify the connection by.
+    - **Connection Type** - Type of the connection that specifies the protocol to be used.
     - **Host** - Host name of the mail server.
     - **Port** - The port number of the mail server.
     - **Username** - Username used to connect with the mail server.
@@ -95,6 +96,7 @@ Follow the steps in the [create integration project]({{base_path}}/develop/creat
     The following values can be provided to connect to Gmail. <br/>
     
     - **Connection Name** - `GmailConnection`
+    - **Connection Type** - `SMTPS`
     - **Host** - `smtp.gmail.com`
     - **Port** - `465` 
     - **Username** - &lt;your_email_address&gt;
