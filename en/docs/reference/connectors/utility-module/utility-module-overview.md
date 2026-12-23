@@ -16,8 +16,8 @@ Go to the <a target="_blank" href="https://store.wso2.com/connector/mediation-ut
 
 | **Connector version** | **Supported Product Versions** |
 | ------------- |------------- |
-|  [1.0.1](https://github.com/wso2-extensions/mediation-utility-module)        |  MI 4.1.0</br>MI 4.0.0 |
-|  [1.0.0](https://github.com/wso2-extensions/mediation-utility-module)        |  MI 4.1.0</br>MI 4.0.0 |
+|  [2.0.1](https://github.com/wso2-extensions/mediation-utility-module/tree/v2.0.1)        |  MI 4.7.0</br>MI 4.6.0</br>MI 4.5.0</br>MI 4.4.0 |
+|  [1.0.4](https://github.com/wso2-extensions/mediation-utility-module/tree/v1.0.4)        |  MI 4.3.0</br>MI 4.2.0</br>MI 4.1.0</br>MI 4.0.0 |
 
 
 For older versions, see the details in the Connector Store.
