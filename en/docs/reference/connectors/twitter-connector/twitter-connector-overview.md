@@ -29,9 +29,9 @@ For older versions, see the details in the connector store.
 
 * **[Configuring Integration Runtime]({{base_path}}/reference/connectors/twitter-connector/twitter-connector-configuration/)**: Secondly, you need to configure MI/EI for the Twitter connector to work.
 
-* **[Twitter Connector Example]({{base_path}}/reference/connectors/twitter-connector/twitter-connector-example/)**: This example demonstrates a scenario where creating a Tweet using the WSO2 Twitter Connector. 
+* **[Twitter Connector Example]({{base_path}}/reference/connectors/twitter-connector/4.x/twitter-connector-example/)**: This example demonstrates a scenario where creating a Tweet using the WSO2 Twitter Connector. 
 
-* **[Twitter Connector Reference]({{base_path}}/reference/connectors/twitter-connector/twitter-connector-reference/)**: This documentation provides a reference guide for the Twitter Connector.
+* **[Twitter Connector Reference]({{base_path}}/reference/connectors/twitter-connector/4.x/twitter-connector-reference/)**: This documentation provides a reference guide for the Twitter Connector.
 
 ## How to contribute
 
