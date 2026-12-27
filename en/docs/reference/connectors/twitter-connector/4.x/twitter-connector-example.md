@@ -119,4 +119,4 @@ A response similar to the following will be received.
 
 ## What's next
 
-* To explore further the Twitter connector operations, see [Twitter Connector Reference]({{base_path}}/reference/connectors/twitter-connector/twitter-connector-reference/) documentation.
+* To explore further the Twitter connector operations, see [Twitter Connector Reference]({{base_path}}/reference/connectors/twitter-connector/4.x/twitter-connector-reference/) documentation.
